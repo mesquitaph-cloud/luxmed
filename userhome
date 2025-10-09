@@ -1,0 +1,104 @@
+import React, { useState } from 'react';
+import { Input } from "@/components/ui/input";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+// Lista de especialidades (exemplo simplificado — pode ser expandida)
+const especialidades = [
+  'Alergologia', 'Angiologia', 'Cardiologia', 'Cirurgia Geral', 'Cirurgia Plástica', 'Clínica Médica',
+  'Dermatologia', 'Endocrinologia e Metabologia', 'Gastroenterologia', 'Ginecologia e Obstetrícia',
+  'Neurologia', 'Oftalmologia', 'Ortopedia', 'Otorrinolaringologia', 'Pediatria', 'Psiquiatria', 'Reumatologia', 'Urologia'
+];
+
+// Cards fixos de médicos (mock)
+const destaques = [
+  {
+    nome: 'Dra. Ana Martins',
+    especialidade: 'Dermatologia',
+    nps: '98',
+    bio: 'Especialista em doenças de pele e estética clínica.'
+  },
+  {
+    nome: 'Dr. João Silva',
+    especialidade: 'Cardiologia',
+    nps: '95',
+    bio: 'Atendimento humanizado em prevenção cardiovascular.'
+  },
+  {
+    nome: 'Dra. Laura Mendes',
+    especialidade: 'Ginecologia e Obstetrícia',
+    nps: '97',
+    bio: 'Foco em saúde da mulher e acompanhamento pré-natal.'
+  }
+];
+
+export default function UserHome() {
+  const [letraSelecionada, setLetraSelecionada] = useState('');
+
+  const especialidadesFiltradas = letraSelecionada
+    ? especialidades.filter(e => e.startsWith(letraSelecionada))
+    : [];
+
+  const alfabeto = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+  return (
+    <main className="min-h-screen w-full flex flex-col items-center bg-gray-50 p-6 space-y-8">
+      {/* Frase de efeito */}
+      <h1 className="text-3xl font-semibold text-center mt-4">Conectando você aos melhores médicos</h1>
+
+      {/* Barra de pesquisa */}
+      <div className="w-full max-w-2xl flex items-center space-x-2">
+        <Input placeholder="Busque por médico ou especialidade..." className="flex-1" />
+        <Button>Buscar</Button>
+      </div>
+
+      {/* Cards fixos de destaque */}
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-5xl mt-6">
+        {destaques.map((medico, index) => (
+          <Card key={index} className="shadow-md hover:shadow-lg transition">
+            <CardHeader>
+              <CardTitle>{medico.nome}</CardTitle>
+              <p className="text-sm text-gray-500">{medico.especialidade}</p>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-600 mb-2">NPS: <span className="font-semibold">{medico.nps}</span></p>
+              <p className="text-gray-700 text-sm">{medico.bio}</p>
+            </CardContent>
+          </Card>
+        ))}
+      </section>
+
+      {/* Filtro por letra inicial */}
+      <section className="w-full max-w-4xl text-center mt-8">
+        <h2 className="text-xl font-medium mb-4">Busque por especialidade</h2>
+        <div className="flex flex-wrap justify-center gap-2 mb-6">
+          {alfabeto.map((letra) => (
+            <Button
+              key={letra}
+              variant={letra === letraSelecionada ? 'default' : 'outline'}
+              onClick={() => setLetraSelecionada(letra === letraSelecionada ? '' : letra)}
+              className="w-8 h-8 p-0 text-sm"
+            >
+              {letra}
+            </Button>
+          ))}
+        </div>
+
+        {/* Lista de especialidades */}
+        {letraSelecionada && (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {especialidadesFiltradas.length > 0 ? (
+              especialidadesFiltradas.map((esp, idx) => (
+                <div key={idx} className="p-3 bg-white rounded-xl shadow text-gray-700 hover:shadow-md cursor-pointer">
+                  {esp}
+                </div>
+              ))
+            ) : (
+              <p className="text-gray-500 col-span-full">Nenhuma especialidade com esta letra.</p>
+            )}
+          </div>
+        )}
+      </section>
+    </main>
+  );
+}
