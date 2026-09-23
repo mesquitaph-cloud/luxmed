@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diário da Bebê</title>
+<meta name="description" content="Registre mamadas, sono, fraldas e mais — sincronizado entre os celulares da família.">
+<meta name="theme-color" content="#FFF7F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16131F" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Diário">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <button class="baby" id="babyBtn" aria-label="Editar nome, nascimento e família">
+      <div class="av" id="babyInitial">B</div>
+      <div><div class="bn" id="babyName">Bebê</div><div class="ba" id="babyAge">toque para pôr o nome</div></div>
+    </button>
+    <button class="icon-btn" id="themeBtn" aria-label="Alternar modo noturno"></button>
+  </header>
+
+  <section class="login" id="login" hidden>
+    <h2>Bem-vindo ao Diário</h2>
+    <p>Entre com sua conta Google para ver e registrar a rotina da bebê. Tudo fica sincronizado entre os celulares da família.</p>
+    <button class="save" id="loginBtn">Entrar com Google</button>
+    <p class="err" id="loginErr" hidden></p>
+  </section>
+
+  <p class="notice" id="notice" hidden></p>
+  <p class="foot" id="loading" hidden>Carregando…</p>
+
+  <div id="main">
+    <div class="sleeping" id="sleepBanner" hidden>
+      <div><small>Dormindo há</small><span class="t" id="sleepFor">0 min</span></div>
+      <button class="pill" id="wakeBtn">Acordou</button>
+    </div>
+
+    <div class="grid">
+      <button class="act k-feed" data-k="feed"><span data-i="feed"></span><b>Mamada</b><span id="subFeed"></span></button>
+      <button class="act k-sleep" data-k="sleep"><span data-i="sleep"></span><b>Sono</b><span id="subSleep"></span></button>
+      <button class="act k-diaper" data-k="diaper"><span data-i="diaper"></span><b>Fralda</b><span id="subDiaper"></span></button>
+      <button class="act k-vomit" data-k="vomit"><span data-i="vomit"></span><b>Vômito</b><span id="subVomit"></span></button>
+      <button class="act k-other wide" data-k="other"><span data-i="other"></span><b>Outros</b><span id="subOther"></span></button>
+    </div>
+
+    <div class="daynav">
+      <button id="prevDay" aria-label="Dia anterior"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h2 id="dayTitle">Hoje</h2>
+      <button id="nextDay" aria-label="Próximo dia"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <div class="sum" id="summary"></div>
+    <div class="tl" id="timeline"></div>
+    <p class="foot" id="foot"></p>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"><div class="in" id="sheetIn"></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

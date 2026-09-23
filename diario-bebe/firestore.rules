@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function email() {
+      return request.auth.token.email.lower();
+    }
+    function isMember(fid) {
+      return signedIn()
+        && email() in get(/databases/$(database)/documents/families/$(fid)).data.members;
+    }
+
+    // Uma família: quem criou (owner) e a lista de e-mails que têm acesso.
+    match /families/{fid} {
+      allow read: if signedIn() && email() in resource.data.members;
+
+      allow create: if signedIn()
+        && fid == request.auth.uid
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.ownerEmail == email()
+        && request.resource.data.members == [email()];
+
+      // Qualquer membro convida; só o criador remove. O criador nunca sai da lista.
+      allow update: if signedIn()
+        && email() in resource.data.members
+        && request.resource.data.owner == resource.data.owner
+        && request.resource.data.ownerEmail == resource.data.ownerEmail
+        && request.resource.data.ownerEmail in request.resource.data.members
+        && request.resource.data.members.size() <= 20
+        && (request.auth.uid == resource.data.owner
+            || request.resource.data.members.hasAll(resource.data.members));
+
+      allow delete: if false;
+
+      // Registros de cada dia (days/AAAA-MM-DD_<uid>).
+      match /days/{dayId} {
+        allow read, delete: if isMember(fid);
+        allow create, update: if isMember(fid)
+          && request.resource.data.date is string
+          && request.resource.data.events is list
+          && request.resource.data.events.size() <= 500;
+      }
+
+      // Nome e nascimento da bebê.
+      match /config/{docId} {
+        allow read, write: if isMember(fid);
+      }
+    }
+  }
+}
