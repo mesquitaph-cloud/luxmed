@@ -11,4 +11,4 @@ Cada subpasta aqui é um projeto ou trabalho da Carol. Cada uma tem o seu própr
 
 | Pasta | O que é |
 |---|---|
-| `casa-provence/` | Projeto arquitetônico da casa do Provence. |
+| `casa-provence/` | Projeto arquitetônico da casa do Provence (lote P-11, opções G1 e G2). |

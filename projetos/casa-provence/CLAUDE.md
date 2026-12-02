@@ -1,24 +1,64 @@
 # Casa do Provence: projeto arquitetônico
 
-Projeto arquitetônico da casa do Provence, da Carol.
+Projeto arquitetônico da casa da Carol no Parque Ville de Provence (Indaiatuba, SP), quadra P, **lote P-11** (424,82 m²).
 
 ## Status
 
-Projeto recém-criado. Ainda não há informações do terreno, do programa de necessidades ou do estilo.
+Estudo preliminar de plantas. **O trabalho agora é só nas opções G1 e G2.** As opções A a F foram descartadas, mas continuam dentro do arquivo das plantas como histórico. Não gastar tempo com elas.
 
-## Informações do projeto
+## Dados do lote
 
-Registre aqui conforme a Carol for trazendo:
+- Lote em leque (setor de coroa circular) ao redor da Área Verde 2: frente 16,03 m, fundos 12,18 m, profundidade 29,94 m.
+- Recuo frontal de 8 m e recuos laterais de 2 m. Recuo de fundos ainda não informado.
+- Frente do lote voltada para o noroeste e fundos para o sudeste, segundo a seta do norte da planta do loteamento. Falta confirmar com o memorial ou a topografia.
+- Os limites do desenho são retas ligando os cantos da planta do loteamento. Na realidade a frente acompanha a curva da rua.
 
-- Terreno (localização, dimensões, topografia):
-- Programa de necessidades (ambientes, quantidade de quartos, etc.):
-- Estilo e referências:
-- Orçamento e prazos:
+## Opções em estudo
 
-## Decisões e novidades
+As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a posição da área de lazer externa.
 
-(Nenhuma ainda. Anotar aqui cada decisão importante, com a data.)
+**Térreo (G1 e G2)**
+- Garagem para 2 vagas na frente. Hall pequeno com passagem ao lado da garagem.
+- Estar, jantar e cozinha abertos entre si. O jantar e a cozinha abrem para a varanda gourmet por uma porta de vidro de 4 folhas (6,4 m).
+- Lavabo (2,2 m²) ao lado da lavanderia (5,5 m²), com porta para o estar. O lavabo não tem janela e precisa de ventilação mecânica.
+- Área íntima na lateral nordeste, com porta no começo do estar: corredor, escritório 1, escritório 2 (hóspedes), banho e escada em U de 2,1 × 3,0 m. O depósito fica embaixo da escada.
+
+**Superior (igual nas duas)**
+- Suíte master no fundo, com closet e banheiro de janela para a piscina.
+- Dois quartos na frente, com banheiro entre eles, mais rouparia, sala de TV e hall da escada.
+- O pavimento superior é menor que o térreo, e deixa descobertas as lajes da garagem e da cozinha.
+
+**Diferença entre as duas**
+
+| | G1 | G2 |
+|---|---|---|
+| Sauna e banheiro de apoio | Pavilhão no fundo do lote, lado sudoeste | Colado na ponta nordeste da varanda, com portas para o jardim lateral |
+| Jacuzzi (1,8 m) | Lado nordeste da piscina | Lado sudoeste da piscina |
+| Piscina | 9 m² (3,0 × 3,0 m) | 11,5 m² (3,6 × 3,2 m) |
+| Varanda gourmet | 31,7 m² | 24,8 m² |
+| Área coberta do térreo | 157,9 m² (37,2% do lote) | 151,1 m² (35,6% do lote) |
+| Sol na piscina em 21 de junho | 4,9 h | 4,7 h |
+| Sol na piscina em 21 de dezembro | 9,9 h | 10,4 h |
+
+## Pontos de atenção
+
+- Sauna: precisa de ponto elétrico dedicado, ventilação própria e banheiro de apoio ao lado. Jacuzzi: precisa de laje ou base reforçada, ponto elétrico e ponto de água.
+- Os banheiros do superior ficam sobre o jantar e sobre os escritórios do térreo, não sobre banheiros. Isso pede prumadas ou forro rebaixado no térreo.
+- Pé-direito, altura da escada, guarda-corpo e janelas ainda não foram definidos.
+- Os desenhos da área externa mostram só posição e tamanho aproximados.
+- Antes de aprovar: conferir com o regulamento do condomínio e com um arquiteto (taxa de ocupação, permeabilidade, piscina, sauna, muros e gabarito de altura).
 
 ## Arquivos do projeto
 
-(Nenhum ainda.)
+- `plantas-terreo-superior-p11.html`: cópia do artefato "Plantas do térreo e do superior P-11" (claude.ai/artifact/Bn1WCzR86YTwqX9FdVKsmv). Abre no navegador, sem instalar nada. Tem as 8 opções de térreo (A, B, C, D, E, F, G1, G2) e o superior das opções G1 e G2. Os botões G1 e G2 no topo mostram as plantas que valem.
+
+## Informações que ainda faltam
+
+- Programa de necessidades confirmado pela Carol (quartos, escritórios, vagas).
+- Recuo de fundos e regras do condomínio (taxa de ocupação, permeabilidade, gabarito).
+- Topografia do terreno e orientação do norte confirmada.
+- Orçamento e prazos.
+
+## Decisões e novidades
+
+- 2026-12-02: definido que o trabalho segue só com as opções G1 e G2 do lote P-11.
