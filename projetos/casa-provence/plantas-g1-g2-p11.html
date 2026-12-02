@@ -323,9 +323,9 @@ function makeUp(v){
 function makeUpP(v){
  const g=makeG(v), cur=makeUp(v);
  const R=[
-  {n:'Suíte master',t:'int',b:[-2.5,1.6,9.1,12.4],dx:.5,dy:-.85,fs:.38},
-  {n:'Closet',t:'serv',b:[-4.6,-2.5,9.1,10.6],fs:.26,dy:.05},
-  {n:'Banheiro da suíte',l:'Banho suíte',t:'wet',b:[-4.6,-2.5,10.6,13],fs:.24,dx:.5,dy:-.55},
+  {n:'Suíte master',t:'int',b:[-1.7,2.4,9.1,12.4],dx:.6,dy:-.8,fs:.38},
+  {n:'Closet',t:'serv',b:[-4.6,-1.7,9.1,10.5],fs:.26,dx:-.5},
+  {n:'Banheiro da suíte',l:'Banho suíte',t:'wet',b:[-4.6,-1.7,10.5,12.4],fs:.28,dx:.3,dy:-.4},
   {n:'Escada (desce ao térreo)',l:'Escada',sub:'desce',t:'stair',b:[-4.6,-2.5,6.1,9.1],noarea:true},
   {n:'Hall da escada',l:'Hall',t:'stair',b:[-2.5,-.8,6.1,9.1],fs:.3,dx:.1},
   {n:'Corredor',t:'stair',b:[-1.8,-.8,1.0,6.1],rot:true},
@@ -343,15 +343,15 @@ function makeUpP(v){
   R, pool:g.pool, left:'jardim lateral (recuo 2 m)', right:'passagem lateral (recuo 2 m)',
   stats:[['Área do pavimento superior (proposta)',F(tot)+' <small>m²</small>','era '+F(ct)+' m², uma redução de '+F((1-tot/ct)*100)+'%'],['Soma dos dois pavimentos',F(gt+tot)+' <small>m²</small>','térreo '+F(gt)+' m² com varanda e pavilhão']],
   why:[
-   'O banheiro da suíte master continua no fundo da casa, encostado na parede dos fundos, com janela para a varanda gourmet. Ele agora tem '+F(area(R[2]))+' m² (era 8,2 m²).',
-   'A suíte master tem '+F(area(R[0]))+' m² (era 15,2 m²) e o closet, '+F(area(R[1]))+' m² (era 7,8 m²). A porta da suíte abre direto para o hall da escada, sem passar pela sala de TV.',
+   'O banheiro da suíte master continua no fundo da casa, encostado na parede dos fundos, com janela para a varanda gourmet. Ele tem '+F(area(R[2]))+' m² e o closet, '+F(area(R[1]))+' m², contra 5,0 e 3,1 m² na primeira versão da proposta.',
+   'A suíte master tem '+F(area(R[0]))+' m² (era 15,2 m²). A parede da direita fica na mesma linha da parede da sala de TV e do quarto 3, e a parede dos fundos fecha o superior numa linha só. A porta da suíte abre direto para o hall da escada.',
    'Os quartos 2 e 3 continuam suítes: o quarto 2 tem '+F(area(R[8]))+' m² e o banheiro, '+F(area(R[9]))+' m²; o quarto 3 tem '+F(area(R[7]))+' m² e o banheiro, '+F(area(R[10]))+' m². Cada quarto fica com cerca de 10 m², tamanho de quarto de casa de padrão médio.',
    'A sala de TV tem '+F(area(R[6]))+' m² (era 15,6 m²). O corredor e o hall ficaram mais estreitos e somam '+F(area(R[5])+area(R[4]))+' m² (eram 12,3 m²).',
    'O pavimento superior fica 1,0 m mais estreito (7,0 m de largura, contra 8,2 m) e começa 1,0 m atrás da frente do térreo. A escada continua no mesmo lugar do térreo. A laje descoberta sobre a garagem e a cozinha aumenta.'
   ],
   prem:[
    'As horas de sol da piscina continuam as das plantas G1 e G2, calculadas com a casa de dois pavimentos sobre todo o térreo. Com um superior menor o sombreamento real só pode ser igual ou menor.',
-   'A suíte master tem a parte do quarto 1,0 m mais curta que o banheiro e o closet, o que deixa um recorte na parede dos fundos. O banheiro fica na linha dos fundos do térreo, com a janela voltada para a varanda gourmet.',
+   'Os fundos do superior ficam 0,6 m antes dos fundos do térreo (12,4 m contra 13,0 m), o que deixa uma faixa de laje descoberta sobre o jantar. O banheiro da suíte master tem a janela voltada para a varanda gourmet.',
    'O banheiro da suíte master fica sobre o jantar, o do quarto 2 sobre o banho do térreo e o do quarto 3 sobre a garagem e o estar. Isso pede prumadas, forro ou rebaixo de gesso no térreo para a tubulação.',
    'Os quartos 2 e 3 têm 2,8 e 3,2 m de largura. Cabem cama de casal, guarda-roupa e criado-mudo, mas ficam justos para uma segunda cama ou uma mesa de estudo.',
    'Pé-direito, altura da escada, guarda-corpo e vãos das janelas não foram definidos. Antes de aprovar, confira com o regulamento do condomínio e com um arquiteto: gabarito de altura, afastamentos e taxa de ocupação.'
@@ -369,11 +369,11 @@ function makeUpP(v){
    // sala de TV
    s+=rectS([-.1,1.9,5.8,6.6],'rx=".15" '+fur)+rectS([.2,1.6,8.4,9.0],'rx=".08" '+fur);
    // suíte master
-   s+=rectS([-.3,1.4,10.6,12.4],'rx=".1" '+fur)+rectS([-.8,-.4,12.0,12.4],fur)+rectS([1.5,1.6,12.0,12.4],fur).slice(0,0);
+   s+=rectS([.1,1.8,10.6,12.4],'rx=".1" '+fur)+rectS([-.4,0,12.0,12.4],fur)+rectS([1.9,2.3,12.0,12.4],fur);
    // closet
-   s+=rectS([-4.5,-4.1,9.2,10.5],fur);
+   s+=rectS([-4.5,-4.1,9.2,10.4],fur)+rectS([-4.0,-1.9,10.1,10.45],fur);
    // banheiro da suíte
-   s+=rectS([-4.5,-3.6,11.6,12.9],fur)+rectS([-3.2,-2.7,12.4,12.9],'rx=".2" '+fur)+rectS([-4.5,-3.9,10.7,11.3],'rx=".08" '+fur);
+   s+=rectS([-4.5,-3.6,11.4,12.3],fur)+rectS([-2.6,-2.1,11.9,12.35],'rx=".2" '+fur)+rectS([-3.4,-2.9,11.95,12.35],'rx=".08" '+fur);
    // escada
    s+=stairU(-4.6,-2.5,6.3,9.1,.7,true);
    return s; },
@@ -382,11 +382,11 @@ function makeUpP(v){
    s+=doorSvg([-1.8,3.2],[-1.8,4.0],1,[-1,0],'int')+doorSvg([-3.6,4.4],[-2.8,4.4],1,[0,1],'wet');
    s+=doorSvg([-.8,3.2],[-.8,4.0],1,[1,0],'int')+doorSvg([.3,4.3],[1.1,4.3],1,[0,1],'wet');
    s+=doorSvg([-1.6,9.1],[-.8,9.1],2,[0,1],'int');
-   s+=doorSvg([-2.5,9.7],[-2.5,10.5],1,[1,0],'serv')+doorSvg([-2.5,11.3],[-2.5,12.1],1,[1,0],'wet');
+   s+=doorSvg([-1.7,9.65],[-1.7,10.4],1,[-1,0],'serv')+doorSvg([-1.7,11.2],[-1.7,12.0],1,[1,0],'wet');
    s+=win([-4.1,1.0],[-2.5,1.0],'int')+win([-1.6,1.0],[-1.0,1.0],'stair')+win([-.2,1.0],[1.8,1.0],'int');
    s+=win([-4.6,1.6],[-4.6,3.0],'int')+win([-4.6,4.7],[-4.6,5.4],'wet');
-   s+=win([2.4,1.6],[2.4,3.2],'int')+win([2.4,4.5],[2.4,5.2],'wet')+win([2.4,6.3],[2.4,8.7],'soc')+win([1.6,10.2],[1.6,11.6],'int');
-   s+=win([-4.2,13],[-2.9,13],'wet')+win([-1.5,12.4],[1.0,12.4],'int');
+   s+=win([2.4,1.6],[2.4,3.2],'int')+win([2.4,4.5],[2.4,5.2],'wet')+win([2.4,6.3],[2.4,8.7],'soc')+win([2.4,10.2],[2.4,11.6],'int');
+   s+=win([-4.2,12.4],[-2.4,12.4],'wet')+win([-1.0,12.4],[1.6,12.4],'int');
    return s; }
  };
 }

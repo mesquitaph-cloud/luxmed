@@ -33,9 +33,9 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 - A escada fica no mesmo lugar do térreo, 1,0 m mais perto da frente.
 
 **Proposta de superior enxuto (aguardando decisão da Carol)**
-- Mesmo programa (três suítes, sala de TV e hall), mas em 78,4 m², contra 103,3 m² do superior atual (−24%). No artefato, botão "Superior enxuto (proposta)".
+- Mesmo programa (três suítes, sala de TV e hall), mas em 79,8 m², contra 103,3 m² do superior atual (−23%). No artefato, botão "Superior enxuto (proposta)".
 - Item não negociável: o banheiro da suíte master fica na parede dos fundos, com janela para a varanda gourmet.
-- Suíte master 13,5 m², closet 3,1 m² e banheiro 5,0 m². Quarto 2 com 9,5 m² e banheiro de 4,8 m². Quarto 3 com 10,6 m² e banheiro de 4,5 m². Sala de TV 10,9 m².
+- Suíte master 13,5 m², closet 4,1 m² e banheiro 5,5 m². A parede da direita da master fica na linha da parede da sala de TV e do quarto 3, e os fundos do superior formam uma linha só (12,4 m). Quarto 2 com 9,5 m² e banheiro de 4,8 m². Quarto 3 com 10,6 m² e banheiro de 4,5 m². Sala de TV 10,9 m².
 - O volume fica 1,0 m mais estreito e começa 1,0 m atrás da frente do térreo. A porta da master abre direto para o hall da escada.
 - Se a Carol aprovar, a proposta vira o superior oficial e o superior atual é removido do artefato.
 
@@ -74,6 +74,7 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 ## Decisões e novidades
 
 - 2026-12-02: definido que o trabalho segue só com as opções G1 e G2 do lote P-11.
-- 2026-12-02: Carol achou os cômodos do superior grandes. Criada a proposta de superior enxuto (78,4 m²). Regra: o banheiro da suíte master deve ficar virado para o fundo (varanda gourmet).
+- 2026-12-02: na proposta, a suíte master (13,5 m²) foi alinhada com a parede da sala de TV e do quarto 3, e o closet e o banheiro da suíte aumentaram.
+- 2026-12-02: Carol achou os cômodos do superior grandes. Criada a proposta de superior enxuto (79,8 m²). Regra: o banheiro da suíte master deve ficar virado para o fundo (varanda gourmet).
 - 2026-12-02: superior sem rouparia e sem banheiro compartilhado. Quartos 2 e 3 viraram suítes. Suíte master reduzida de 20,5 para 15,2 m².
 - 2026-12-02: escritórios reduzidos para 5,9 m² cada. Escritório 2, escritório 1, banho e escada puxados 1,0 m para a frente, para o jantar ganhar espaço (de 21,9 para 25,6 m²). Superior ajustado junto.
