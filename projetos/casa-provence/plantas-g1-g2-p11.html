@@ -63,7 +63,7 @@ ul.notes.m{color:var(--muted);font-size:13.5px}
 
   <section class="card" aria-label="Planta">
     <div class="seg" role="group" aria-label="Opção de planta"><button type="button" id="oG" aria-pressed="true" aria-label="Opção G1">G1</button><button type="button" id="oH" aria-pressed="false" aria-label="Opção G2">G2</button></div>
-    <div class="seg" id="floorSeg" role="group" aria-label="Pavimento"><button type="button" id="fT" aria-pressed="true">Térreo</button><button type="button" id="fS" aria-pressed="false">Superior</button></div>
+    <div class="seg" id="floorSeg" role="group" aria-label="Pavimento"><button type="button" id="fT" aria-pressed="true">Térreo</button><button type="button" id="fS" aria-pressed="false">Superior atual</button><button type="button" id="fP" aria-pressed="false">Superior enxuto (proposta)</button></div>
     <p class="hint" id="optDesc" style="margin:-2px 0 10px"></p>
     <div class="seg" role="group" aria-label="Enquadramento">
       <button type="button" id="vHouse" aria-pressed="true">Casa</button>
@@ -320,8 +320,79 @@ function makeUp(v){
    return s; }
  };
 }
+function makeUpP(v){
+ const g=makeG(v), cur=makeUp(v);
+ const R=[
+  {n:'Suíte master',t:'int',b:[-2.5,1.6,9.1,12.4],dx:.5,dy:-.85,fs:.38},
+  {n:'Closet',t:'serv',b:[-4.6,-2.5,9.1,10.6],fs:.26,dy:.05},
+  {n:'Banheiro da suíte',l:'Banho suíte',t:'wet',b:[-4.6,-2.5,10.6,13],fs:.24,dx:.5,dy:-.55},
+  {n:'Escada (desce ao térreo)',l:'Escada',sub:'desce',t:'stair',b:[-4.6,-2.5,6.1,9.1],noarea:true},
+  {n:'Hall da escada',l:'Hall',t:'stair',b:[-2.5,-.8,6.1,9.1],fs:.3,dx:.1},
+  {n:'Corredor',t:'stair',b:[-1.8,-.8,1.0,6.1],rot:true},
+  {n:'Sala de TV',t:'soc',b:[-.8,2.4,5.7,9.1],fs:.36,dy:0},
+  {n:'Quarto 3 (suíte)',l:'Quarto 3',t:'int',b:[-.8,2.4,1.0,4.3],fs:.34,dy:.8},
+  {n:'Quarto 2 (suíte)',l:'Quarto 2',t:'int',b:[-4.6,-1.8,1.0,4.4],fs:.34,dy:.8},
+  {n:'Banheiro do quarto 2',l:'Banho',t:'wet',b:[-4.6,-1.8,4.4,6.1],fs:.26,dx:.85,dy:-.1},
+  {n:'Banheiro do quarto 3',l:'Banho',t:'wet',b:[-.8,2.4,4.3,5.7],fs:.26,dx:1.0,dy:-.1}
+ ];
+ const tot=R.reduce((a,r)=>a+area(r),0), gt=g.R.reduce((a,r)=>a+area(r),0), ct=cur.R.reduce((a,r)=>a+area(r),0);
+ const F=n=>f1(n);
+ return {
+  name:'Proposta de superior para G'+v, upper:true, floorName:'pavimento superior (proposta)', tableTitle:'Ambientes do pavimento superior, proposta', totLabel:'Total do pavimento superior (proposta)', ghost:g,
+  desc:'Proposta para a G'+v+' com o superior mais enxuto: as mesmas três suítes, sala de TV e hall, em cômodos menores e num volume mais estreito. A suíte master continua no fundo, com o banheiro de janela para a varanda gourmet.',
+  R, pool:g.pool, left:'jardim lateral (recuo 2 m)', right:'passagem lateral (recuo 2 m)',
+  stats:[['Área do pavimento superior (proposta)',F(tot)+' <small>m²</small>','era '+F(ct)+' m², uma redução de '+F((1-tot/ct)*100)+'%'],['Soma dos dois pavimentos',F(gt+tot)+' <small>m²</small>','térreo '+F(gt)+' m² com varanda e pavilhão']],
+  why:[
+   'O banheiro da suíte master continua no fundo da casa, encostado na parede dos fundos, com janela para a varanda gourmet. Ele agora tem '+F(area(R[2]))+' m² (era 8,2 m²).',
+   'A suíte master tem '+F(area(R[0]))+' m² (era 15,2 m²) e o closet, '+F(area(R[1]))+' m² (era 7,8 m²). A porta da suíte abre direto para o hall da escada, sem passar pela sala de TV.',
+   'Os quartos 2 e 3 continuam suítes: o quarto 2 tem '+F(area(R[8]))+' m² e o banheiro, '+F(area(R[9]))+' m²; o quarto 3 tem '+F(area(R[7]))+' m² e o banheiro, '+F(area(R[10]))+' m². Cada quarto fica com cerca de 10 m², tamanho de quarto de casa de padrão médio.',
+   'A sala de TV tem '+F(area(R[6]))+' m² (era 15,6 m²). O corredor e o hall ficaram mais estreitos e somam '+F(area(R[5])+area(R[4]))+' m² (eram 12,3 m²).',
+   'O pavimento superior fica 1,0 m mais estreito (7,0 m de largura, contra 8,2 m) e começa 1,0 m atrás da frente do térreo. A escada continua no mesmo lugar do térreo. A laje descoberta sobre a garagem e a cozinha aumenta.'
+  ],
+  prem:[
+   'As horas de sol da piscina continuam as das plantas G1 e G2, calculadas com a casa de dois pavimentos sobre todo o térreo. Com um superior menor o sombreamento real só pode ser igual ou menor.',
+   'A suíte master tem a parte do quarto 1,0 m mais curta que o banheiro e o closet, o que deixa um recorte na parede dos fundos. O banheiro fica na linha dos fundos do térreo, com a janela voltada para a varanda gourmet.',
+   'O banheiro da suíte master fica sobre o jantar, o do quarto 2 sobre o banho do térreo e o do quarto 3 sobre a garagem e o estar. Isso pede prumadas, forro ou rebaixo de gesso no térreo para a tubulação.',
+   'Os quartos 2 e 3 têm 2,8 e 3,2 m de largura. Cabem cama de casal, guarda-roupa e criado-mudo, mas ficam justos para uma segunda cama ou uma mesa de estudo.',
+   'Pé-direito, altura da escada, guarda-corpo e vãos das janelas não foram definidos. Antes de aprovar, confira com o regulamento do condomínio e com um arquiteto: gabarito de altura, afastamentos e taxa de ocupação.'
+  ],
+  deco(){ return txtRot(4.1,6.6,'laje do térreo, sem cobertura',.3,'fill="var(--muted)"'); },
+  furn(){ let s='';
+   // quarto 2
+   s+=rectS([-4.5,-2.6,1.3,2.7],'rx=".1" '+fur)+rectS([-2.4,-1.85,1.1,2.8],fur);
+   // banheiro do quarto 2
+   s+=rectS([-4.5,-3.7,4.5,6.0],fur)+rectS([-2.3,-1.9,5.6,6.05],'rx=".2" '+fur);
+   // quarto 3
+   s+=rectS([.4,2.3,1.3,2.7],'rx=".1" '+fur)+rectS([1.9,2.3,2.75,3.1],fur)+rectS([-.75,-.2,1.1,2.8],fur);
+   // banheiro do quarto 3
+   s+=rectS([-.7,.2,4.4,5.6],fur)+rectS([2.05,2.35,5.25,5.65],'rx=".2" '+fur);
+   // sala de TV
+   s+=rectS([-.1,1.9,5.8,6.6],'rx=".15" '+fur)+rectS([.2,1.6,8.4,9.0],'rx=".08" '+fur);
+   // suíte master
+   s+=rectS([-.3,1.4,10.6,12.4],'rx=".1" '+fur)+rectS([-.8,-.4,12.0,12.4],fur)+rectS([1.5,1.6,12.0,12.4],fur).slice(0,0);
+   // closet
+   s+=rectS([-4.5,-4.1,9.2,10.5],fur);
+   // banheiro da suíte
+   s+=rectS([-4.5,-3.6,11.6,12.9],fur)+rectS([-3.2,-2.7,12.4,12.9],'rx=".2" '+fur)+rectS([-4.5,-3.9,10.7,11.3],'rx=".08" '+fur);
+   // escada
+   s+=stairU(-4.6,-2.5,6.3,9.1,.7,true);
+   return s; },
+  open(){ return erase([-.8,6.0],[-.8,8.9],'soc')+erase([-2.5,6.5],[-2.5,8.7],'stair')+erase([-1.75,6.1],[-.85,6.1],'stair'); },
+  doors(){ let s='';
+   s+=doorSvg([-1.8,3.2],[-1.8,4.0],1,[-1,0],'int')+doorSvg([-3.6,4.4],[-2.8,4.4],1,[0,1],'wet');
+   s+=doorSvg([-.8,3.2],[-.8,4.0],1,[1,0],'int')+doorSvg([.3,4.3],[1.1,4.3],1,[0,1],'wet');
+   s+=doorSvg([-1.6,9.1],[-.8,9.1],2,[0,1],'int');
+   s+=doorSvg([-2.5,9.7],[-2.5,10.5],1,[1,0],'serv')+doorSvg([-2.5,11.3],[-2.5,12.1],1,[1,0],'wet');
+   s+=win([-4.1,1.0],[-2.5,1.0],'int')+win([-1.6,1.0],[-1.0,1.0],'stair')+win([-.2,1.0],[1.8,1.0],'int');
+   s+=win([-4.6,1.6],[-4.6,3.0],'int')+win([-4.6,4.7],[-4.6,5.4],'wet');
+   s+=win([2.4,1.6],[2.4,3.2],'int')+win([2.4,4.5],[2.4,5.2],'wet')+win([2.4,6.3],[2.4,8.7],'soc')+win([1.6,10.2],[1.6,11.6],'int');
+   s+=win([-4.2,13],[-2.9,13],'wet')+win([-1.5,12.4],[1.0,12.4],'int');
+   return s; }
+ };
+}
 const OPTS={G:makeG(1),H:makeG(2)};
 const UPS={G:makeUp(1),H:makeUp(2)};
+const UPSP={G:makeUpP(1),H:makeUpP(2)};
 let opt='G', view='house', floor='T';
 
 function build(O){
@@ -387,8 +458,8 @@ function build(O){
 
 function render(){
   const hasUp=opt==='G'||opt==='H'; if(!hasUp) floor='T';
-  const O=(floor==='S'&&hasUp)?UPS[opt]:OPTS[opt];
-  $('floorSeg').hidden=!hasUp; $('fT').setAttribute('aria-pressed',floor==='T'); $('fS').setAttribute('aria-pressed',floor==='S');
+  const O=(floor==='S'&&hasUp)?UPS[opt]:(floor==='P'&&hasUp)?UPSP[opt]:OPTS[opt];
+  $('floorSeg').hidden=!hasUp; $('fT').setAttribute('aria-pressed',floor==='T'); $('fS').setAttribute('aria-pressed',floor==='S'); $('fP').setAttribute('aria-pressed',floor==='P');
   const vb=view==='house'?'-7.2 -2 14.4 25.4':'-11 -10 22 50';
   $('plan').innerHTML='<svg viewBox="'+vb+'" role="img" aria-label="Planta do '+(O.floorName||'térreo')+', '+O.name+'" font-family="IBM Plex Sans, system-ui, sans-serif">'+build(O)+'</svg>';
   $('vHouse').setAttribute('aria-pressed',view==='house'); $('vLot').setAttribute('aria-pressed',view==='lot');
@@ -409,6 +480,7 @@ function render(){
 }
 $('fT').addEventListener('click',()=>{ floor='T'; render(); });
 $('fS').addEventListener('click',()=>{ floor='S'; render(); });
+$('fP').addEventListener('click',()=>{ floor='P'; render(); });
 $('vHouse').addEventListener('click',()=>{ view='house'; render(); });
 $('vLot').addEventListener('click',()=>{ view='lot'; render(); });
 $('oG').addEventListener('click',()=>{ opt='G'; render(); });
