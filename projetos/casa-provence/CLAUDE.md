@@ -50,7 +50,8 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 
 ## Arquivos do projeto
 
-- `plantas-terreo-superior-p11.html`: cópia do artefato "Plantas do térreo e do superior P-11" (claude.ai/artifact/Bn1WCzR86YTwqX9FdVKsmv). Abre no navegador, sem instalar nada. Tem as 8 opções de térreo (A, B, C, D, E, F, G1, G2) e o superior das opções G1 e G2. Os botões G1 e G2 no topo mostram as plantas que valem.
+- `plantas-g1-g2-p11.html`: versão de trabalho, só com G1 e G2 (térreo e superior). Artefato publicado: claude.ai/artifact/UDWfBBx3yFwYNq8a6cytJR. Sempre que a planta mudar, atualizar esse arquivo e republicar o artefato.
+- `plantas-terreo-superior-p11.html`: cópia do artefato "Plantas do térreo e do superior P-11" (claude.ai/artifact/Bn1WCzR86YTwqX9FdVKsmv). Abre no navegador, sem instalar nada. Tem as 8 opções de térreo (A, B, C, D, E, F, G1, G2) e o superior das opções G1 e G2. É o arquivo original, guardado como histórico.
 
 ## Informações que ainda faltam
 
