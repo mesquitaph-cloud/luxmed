@@ -26,10 +26,11 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 - O jantar tem 25,6 m², com 1,0 m a mais de comprimento, porque a ala íntima foi puxada 1,0 m para a frente.
 
 **Superior (igual nas duas)**
-- Suíte master no fundo, com closet e banheiro de janela para a piscina.
-- Dois quartos na frente, com banheiro entre eles, mais rouparia, sala de TV e hall da escada.
+- Três suítes. Suíte master no fundo (15,2 m²), com closet (7,8 m²) e banheiro (8,2 m²) de janela para a piscina. Só se entra nela pela sala de TV.
+- Quarto 2 (11,7 m²) e quarto 3 (14,3 m²) na frente, cada um com banheiro próprio (5,4 e 6,6 m²). Sem rouparia e sem banheiro compartilhado.
+- Sala de TV (15,6 m²) no centro e hall da escada.
 - O pavimento superior é menor que o térreo, e deixa descobertas as lajes da garagem e da cozinha.
-- A escada subiu junto com o térreo (1,0 m para a frente). A suíte (20,5 m²), o closet (7,8 m²) e o banheiro da suíte (8,2 m²) ficaram maiores. O banheiro dos quartos (4,5 m²) e a rouparia (2,1 m²) ficaram menores.
+- A escada fica no mesmo lugar do térreo, 1,0 m mais perto da frente.
 
 **Diferença entre as duas**
 
@@ -66,4 +67,5 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 ## Decisões e novidades
 
 - 2026-12-02: definido que o trabalho segue só com as opções G1 e G2 do lote P-11.
+- 2026-12-02: superior sem rouparia e sem banheiro compartilhado. Quartos 2 e 3 viraram suítes. Suíte master reduzida de 20,5 para 15,2 m².
 - 2026-12-02: escritórios reduzidos para 5,9 m² cada. Escritório 2, escritório 1, banho e escada puxados 1,0 m para a frente, para o jantar ganhar espaço (de 21,9 para 25,6 m²). Superior ajustado junto.
