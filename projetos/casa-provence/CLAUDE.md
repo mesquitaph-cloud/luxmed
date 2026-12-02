@@ -22,11 +22,14 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 - Estar, jantar e cozinha abertos entre si. O jantar e a cozinha abrem para a varanda gourmet por uma porta de vidro de 4 folhas (6,4 m).
 - Lavabo (2,2 m²) ao lado da lavanderia (5,5 m²), com porta para o estar. O lavabo não tem janela e precisa de ventilação mecânica.
 - Área íntima na lateral nordeste, com porta no começo do estar: corredor, escritório 1, escritório 2 (hóspedes), banho e escada em U de 2,1 × 3,0 m. O depósito fica embaixo da escada.
+- Os dois escritórios têm 5,9 m² (2,7 × 2,2 m). A porta do escritório 2 abre para o hall de entrada.
+- O jantar tem 25,6 m², com 1,0 m a mais de comprimento, porque a ala íntima foi puxada 1,0 m para a frente.
 
 **Superior (igual nas duas)**
 - Suíte master no fundo, com closet e banheiro de janela para a piscina.
 - Dois quartos na frente, com banheiro entre eles, mais rouparia, sala de TV e hall da escada.
 - O pavimento superior é menor que o térreo, e deixa descobertas as lajes da garagem e da cozinha.
+- A escada subiu junto com o térreo (1,0 m para a frente). A suíte (20,5 m²), o closet (7,8 m²) e o banheiro da suíte (8,2 m²) ficaram maiores. O banheiro dos quartos (4,5 m²) e a rouparia (2,1 m²) ficaram menores.
 
 **Diferença entre as duas**
 
@@ -63,3 +66,4 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 ## Decisões e novidades
 
 - 2026-12-02: definido que o trabalho segue só com as opções G1 e G2 do lote P-11.
+- 2026-12-02: escritórios reduzidos para 5,9 m² cada. Escritório 2, escritório 1, banho e escada puxados 1,0 m para a frente, para o jantar ganhar espaço (de 21,9 para 25,6 m²). Superior ajustado junto.
