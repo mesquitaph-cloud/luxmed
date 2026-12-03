@@ -324,8 +324,8 @@ function makeUpP(v){
  const g=makeG(v), cur=makeUp(v);
  const R=[
   {n:'Suíte master',t:'int',b:[-.8,2.4,8.4,13],dx:.2,dy:-.9,fs:.34},
-  {n:'Closet',t:'serv',b:[-4.6,-.8,9.1,10.5],fs:.26,dx:-.85},
-  {n:'Banheiro da suíte',l:'Banho suíte',t:'wet',b:[-4.6,-.8,10.5,13],fs:.26,dx:1.0,dy:-.7},
+  {n:'Closet',t:'serv',b:[-4.6,-.8,9.1,10.9],fs:.26,dx:-.85,dy:.1},
+  {n:'Banheiro da suíte',l:'Banho suíte',t:'wet',b:[-4.6,-.8,10.9,13],fs:.26,dx:.3,dy:-.2},
   {n:'Escada (desce ao térreo)',l:'Escada',sub:'desce',t:'stair',b:[-4.6,-2.5,6.1,9.1],noarea:true},
   {n:'Hall da escada',l:'Hall',t:'stair',b:[-2.5,-.8,6.1,9.1],fs:.3,dx:.1},
   {n:'Corredor',t:'stair',b:[-1.8,-.8,1.0,6.1],rot:true},
@@ -343,7 +343,7 @@ function makeUpP(v){
   R, pool:g.pool, left:'jardim lateral (recuo 2 m)', right:'passagem lateral (recuo 2 m)',
   stats:[['Área do pavimento superior (proposta)',F(tot)+' <small>m²</small>','era '+F(ct)+' m², uma redução de '+F((1-tot/ct)*100)+'%'],['Soma dos dois pavimentos',F(gt+tot)+' <small>m²</small>','térreo '+F(gt)+' m² com varanda e pavilhão']],
   why:[
-   'O banheiro da suíte master fica no fundo da casa, com janela para a varanda gourmet. Tem '+F(area(R[2]))+' m², com banheira de frente para essa janela, chuveiro, bancada com duas cubas e vaso sanitário. O closet tem '+F(area(R[1]))+' m².',
+   'O banheiro da suíte master fica no fundo da casa, com janela para a varanda gourmet. Tem '+F(area(R[2]))+' m², com banheira deitada junto à janela, chuveiro, bancada com duas cubas e vaso sanitário. O closet tem '+F(area(R[1]))+' m² e dá acesso ao banheiro: a porta do banheiro abre para o closet, não para o quarto.',
    'A suíte master tem '+F(area(R[0]))+' m² (era 15,2 m²); com closet e banheiro, o conjunto da suíte soma '+F(area(R[0])+area(R[1])+area(R[2]))+' m². A parede da direita fica na mesma linha da parede da sala de TV e do quarto 3, e a parede dos fundos fecha o superior numa linha só. A porta da suíte não abre na sala de TV: do hall da escada entra-se no closet, e do closet no quarto.',
    'Os quartos 2 e 3 continuam suítes: o quarto 2 tem '+F(area(R[8]))+' m² e o banheiro, '+F(area(R[9]))+' m²; o quarto 3 tem '+F(area(R[7]))+' m² e o banheiro, '+F(area(R[10]))+' m². Cada quarto fica com cerca de 10 m², tamanho de quarto de casa de padrão médio.',
    'A sala de TV tem '+F(area(R[6]))+' m² (era 15,6 m²) e cedeu faixa para a suíte master. O corredor e o hall ficaram mais estreitos e somam '+F(area(R[5])+area(R[4]))+' m² (eram 12,3 m²).',
@@ -371,9 +371,12 @@ function makeUpP(v){
    // suíte master
    s+=rectS([0,1.7,11.2,13.0],'rx=".1" '+fur)+rectS([-.5,-.1,12.6,13.0],fur)+rectS([1.8,2.2,12.6,13.0],fur);
    // closet
-   s+=rectS([-4.5,-4.1,9.2,10.4],fur)+rectS([-4.0,-2.0,10.1,10.45],fur);
+   s+=rectS([-4.5,-4.1,9.2,10.8],fur)+rectS([-4.0,-2.3,10.45,10.85],fur);
    // banheiro da suíte
-   s+=rectS([-3.25,-2.45,11.2,12.75],'rx=".4" fill="var(--glass)" stroke="var(--glassl)" stroke-width=".06"')+rectS([-3.1,-2.6,11.4,12.55],'rx=".3" '+fur)+txtRot(-2.85,11.95,'banheira',.2,'fill="var(--ink)"')+rectS([-4.5,-3.6,11.85,12.9],fur)+txt(-4.05,12.35,'chuveiro',.2,'fill="var(--ink)"')+rectS([-4.5,-2.9,10.55,11.1],fur)+rectS([-4.2,-3.8,10.62,11.03],'rx=".15" '+fur)+rectS([-3.5,-3.1,10.62,11.03],'rx=".15" '+fur)+txt(-3.75,11.4,'bancada',.2,'fill="var(--ink)"')+rectS([-1.5,-1.05,12.3,12.9],'rx=".2" '+fur)+rectS([-1.5,-1.05,12.75,12.92],fur)+txt(-1.28,12.1,'vaso',.2,'fill="var(--ink)"');
+   s+=rectS([-3.5,-1.5,12.1,12.9],'rx=".4" fill="var(--glass)" stroke="var(--glassl)" stroke-width=".06"')+rectS([-3.35,-1.65,12.25,12.75],'rx=".3" '+fur)+txt(-2.5,12.55,'banheira',.2,'fill="var(--ink)"')
+   +rectS([-4.5,-3.6,12.0,12.9],fur)+txt(-4.05,12.5,'chuveiro',.2,'fill="var(--ink)"')
+   +rectS([-4.5,-3.9,11.05,11.9],fur)+rectS([-4.42,-4.0,11.15,11.5],'rx=".15" '+fur)+rectS([-4.42,-4.0,11.5,11.8],'rx=".15" '+fur)
+   +rectS([-1.35,-.88,11.5,11.95],'rx=".2" '+fur)+rectS([-1.2,-.88,11.5,11.62],fur)+txt(-1.25,12.55,'vaso',.2,'fill="var(--ink)"');
    // escada
    s+=stairU(-4.6,-2.5,6.3,9.1,.7,true);
    return s; },
@@ -382,7 +385,7 @@ function makeUpP(v){
    s+=doorSvg([-1.8,3.2],[-1.8,4.0],1,[-1,0],'int')+doorSvg([-3.6,4.4],[-2.8,4.4],1,[0,1],'wet');
    s+=doorSvg([-.8,3.2],[-.8,4.0],1,[1,0],'int')+doorSvg([.3,4.3],[1.1,4.3],1,[0,1],'wet');
    s+=doorSvg([-2.3,9.1],[-1.5,9.1],1,[0,1],'serv');
-   s+=doorSvg([-.8,9.6],[-.8,10.4],1,[1,0],'int')+doorSvg([-.8,11.2],[-.8,12.0],1,[1,0],'wet');
+   s+=doorSvg([-.8,9.6],[-.8,10.4],1,[1,0],'int')+doorSvg([-1.9,10.9],[-1.1,10.9],1,[0,-1],'wet');
    s+=win([-4.1,1.0],[-2.5,1.0],'int')+win([-1.6,1.0],[-1.0,1.0],'stair')+win([-.2,1.0],[1.8,1.0],'int');
    s+=win([-4.6,1.6],[-4.6,3.0],'int')+win([-4.6,4.7],[-4.6,5.4],'wet');
    s+=win([2.4,1.6],[2.4,3.2],'int')+win([2.4,4.5],[2.4,5.2],'wet')+win([2.4,6.1],[2.4,8.0],'soc')+win([2.4,8.9],[2.4,9.7],'int')+win([2.4,10.2],[2.4,11.8],'int');
