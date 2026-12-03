@@ -69,6 +69,9 @@ ul.notes.m{color:var(--muted);font-size:13.5px}
       <button type="button" id="vHouse" aria-pressed="true">Casa</button>
       <button type="button" id="vLot" aria-pressed="false">Lote com ruas</button>
     </div>
+    <div class="seg" id="sunSeg" role="group" aria-label="Data do sol"><button type="button" data-d="off" aria-pressed="false">Sem sol</button><button type="button" data-d="jun" aria-pressed="true">21 de junho</button><button type="button" data-d="set" aria-pressed="false">Equinócios</button><button type="button" data-d="dez" aria-pressed="false">21 de dezembro</button></div>
+    <div id="sunCtl" style="display:flex;align-items:center;gap:10px;margin:0 0 8px"><label for="hour" style="font-size:13px;color:var(--muted)">Hora solar</label><input id="hour" type="range" min="5" max="19" step="0.25" value="15" style="flex:1"><b id="hourV" style="min-width:48px;text-align:right;font-size:14px"></b></div>
+    <p class="hint" id="sunInfo" style="margin:0 0 10px"></p>
     <div id="plan"></div>
     <p class="hint">Linha vermelha tracejada: recuos. Área verde clara: onde a casa pode ficar. Na vista "Lote com ruas" aparece a bússola, com setas amarelas para o sol de inverno ao meio-dia (vem do norte) e para o nascer e o pôr do sol de verão.</p>
   </section>
@@ -395,7 +398,39 @@ function makeUpP(v){
 }
 const OPTS={G:makeG(1),H:makeG(2)};
 const UPSP={G:makeUpP(1),H:makeUpP(2)};
-let opt='G', view='house', floor='T';
+let opt='G', view='house', floor='T', sunD='jun', sunH=15;
+const LAT=-23.1*Math.PI/180, DECL={jun:23.44,set:0,dez:-23.44};
+function sunPos(d,h){ const de=DECL[d]*Math.PI/180, H=(h-12)*15*Math.PI/180;
+  const sa=Math.sin(LAT)*Math.sin(de)+Math.cos(LAT)*Math.cos(de)*Math.cos(H), alt=Math.asin(sa);
+  let A=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(LAT)-Math.tan(de)*Math.cos(LAT))*180/Math.PI+180; A=(A+360)%360;
+  return {alt:alt*180/Math.PI, az:A}; }
+const AZN=['norte','nordeste','leste','sudeste','sul','sudoeste','oeste','noroeste'];
+function azName(a){ return AZN[Math.round(a/45)%8]; }
+function sdir(deg){ const a=deg*Math.PI/180; return [Math.cos(a-226.5*Math.PI/180),-Math.cos(a-136.5*Math.PI/180)]; }
+function hull(pts){ pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]); const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]); const lo=[],up=[];
+  pts.forEach(p=>{ while(lo.length>1&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0) lo.pop(); lo.push(p); });
+  pts.slice().reverse().forEach(p=>{ while(up.length>1&&cr(up[up.length-2],up[up.length-1],p)<=0) up.pop(); up.push(p); });
+  lo.pop(); up.pop(); return lo.concat(up); }
+function sunShadow(O){
+  if(sunD==='off') return '';
+  const sp=sunPos(sunD,sunH); if(sp.alt<2) return '';
+  const d=sdir(sp.az), len=Math.min(30,1/Math.tan(sp.alt*Math.PI/180));
+  let g='';
+  [[OPTS[opt].R,3.2],[UPSP[opt].R,6.8]].forEach(([R,h])=>{ R.forEach(r=>{ if(r.open) return; const b=r.b;
+    const c=[P([b[0],b[2]]),P([b[1],b[2]]),P([b[1],b[3]]),P([b[0],b[3]])], o=[-d[0]*len*h,-d[1]*len*h];
+    const hp=hull(c.concat(c.map(q=>[q[0]+o[0],q[1]+o[1]])));
+    g+='<polygon points="'+hp.map(q=>q[0].toFixed(2)+','+q[1].toFixed(2)).join(' ')+'"/>'; }); });
+  let s='<g fill="var(--ink)" opacity=".3">'+g+'</g>';
+  O.R.forEach(r=>{ s+=rectS(r.b,'fill="var('+FILL[r.t]+')"'); }); s+=O.deco();
+  return s; }
+function sunMarker(){
+  if(sunD==='off') return '';
+  const sp=sunPos(sunD,sunH), cx=5.1, cy=1.0;
+  let s='<circle cx="'+cx+'" cy="'+cy+'" r="1.15" fill="var(--card)" stroke="var(--line)" stroke-width=".06"/>';
+  const n=sdir(0); s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+n[0]*.85)+'" y2="'+(cy+n[1]*.85)+'" stroke="var(--muted)" stroke-width=".07"/><text x="'+(cx+n[0]*.85)+'" y="'+(cy+n[1]*.85+.1)+'" font-size=".3" text-anchor="middle" fill="var(--muted)" font-weight="700">N</text>';
+  if(sp.alt>0){ const d=sdir(sp.az), r=.55+.5*(1-sp.alt/90); s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+d[0]*r)+'" y2="'+(cy+d[1]*r)+'" stroke="var(--sun)" stroke-width=".12"/><circle cx="'+(cx+d[0]*r)+'" cy="'+(cy+d[1]*r)+'" r=".2" fill="var(--sun)"/>'; }
+  return s; }
+
 
 function build(O){
   let s='';
@@ -424,6 +459,7 @@ function build(O){
   const pcx=(pw.water[0]+pw.water[1])/2;
   s+=txt(pcx,pw.ly,'Piscina',.42,'fill="var(--ink)" font-weight="600"')+txt(pcx,pw.ly-.5,pw.lab,.34,'fill="var(--ink)"'); }
 
+  s+=sunShadow(O);
   s+=O.furn();
   O.R.forEach(r=>{ if(r.open) return; s+=rectS(r.b,'fill="none" stroke="var(--wall)" stroke-width=".18" stroke-linejoin="miter"'); });
   const vr=O.R.find(r=>r.open);
@@ -446,6 +482,7 @@ function build(O){
     lines.forEach((l,i)=>{ s+=txt(cx,y0-i*step,l[0],l[1],l[2]); });
   });
 
+  s+=sunMarker();
   s+=line([-5,-.55],[5,-.55],'stroke="var(--muted)" stroke-width=".05"')+txt(0,-1.05,'10,0 m',.4,'fill="var(--muted)"');
 
   const cx=7.3, cy=-7.6;
@@ -467,6 +504,14 @@ function render(){
   $('vHouse').setAttribute('aria-pressed',view==='house'); $('vLot').setAttribute('aria-pressed',view==='lot');
   ['G','H'].forEach(k=>$('o'+k).setAttribute('aria-pressed',opt===k));
   $('optDesc').textContent=O.desc;
+  document.querySelectorAll('#sunSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===sunD));
+  $('sunCtl').hidden=sunD==='off'; $('sunInfo').hidden=sunD==='off';
+  if(sunD!=='off'){ const hh=Math.floor(sunH), mm=Math.round((sunH-hh)*60); $('hourV').textContent=String(hh).padStart(2,'0')+':'+String(mm).padStart(2,'0');
+    const sp=sunPos(sunD,sunH);
+    const F=[['frente (noroeste)',316.5],['fundos e varanda (sudeste)',136.5],['lateral do lado do lote 10 (nordeste)',46.5],['lateral do lado do lote 12 (sudoeste)',226.5]];
+    const hrs=F.map(f=>{ let n=0; for(let h=4;h<20;h+=1/12){ const q=sunPos(sunD,h); if(q.alt>3&&Math.cos((q.az-f[1])*Math.PI/180)>.15) n++; } return f[0]+' '+(n/12).toFixed(1).replace('.',',')+' h'; });
+    const nm={jun:'21 de junho',set:'21 de março e 21 de setembro',dez:'21 de dezembro'}[sunD];
+    $('sunInfo').innerHTML=(sp.alt>0?'Às '+$('hourV').textContent+' o sol está a '+Math.round(sp.alt)+'° de altura, vindo do '+azName(sp.az)+'. A sombra cinza considera a casa com 3,2 m no térreo e 6,8 m no superior.':'Às '+$('hourV').textContent+' o sol ainda não nasceu ou já se pôs.')+'<br>Horas de sol direto em cada fachada em '+nm+': '+hrs.join('; ')+'. Não considera as casas vizinhas.'; }
   // números
   const tot=O.R.reduce((a,r)=>a+area(r),0);
   const w=[['Largura útil entre recuos','11,0 <small>m na frente</small>','8,2 m no fundo do lote'],['Profundidade a partir do recuo','21,9 <small>m</small>','lote com 29,94 m']];
@@ -480,6 +525,8 @@ function render(){
   $('whyT').textContent=O.upper?'Como funciona o '+O.floorName:'Como a '+O.name.toLowerCase()+' funciona';
   $('prem').innerHTML=O.prem.map(x=>'<li>'+x+'</li>').join('');
 }
+document.querySelectorAll('#sunSeg button').forEach(b=>b.addEventListener('click',()=>{ sunD=b.dataset.d; render(); }));
+$('hour').addEventListener('input',e=>{ sunH=+e.target.value; render(); });
 $('fT').addEventListener('click',()=>{ floor='T'; render(); });
 $('fP').addEventListener('click',()=>{ floor='P'; render(); });
 $('vHouse').addEventListener('click',()=>{ view='house'; render(); });
