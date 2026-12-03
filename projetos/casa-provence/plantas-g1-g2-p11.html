@@ -420,7 +420,9 @@ function sunShadow(O){
     const c=[P([b[0],b[2]]),P([b[1],b[2]]),P([b[1],b[3]]),P([b[0],b[3]])], o=[-d[0]*len*h,-d[1]*len*h];
     const hp=hull(c.concat(c.map(q=>[q[0]+o[0],q[1]+o[1]])));
     g+='<polygon points="'+hp.map(q=>q[0].toFixed(2)+','+q[1].toFixed(2)).join(' ')+'"/>'; }); });
-  let s='<g fill="var(--ink)" opacity=".3">'+g+'</g>';
+  let s='<defs><mask id="sunm" maskUnits="userSpaceOnUse" x="-11" y="-10" width="22" height="52"><polygon points="-8.015,29.94 8.015,29.94 6.09,0 -6.09,0" fill="#fff"/><g fill="#000">'+g+'</g></mask></defs>';
+  s+='<rect x="-11" y="-10" width="22" height="52" fill="var(--sun)" opacity=".3" mask="url(#sunm)"/>';
+  s+='<g fill="var(--ink)" opacity=".3">'+g+'</g>';
   O.R.forEach(r=>{ s+=rectS(r.b,'fill="var('+FILL[r.t]+')"'); }); s+=O.deco();
   return s; }
 function sunMarker(){
@@ -511,7 +513,7 @@ function render(){
     const F=[['frente (noroeste)',316.5],['fundos e varanda (sudeste)',136.5],['lateral do lado do lote 10 (nordeste)',46.5],['lateral do lado do lote 12 (sudoeste)',226.5]];
     const hrs=F.map(f=>{ let n=0; for(let h=4;h<20;h+=1/12){ const q=sunPos(sunD,h); if(q.alt>3&&Math.cos((q.az-f[1])*Math.PI/180)>.15) n++; } return f[0]+' '+(n/12).toFixed(1).replace('.',',')+' h'; });
     const nm={jun:'21 de junho',set:'21 de março e 21 de setembro',dez:'21 de dezembro'}[sunD];
-    $('sunInfo').innerHTML=(sp.alt>0?'Às '+$('hourV').textContent+' o sol está a '+Math.round(sp.alt)+'° de altura, vindo do '+azName(sp.az)+'. A sombra cinza considera a casa com 3,2 m no térreo e 6,8 m no superior.':'Às '+$('hourV').textContent+' o sol ainda não nasceu ou já se pôs.')+'<br>Horas de sol direto em cada fachada em '+nm+': '+hrs.join('; ')+'. Não considera as casas vizinhas.'; }
+    $('sunInfo').innerHTML=(sp.alt>0?'Às '+$('hourV').textContent+' o sol está a '+Math.round(sp.alt)+'° de altura, vindo do '+azName(sp.az)+'. Amarelo: área do lote com sol. Cinza: sombra da casa, que considera a casa com 3,2 m no térreo e 6,8 m no superior.':'Às '+$('hourV').textContent+' o sol ainda não nasceu ou já se pôs.')+'<br>Horas de sol direto em cada fachada em '+nm+': '+hrs.join('; ')+'. Não considera as casas vizinhas.'; }
   // números
   const tot=O.R.reduce((a,r)=>a+area(r),0);
   const w=[['Largura útil entre recuos','11,0 <small>m na frente</small>','8,2 m no fundo do lote'],['Profundidade a partir do recuo','21,9 <small>m</small>','lote com 29,94 m']];
