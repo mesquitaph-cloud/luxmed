@@ -63,7 +63,7 @@ ul.notes.m{color:var(--muted);font-size:13.5px}
 
   <section class="card" aria-label="Planta">
     <div class="seg" role="group" aria-label="Opção de planta"><button type="button" id="oG" aria-pressed="true" aria-label="Opção G1">G1</button><button type="button" id="oH" aria-pressed="false" aria-label="Opção G2">G2</button></div>
-    <div class="seg" id="floorSeg" role="group" aria-label="Pavimento"><button type="button" id="fT" aria-pressed="true">Térreo</button><button type="button" id="fS" aria-pressed="false">Superior atual</button><button type="button" id="fP" aria-pressed="false">Superior enxuto (proposta)</button></div>
+    <div class="seg" id="floorSeg" role="group" aria-label="Pavimento"><button type="button" id="fT" aria-pressed="true">Térreo</button><button type="button" id="fP" aria-pressed="false">Superior</button></div>
     <p class="hint" id="optDesc" style="margin:-2px 0 10px"></p>
     <div class="seg" role="group" aria-label="Enquadramento">
       <button type="button" id="vHouse" aria-pressed="true">Casa</button>
@@ -338,10 +338,10 @@ function makeUpP(v){
  const tot=R.reduce((a,r)=>a+area(r),0), gt=g.R.reduce((a,r)=>a+area(r),0), ct=cur.R.reduce((a,r)=>a+area(r),0);
  const F=n=>f1(n);
  return {
-  name:'Proposta de superior para G'+v, upper:true, floorName:'pavimento superior (proposta)', tableTitle:'Ambientes do pavimento superior, proposta', totLabel:'Total do pavimento superior (proposta)', ghost:g,
-  desc:'Proposta para a G'+v+' com o superior mais enxuto: as mesmas três suítes, sala de TV e hall, em cômodos menores e num volume mais estreito. A suíte master continua no fundo, com o banheiro de janela para a varanda gourmet.',
+  name:'Superior de G'+v, upper:true, floorName:'pavimento superior', tableTitle:'Ambientes do pavimento superior', totLabel:'Total do pavimento superior', ghost:g,
+  desc:'Superior aprovado para a G'+v+': as mesmas três suítes, sala de TV e hall, em cômodos menores e num volume mais estreito. A suíte master continua no fundo, com o banheiro de janela para a varanda gourmet.',
   R, pool:g.pool, left:'jardim lateral (recuo 2 m)', right:'passagem lateral (recuo 2 m)',
-  stats:[['Área do pavimento superior (proposta)',F(tot)+' <small>m²</small>','era '+F(ct)+' m², uma redução de '+F((1-tot/ct)*100)+'%'],['Soma dos dois pavimentos',F(gt+tot)+' <small>m²</small>','térreo '+F(gt)+' m² com varanda e pavilhão']],
+  stats:[['Área do pavimento superior',F(tot)+' <small>m²</small>','antes '+F(ct)+' m², uma redução de '+F((1-tot/ct)*100)+'%'],['Soma dos dois pavimentos',F(gt+tot)+' <small>m²</small>','térreo '+F(gt)+' m² com varanda e pavilhão']],
   why:[
    'O banheiro da suíte master fica no fundo da casa, com janela para a varanda gourmet. Tem '+F(area(R[2]))+' m², com banheira deitada junto à janela, chuveiro, bancada com duas cubas na parede do closet, em frente ao chuveiro, e vaso sanitário. O closet tem '+F(area(R[1]))+' m² e dá acesso ao banheiro: a porta do banheiro abre para o closet, não para o quarto.',
    'A suíte master tem '+F(area(R[0]))+' m² (era 15,2 m²), com a parede da frente na mesma linha do closet; com closet e banheiro, o conjunto da suíte soma '+F(area(R[0])+area(R[1])+area(R[2]))+' m². A parede da direita fica na mesma linha da parede da sala de TV e do quarto 3, e a parede dos fundos fecha o superior numa linha só. A porta da suíte não abre na sala de TV: do hall da escada entra-se no closet, e do closet no quarto.',
@@ -394,7 +394,6 @@ function makeUpP(v){
  };
 }
 const OPTS={G:makeG(1),H:makeG(2)};
-const UPS={G:makeUp(1),H:makeUp(2)};
 const UPSP={G:makeUpP(1),H:makeUpP(2)};
 let opt='G', view='house', floor='T';
 
@@ -461,8 +460,8 @@ function build(O){
 
 function render(){
   const hasUp=opt==='G'||opt==='H'; if(!hasUp) floor='T';
-  const O=(floor==='S'&&hasUp)?UPS[opt]:(floor==='P'&&hasUp)?UPSP[opt]:OPTS[opt];
-  $('floorSeg').hidden=!hasUp; $('fT').setAttribute('aria-pressed',floor==='T'); $('fS').setAttribute('aria-pressed',floor==='S'); $('fP').setAttribute('aria-pressed',floor==='P');
+  const O=(floor==='P'&&hasUp)?UPSP[opt]:OPTS[opt];
+  $('floorSeg').hidden=!hasUp; $('fT').setAttribute('aria-pressed',floor==='T'); $('fP').setAttribute('aria-pressed',floor==='P');
   const vb=view==='house'?'-7.2 -2 14.4 25.4':'-11 -10 22 50';
   $('plan').innerHTML='<svg viewBox="'+vb+'" role="img" aria-label="Planta do '+(O.floorName||'térreo')+', '+O.name+'" font-family="IBM Plex Sans, system-ui, sans-serif">'+build(O)+'</svg>';
   $('vHouse').setAttribute('aria-pressed',view==='house'); $('vLot').setAttribute('aria-pressed',view==='lot');
@@ -482,7 +481,6 @@ function render(){
   $('prem').innerHTML=O.prem.map(x=>'<li>'+x+'</li>').join('');
 }
 $('fT').addEventListener('click',()=>{ floor='T'; render(); });
-$('fS').addEventListener('click',()=>{ floor='S'; render(); });
 $('fP').addEventListener('click',()=>{ floor='P'; render(); });
 $('vHouse').addEventListener('click',()=>{ view='house'; render(); });
 $('vLot').addEventListener('click',()=>{ view='lot'; render(); });
