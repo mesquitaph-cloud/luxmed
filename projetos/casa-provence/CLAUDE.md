@@ -35,7 +35,7 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 **Proposta de superior enxuto (aguardando decisão da Carol)**
 - Mesmo programa (três suítes, sala de TV e hall), mas em 84,0 m², contra 103,3 m² do superior atual (−19%). No artefato, botão "Superior enxuto (proposta)".
 - Item não negociável: o banheiro da suíte master fica na parede dos fundos, com janela para a varanda gourmet.
-- Suíte master 14,7 m², closet 6,8 m² e banheiro 8,0 m². O banheiro tem banheira deitada (na horizontal) junto à janela dos fundos (varanda gourmet), com a porta de entrada vindo do closet (não do quarto), chuveiro, bancada com duas cubas e vaso. A porta da suíte NÃO abre na sala de TV: do hall da escada entra-se no closet, e do closet no quarto. A parede da direita da master fica na linha da sala de TV e do quarto 3, e os fundos ficam na linha dos fundos do térreo (13,0 m).
+- Suíte master 12,5 m² (frente na linha do closet), closet 6,8 m² e banheiro 8,0 m² (bancada na parede do closet, em frente ao chuveiro). O banheiro tem banheira deitada (na horizontal) junto à janela dos fundos (varanda gourmet), com a porta de entrada vindo do closet (não do quarto), chuveiro, bancada com duas cubas e vaso. A porta da suíte NÃO abre na sala de TV: do hall da escada entra-se no closet, e do closet no quarto. A parede da direita da master fica na linha da sala de TV e do quarto 3, e os fundos ficam na linha dos fundos do térreo (13,0 m).
 - O volume fica 1,0 m mais estreito e começa 1,0 m atrás da frente do térreo. A porta da master abre direto para o hall da escada.
 - Se a Carol aprovar, a proposta vira o superior oficial e o superior atual é removido do artefato.
 
@@ -78,6 +78,7 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 - 2026-12-02: na proposta, a suíte master (13,5 m²) foi alinhada com a parede da sala de TV e do quarto 3, e o closet e o banheiro da suíte aumentaram.
 - 2026-12-03: Carol pediu para diminuir a sala de TV e aumentar a área da suíte master. Na proposta, a sala de TV passou de 10,9 para 8,6 m² e a suíte master de 13,5 para 14,7 m² (conjunto com closet e banheiro: 29,5 m²). Total do superior continua em 84,0 m². A porta da suíte continua sem abrir na sala de TV.
 - 2026-12-03: banheira do banheiro da suíte na horizontal. A porta do banheiro agora abre para o closet, e não para o quarto. Closet aumentou de 5,3 para 6,8 m² e o banheiro passou de 9,5 para 8,0 m² (superior segue em 84,0 m²).
+- 2026-12-03: bancada do banheiro da suíte passou para a parede do closet, em frente ao chuveiro. A suíte master agora termina na linha do closet: 12,5 m² (era 14,7). A sala de TV voltou a 10,9 m². Superior segue em 84,0 m².
 - 2026-12-02: Carol achou os cômodos do superior grandes. Criada a proposta de superior enxuto (84,0 m²). Regra: o banheiro da suíte master deve ficar virado para o fundo (varanda gourmet).
 - 2026-12-02: superior sem rouparia e sem banheiro compartilhado. Quartos 2 e 3 viraram suítes. Suíte master reduzida de 20,5 para 15,2 m².
 - 2026-12-02: escritórios reduzidos para 5,9 m² cada. Escritório 2, escritório 1, banho e escada puxados 1,0 m para a frente, para o jantar ganhar espaço (de 21,9 para 25,6 m²). Superior ajustado junto.
