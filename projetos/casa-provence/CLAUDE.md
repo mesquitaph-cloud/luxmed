@@ -61,6 +61,7 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 
 ## Arquivos do projeto
 
+- `casa-3d-g1-g2-p11.html`: maquete 3D (Three.js) de G1 e G2, com sol e sombra. Artefato publicado: claude.ai/artifact/AMiwm1Pj2cdEK4UrUsJqq6. Gerado a partir das plantas; se a planta mudar, refazer.
 - `plantas-g1-g2-p11.html`: versão de trabalho, só com G1 e G2 (térreo e superior). Artefato publicado: claude.ai/artifact/UDWfBBx3yFwYNq8a6cytJR. Sempre que a planta mudar, atualizar esse arquivo e republicar o artefato.
 - `plantas-terreo-superior-p11.html`: cópia do artefato "Plantas do térreo e do superior P-11" (claude.ai/artifact/Bn1WCzR86YTwqX9FdVKsmv). Abre no navegador, sem instalar nada. Tem as 8 opções de térreo (A, B, C, D, E, F, G1, G2) e o superior das opções G1 e G2. É o arquivo original, guardado como histórico.
 
@@ -81,6 +82,7 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 - 2026-12-03: bancada do banheiro da suíte passou para a parede do closet, em frente ao chuveiro. A suíte master agora termina na linha do closet: 12,5 m² (era 14,7). A sala de TV voltou a 10,9 m². Superior segue em 84,0 m².
 - 2026-12-03: Carol APROVOU o superior enxuto (84,0 m²) como superior oficial de G1 e G2. O superior anterior saiu do artefato.
 - 2026-12-03: artefato ganhou a simulação de sol e sombra (21 de junho, equinócios e 21 de dezembro, com controle de hora). Usa latitude de Indaiatuba (−23,1°), frente do lote a noroeste (a confirmar) e alturas de 3,2 m (térreo) e 6,8 m (com superior); não considera os vizinhos.
+- 2026-12-03: criada a versão 3D (artefato separado, "Casa Provence 3D"): térreo, superior aprovado, janelas e portas das plantas, sol e sombra reais por data e hora. Sem telhado, escada e mobiliário.
 - 2026-12-02: Carol achou os cômodos do superior grandes. Criada a proposta de superior enxuto (84,0 m²). Regra: o banheiro da suíte master deve ficar virado para o fundo (varanda gourmet).
 - 2026-12-02: superior sem rouparia e sem banheiro compartilhado. Quartos 2 e 3 viraram suítes. Suíte master reduzida de 20,5 para 15,2 m².
 - 2026-12-02: escritórios reduzidos para 5,9 m² cada. Escritório 2, escritório 1, banho e escada puxados 1,0 m para a frente, para o jantar ganhar espaço (de 21,9 para 25,6 m²). Superior ajustado junto.
