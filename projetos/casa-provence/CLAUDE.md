@@ -27,9 +27,9 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 
 **Opção G2b (variação da G2, 2026-12-09)**
 - Mesmo térreo da G2, com duas mudanças pedidas pela Carol. No artefato, botão "G2b".
-- Garagem GRUDADA na casa, como no croqui da Carol: 4,4 × 8,0 m (35,2 m²), com 2 vagas na frente e 3,4 m de apoio no fundo. Começa 3,0 m antes da porta de entrada (avança 3,0 m sobre o recuo frontal de 8 m), termina na linha da frente do estar e passa 1,0 m da lateral da lavanderia (deslocada 1,0 m para o sudoeste). Divide a parede com o hall (porta) e com o estar/lavabo/lavanderia (porta para a passagem do hall, nos fundos). O hall tem 2,1 m de largura. Sem pátio e sem depósito (a Carol pediu para retirar). Área coberta do térreo: 167,0 m² (39,3% do lote).
+- Garagem GRUDADA na casa, como no croqui da Carol: 4,4 × 5,4 m (23,8 m²), só com as 2 vagas (apoio de bicicletas, depósito e pátio foram retirados a pedido da Carol). Começa 3,0 m antes da porta de entrada (avança 3,0 m sobre o recuo frontal de 8 m), deslocada 1,0 m para o sudoeste, e divide a parede com o hall (porta para ele). O hall tem 2,1 m de largura. Atrás da garagem sobra uma faixa de terreno livre. Área coberta do térreo: 155,6 m² (36,6% do lote).
 - Área íntima: corredor de 1,0 m que sai do hall por uma porta. Banho, escritório 2 (hóspedes), escritório 1 e escada têm todos a porta nesse corredor; nenhum abre para o hall. Ordem da ala: banho (frente), escritório 2, escritório 1, escada. A escada não mudou, então o superior é o mesmo.
-- Pendências: conferir se o condomínio permite garagem no recuo frontal; a garagem passa 0,23 m do recuo lateral no canto dos fundos; taxa de ocupação sobe para 39,3%; a garagem passa 0,42 m do recuo lateral no canto dos fundos. Sol na piscina não recalculado (igual à G2).
+- Pendências: conferir se o condomínio permite garagem no recuo frontal; a garagem passa 0,23 m do recuo lateral no canto dos fundos; a garagem passa 0,25 m do recuo lateral no canto dos fundos; o quarto 3 do superior fica em parte sobre terreno livre (pede pilares ou viga). Sol na piscina não recalculado (igual à G2).
 
 **Superior (igual nas duas)**
 - Três suítes. Suíte master no fundo (15,2 m²), com closet (7,8 m²) e banheiro (8,2 m²) de janela para a piscina. Só se entra nela pela sala de TV.
@@ -92,4 +92,4 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 - 2026-12-02: Carol achou os cômodos do superior grandes. Criada a proposta de superior enxuto (84,0 m²). Regra: o banheiro da suíte master deve ficar virado para o fundo (varanda gourmet).
 - 2026-12-02: superior sem rouparia e sem banheiro compartilhado. Quartos 2 e 3 viraram suítes. Suíte master reduzida de 20,5 para 15,2 m².
 - 2026-12-02: escritórios reduzidos para 5,9 m² cada. Escritório 2, escritório 1, banho e escada puxados 1,0 m para a frente, para o jantar ganhar espaço (de 21,9 para 25,6 m²). Superior ajustado junto.
-- 2026-12-09: criada a opção G2b no artefato das plantas: garagem grudada na casa (8 m de fundo, sem depósito nem pátio), 3 m à frente da porta e 1 m para o lado, e banho, escritórios e escada todos com porta no corredor íntimo. A versão 3D ainda não tem a G2b.
+- 2026-12-09: criada a opção G2b no artefato das plantas: garagem grudada na casa (5,4 m de fundo, só as 2 vagas), 3 m à frente da porta e 1 m para o lado, e banho, escritórios e escada todos com porta no corredor íntimo. A versão 3D ainda não tem a G2b.
