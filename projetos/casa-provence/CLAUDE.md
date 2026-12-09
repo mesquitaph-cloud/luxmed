@@ -27,9 +27,9 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 
 **Opção G2b (variação da G2, 2026-12-09)**
 - Mesmo térreo da G2, com duas mudanças pedidas pela Carol. No artefato, botão "G2b".
-- Garagem (2 vagas, 4,4 × 5,0 m) começa 3,0 m antes da porta de entrada (avança 3,0 m sobre o recuo frontal de 8 m) e foi deslocada 1,0 m para o lado sudoeste, deixando 1,0 m de passagem entre o hall e a garagem. Atrás dela sobra um pátio descoberto de 13,2 m², com porta nos fundos da garagem.
-- Os dois escritórios ficam na área íntima, com a porta no corredor íntimo. A ordem da ala passou a ser banho (frente), escritório 2 (hóspedes), escritório 1 e escada. A escada não mudou, então o superior é o mesmo.
-- Pendências: conferir se o condomínio permite garagem no recuo frontal; a garagem passa 0,23 m do recuo lateral no canto dos fundos; o quarto 3 do superior fica sobre o pátio e a passagem, sem cômodo embaixo (pede pilares ou viga). Sol na piscina não recalculado (igual à G2).
+- Garagem (2 vagas, 4,4 × 5,0 m) COLADA na casa, como no croqui da Carol: divide a parede com o hall e tem porta para ele. Começa 3,0 m antes da porta de entrada (avança 3,0 m sobre o recuo frontal de 8 m) e foi deslocada 1,0 m para o lado sudoeste; o hall ficou 1,0 m mais largo (2,1 × 2,4 m) para encostar nela. Atrás dela sobra um pátio descoberto de 15,8 m², com porta nos fundos da garagem.
+- Área íntima: corredor de 1,0 m que sai do hall por uma porta. Banho, escritório 2 (hóspedes), escritório 1 e escada têm todos a porta nesse corredor; nenhum abre para o hall. Ordem da ala: banho (frente), escritório 2, escritório 1, escada. A escada não mudou, então o superior é o mesmo.
+- Pendências: conferir se o condomínio permite garagem no recuo frontal; a garagem passa 0,23 m do recuo lateral no canto dos fundos; o quarto 3 do superior fica em parte sobre o pátio, sem cômodo embaixo (pede pilares ou viga). Sol na piscina não recalculado (igual à G2).
 
 **Superior (igual nas duas)**
 - Três suítes. Suíte master no fundo (15,2 m²), com closet (7,8 m²) e banheiro (8,2 m²) de janela para a piscina. Só se entra nela pela sala de TV.
@@ -92,4 +92,4 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 - 2026-12-02: Carol achou os cômodos do superior grandes. Criada a proposta de superior enxuto (84,0 m²). Regra: o banheiro da suíte master deve ficar virado para o fundo (varanda gourmet).
 - 2026-12-02: superior sem rouparia e sem banheiro compartilhado. Quartos 2 e 3 viraram suítes. Suíte master reduzida de 20,5 para 15,2 m².
 - 2026-12-02: escritórios reduzidos para 5,9 m² cada. Escritório 2, escritório 1, banho e escada puxados 1,0 m para a frente, para o jantar ganhar espaço (de 21,9 para 25,6 m²). Superior ajustado junto.
-- 2026-12-09: criada a opção G2b no artefato das plantas: garagem 3 m à frente da casa e 1 m para o lado, e os dois escritórios com porta no corredor íntimo. A versão 3D ainda não tem a G2b.
+- 2026-12-09: criada a opção G2b no artefato das plantas: garagem colada na casa, 3 m à frente da porta e 1 m para o lado, e banho, escritórios e escada todos com porta no corredor íntimo. A versão 3D ainda não tem a G2b.
