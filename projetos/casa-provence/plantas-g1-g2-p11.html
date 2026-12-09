@@ -155,8 +155,7 @@ function makeG(v,alt){
  const gx=alt?1:0, gy=alt?-3:0;
  const spaDeck='fill="var(--deck)"', jac=(b)=>rectS([b[0]-.25,b[1]+.25,b[2]-.25,b[3]+.25],spaDeck)+rectS(b,'rx="'+((b[1]-b[0])/2)+'" fill="var(--water)" stroke="var(--glassl)" stroke-width=".06"')+txt((b[0]+b[1])/2,(b[2]+b[3])/2-.1,'Jacuzzi',.28,'fill="var(--ink)" font-weight="600"');
  const R=[
-  {n:'Garagem',s:'2 vagas',t:'gar',b:alt?[1.2,5.6,-3,2]:[.2,4.6,0,5]},
-  ...(alt?[{n:'Depósito',t:'serv',b:[1.2,5.15,2,5]}]:[]),
+  {n:'Garagem',s:'2 vagas',t:'gar',b:alt?[1.2,5.6,-3,5]:[.2,4.6,0,5],dy:alt?1.3:0},
   {n:'Hall',t:'soc',b:alt?[-.9,1.2,0,2.4]:[-1.9,.2,0,2.4],area:alt?2.1*5:2.1*2.4+1.1*2.6,dim:alt?'2,1 × 5,0':'2,1 × 2,4 + passagem'},
   {n:'Hall (passagem)',t:'soc',b:alt?[-.9,1.2,2.4,5]:[-.9,.2,2.4,5],area:0,nolabel:true,notab:true},
   {n:'Estar',t:'soc',b:[-.9,2.2,5,9.4],area:3.1*4.4-.8*2.0,dim:'3,1 × 4,4, menos o lavabo'},
@@ -227,7 +226,7 @@ function makeG(v,alt){
  deco(){ if(alt) return rectS([-5.7,-4.6,2.6,3.8],'fill="var(--deck)" opacity=".85"')+rectS([-5.7,-4.6,4.9,6.1],'fill="var(--deck)" opacity=".85"')+txt(3.4,-3.5,'avança 3 m sobre o recuo',.27,'fill="var(--setback)" font-weight="600"');
   return rectS([-5.8,-4.6,.8,1.8],'fill="var(--deck)" opacity=".85"')+rectS([-5.8,-4.6,5.4,6.4],'fill="var(--deck)" opacity=".85"'); },
  furn(){ let s='';
-  if(alt) s+=rectS([1.6,3.5,-2.6,1.6],'rx=".35" '+fur)+rectS([3.7,5.5,-2.6,1.6],'rx=".35" '+fur);
+  if(alt) s+=rectS([1.6,3.5,-2.6,1.6],'rx=".35" '+fur)+rectS([3.7,5.5,-2.6,1.6],'rx=".35" '+fur)+rectS([1.5,5.4,3.6,4.8],'fill="none" stroke="var(--furl)" stroke-width=".05" stroke-dasharray=".2 .12"')+txt(3.45,4.1,'apoio e bicicletas',.26,'fill="var(--muted)"');
   else s+=rectS([.6,2.5,.4,4.6],'rx=".35" '+fur)+rectS([2.7,4.5,.4,4.6],'rx=".35" '+fur);
   if(alt) s+=rectS([.7,1.1,.4,1.6],fur); else s+=rectS([-1.8,-1.2,.3,1.0],fur)+rectS([-.35,.15,.6,1.6],fur);
   if(alt){
@@ -261,7 +260,6 @@ function makeG(v,alt){
   if(alt){
    s+=doorSvg([-1.9,.5],[-1.9,1.3],1,[-1,0],'wet')+doorSvg([-1.9,2.6],[-1.9,3.4],1,[-1,0],'serv')+doorSvg([-1.9,4.6],[-1.9,5.4],1,[-1,0],'serv');
    s+=doorSvg([-4.6,2.8],[-4.6,3.6],1,[-1,0],'serv')+doorSvg([-4.6,5.0],[-4.6,5.8],1,[-1,0],'serv');
-   s+=doorSvg([1.6,2],[2.4,2],1,[0,1],'gar');
   } else {
   s+=doorSvg([-1.9,.8],[-1.9,1.6],1,[-1,0],'serv')+doorSvg([-1.9,2.9],[-1.9,3.7],1,[-1,0],'serv')+doorSvg([-1.9,4.9],[-1.9,5.7],1,[-1,0],'wet');
   s+=doorSvg([-4.6,1.1],[-4.6,1.9],1,[-1,0],'serv')+doorSvg([-4.6,3.4],[-4.6,4.2],1,[-1,0],'serv');
@@ -277,21 +275,21 @@ function makeG(v,alt){
  };
  if(alt){
   O.vb='-7.2 -2 14.4 29';
-  O.stats[0]=['Área coberta do térreo','165,6 <small>m²</small>','39,0% do lote de 424,82 m²'];
-  O.desc='G2b: variação da G2 com a garagem grudada na casa, avançando 3,0 m à frente da porta de entrada e 1,0 m para o lado sudoeste. A escada, os dois escritórios e o banho ficam todos na área íntima, ao longo de um corredor que sai do hall por uma porta.';
+  O.stats[0]=['Área coberta do térreo','167,0 <small>m²</small>','39,3% do lote de 424,82 m²'];
+  O.desc='G2b: variação da G2 com a garagem grudada na casa: ela começa 3,0 m antes da porta de entrada, vai até a linha da frente do estar e passa 1,0 m da lateral da casa. A escada, os dois escritórios e o banho ficam todos na área íntima, ao longo de um corredor que sai do hall por uma porta.';
   O.why=[
-   'A garagem (2 vagas, 4,4 × 5,0 m) é grudada na casa: divide a parede com o hall e, nos fundos, com um depósito, que por sua vez encosta na casa. Ela começa 3,0 m antes da porta de entrada e foi deslocada 1,0 m para o lado sudoeste. O hall ficou 1,0 m mais largo para encostar nela.',
-   'Atrás da garagem fica um depósito de 11,9 m² (4,0 × 3,0 m), com porta para a garagem e porta para o hall. Não há mais pátio descoberto.',
+   'A garagem (4,4 × 8,0 m, 35,2 m²) é grudada na casa: divide a parede com o hall e, nos fundos, com a frente do estar, do lavabo e da lavanderia. Ela começa 3,0 m antes da porta de entrada e termina na linha da frente do estar, passando 1,0 m da lateral da lavanderia. O depósito saiu e não há mais pátio.',
+   'As 2 vagas ficam na frente, e os 3,4 m do fundo sobram para apoio e bicicletas. A garagem tem duas portas para dentro da casa: uma para o hall, perto da frente, e outra para a passagem do hall, nos fundos.',
    'A área íntima é um corredor de 1,0 m que sai do hall por uma porta e vai até a escada: o banho, os dois escritórios e a escada têm todos a porta nesse corredor, e nenhum abre para o hall de entrada. O corredor continua com a porta para o estar.',
    'A ordem da ala é banho (frente), escritório 2 (hóspedes), escritório 1 e escada. Os escritórios têm 5,9 m² cada (2,7 × 2,2 m) e o banho, 4,6 m². A escada não mudou de lugar, então o pavimento superior é o mesmo.',
    'O restante do térreo é igual ao da G2: lavabo ao lado da lavanderia, estar, jantar de 25,6 m², cozinha e grande porta de vidro de 4 folhas para a varanda, com sauna e banheiro de apoio na ponta nordeste dela e a jacuzzi do lado sudoeste da piscina.'
   ];
   O.prem=[
    'A garagem avança 3,0 m sobre o recuo frontal de 8 m: a frente dela fica a 5,0 m da divisa da rua. Só vale se o regulamento do condomínio permitir garagem no recuo frontal. Isso precisa ser conferido antes de seguir com essa opção.',
-   'Deslocada 1,0 m, a garagem de 4,4 m de largura passa 0,23 m do recuo lateral de 2 m no canto dos fundos (lado sudoeste). Para ficar dentro do recuo, a garagem pode ter 4,15 m de largura. O depósito foi estreitado para 4,0 m pelo mesmo motivo.',
-   'A área coberta do térreo sobe para 165,6 m² (39,0% do lote), porque o depósito e o hall maior entraram no térreo. Confira a taxa de ocupação do condomínio.',
-   'O banheiro do quarto 2 (superior) fica sobre o escritório 1, e não mais sobre o banho do térreo: pede prumada ou forro rebaixado.',
-   'O hall de entrada tem 2,1 m de largura, com a porta da entrada, a porta da garagem, a porta do depósito e a porta do corredor íntimo.',
+   'O lote se estreita para o fundo, e a garagem de 4,4 m de largura deslocada 1,0 m passa do recuo lateral de 2 m: 0,23 m na altura da porta de entrada e 0,42 m no canto dos fundos (lado sudoeste). Para caber, ela teria 3,95 m de largura, justo para 2 carros, ou ficaria menos deslocada.',
+   'A área coberta do térreo sobe para 167,0 m² (39,3% do lote). Confira a taxa de ocupação do condomínio.',
+   'O banheiro do quarto 2 (superior) fica sobre o escritório 1, e não mais sobre o banho do térreo: pede prumada ou forro rebaixado. O quarto 3 fica sobre o hall e a garagem.',
+   'O hall de entrada tem 2,1 m de largura, com a porta da entrada, a porta da garagem e a porta do corredor íntimo.',
    'O lavabo não tem janela e precisa de ventilação mecânica. A sauna precisa de ponto elétrico dedicado, ventilação própria e do banheiro de apoio ao lado. A jacuzzi precisa de laje ou base reforçada e de pontos elétrico e de água.',
    'As horas de sol da piscina são as da G2: a garagem fica longe da piscina. O cálculo não foi refeito.',
    'Antes de aprovar, confira com o regulamento do condomínio e com um arquiteto: taxa de ocupação, permeabilidade, recuos, piscina, sauna e muros.'
@@ -402,7 +400,7 @@ function makeUpP(v,alt){
   prem:[
    'As horas de sol da piscina continuam as das plantas G1 e G2, calculadas com a casa de dois pavimentos sobre todo o térreo. Com um superior menor o sombreamento real só pode ser igual ou menor.',
    'Os fundos do superior ficam na mesma linha dos fundos do térreo (13,0 m), com a janela do banheiro da suíte sobre a varanda gourmet. A banheira de apoio livre pesa cheia e pede conferência da laje, além de piso impermeabilizado, ralo e ponto de água quente.',
-   (alt?'O banheiro da suíte master fica sobre o jantar, o do quarto 2 sobre o escritório 1 e o do quarto 3 sobre o hall e o depósito. Isso pede prumadas, forro ou rebaixo de gesso no térreo.':'O banheiro da suíte master fica sobre o jantar, o do quarto 2 sobre o banho do térreo e o do quarto 3 sobre a garagem e o estar. Isso pede prumadas, forro ou rebaixo de gesso no térreo para a tubulação.'),
+   (alt?'O banheiro da suíte master fica sobre o jantar, o do quarto 2 sobre o escritório 1 e o do quarto 3 sobre o hall e a garagem. Isso pede prumadas, forro ou rebaixo de gesso no térreo.':'O banheiro da suíte master fica sobre o jantar, o do quarto 2 sobre o banho do térreo e o do quarto 3 sobre a garagem e o estar. Isso pede prumadas, forro ou rebaixo de gesso no térreo para a tubulação.'),
    'Os quartos 2 e 3 têm 2,8 e 3,2 m de largura. Cabem cama de casal, guarda-roupa e criado-mudo, mas ficam justos para uma segunda cama ou uma mesa de estudo.',
    'Pé-direito, altura da escada, guarda-corpo e vãos das janelas não foram definidos. Antes de aprovar, confira com o regulamento do condomínio e com um arquiteto: gabarito de altura, afastamentos e taxa de ocupação.'
   ],
