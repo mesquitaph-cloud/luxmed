@@ -155,7 +155,7 @@ function makeG(v,alt){
  const gx=alt?1:0, gy=alt?-3:0;
  const spaDeck='fill="var(--deck)"', jac=(b)=>rectS([b[0]-.25,b[1]+.25,b[2]-.25,b[3]+.25],spaDeck)+rectS(b,'rx="'+((b[1]-b[0])/2)+'" fill="var(--water)" stroke="var(--glassl)" stroke-width=".06"')+txt((b[0]+b[1])/2,(b[2]+b[3])/2-.1,'Jacuzzi',.28,'fill="var(--ink)" font-weight="600"');
  const R=[
-  {n:'Garagem',s:'2 vagas',t:'gar',b:alt?[1.2,5.6,-3,2.4]:[.2,4.6,0,5]},
+  {n:'Garagem',s:'2 vagas',t:'gar',b:alt?[1.2,5.6,-3,5]:[.2,4.6,0,5],dy:alt?1.3:0},
   {n:'Hall',t:'soc',b:alt?[-.9,1.2,0,2.4]:[-1.9,.2,0,2.4],area:alt?2.1*5:2.1*2.4+1.1*2.6,dim:alt?'2,1 × 5,0':'2,1 × 2,4 + passagem'},
   {n:'Hall (passagem)',t:'soc',b:alt?[-.9,1.2,2.4,5]:[-.9,.2,2.4,5],area:0,nolabel:true,notab:true},
   {n:'Estar',t:'soc',b:[-.9,2.2,5,9.4],area:3.1*4.4-.8*2.0,dim:'3,1 × 4,4, menos o lavabo'},
@@ -256,7 +256,7 @@ function makeG(v,alt){
  open(){ return erase([-.9,2.4],[alt?1.2:.2,2.4],'soc')+erase([-.9,5],[alt?1.2:.2,5],'soc')+erase([-.9,9.4],[2.2,9.4],'soc')+erase([2.2,5.15],[2.2,6.88],'wet')+erase([2.2,7.12],[2.2,12.8],'soc')+erase([-.9,9.3],[-.9,12.8],'soc')+erase([-1.9,6.3],[-1.9,8.9],'int')+erase([-2.5,6.5],[-2.5,8.7],'stair')+rectS([-2.8,.4,10.7,11.9],'rx=".1" '+fur)+chairs(-2.8,.4,10.7,11.9,4,false); },
  doors(){ let s='';
   s+=(alt?doorSvg([-.3,0],[.6,0],1,[0,1],'soc')+doorSvg([1.2,.6],[1.2,1.4],1,[-1,0],'soc')+doorSvg([-.9,1.3],[-.9,2.1],2,[1,0],'int')+win([-1.6,0],[-1.2,0],'int'):doorSvg([-1.6,0],[-.7,0],1,[0,1],'soc'))+erase([.5+gx,gy],[4.3+gx,gy],'gar')+'<line x1="'+P([.5+gx,gy])[0]+'" y1="'+P([.5+gx,gy])[1]+'" x2="'+P([4.3+gx,gy])[0]+'" y2="'+P([4.3+gx,gy])[1]+'" stroke="var(--wall)" stroke-width=".09" stroke-dasharray=".5 .25"/>';
-  s+=doorSvg([-.9,5.3],[-.9,6.1],1,[-1,0],'int')+(alt?'':doorSvg([.2,3.4],[.2,4.3],2,[-1,0],'soc'));
+  s+=doorSvg([-.9,5.3],[-.9,6.1],1,[-1,0],'int')+doorSvg([alt?1.2:.2,3.4],[alt?1.2:.2,4.3],2,[-1,0],'soc');
   if(alt){
    s+=doorSvg([-1.9,.5],[-1.9,1.3],1,[-1,0],'wet')+doorSvg([-1.9,2.6],[-1.9,3.4],1,[-1,0],'serv')+doorSvg([-1.9,4.6],[-1.9,5.4],1,[-1,0],'serv');
    s+=doorSvg([-4.6,2.8],[-4.6,3.6],1,[-1,0],'serv')+doorSvg([-4.6,5.0],[-4.6,5.8],1,[-1,0],'serv');
@@ -275,20 +275,20 @@ function makeG(v,alt){
  };
  if(alt){
   O.vb='-7.2 -2 14.4 29';
-  O.stats[0]=['Área coberta do térreo','155,6 <small>m²</small>','36,6% do lote de 424,82 m²'];
+  O.stats[0]=['Área coberta do térreo','167,0 <small>m²</small>','39,3% do lote de 424,82 m²'];
   O.desc='G2b: variação da G2 com a garagem grudada na casa: ela começa 3,0 m antes da porta de entrada, encosta no hall e fica 1,0 m deslocada para o lado sudoeste. A escada, os dois escritórios e o banho ficam todos na área íntima, ao longo de um corredor que sai do hall por uma porta.';
   O.why=[
-   'A garagem (4,4 × 5,4 m, 23,8 m²) é grudada na casa: divide a parede com o hall em todo o comprimento dele e tem uma porta direto para o hall. Ela começa 3,0 m antes da porta de entrada e foi deslocada 1,0 m para o lado sudoeste. O hall ficou 1,0 m mais largo para encostar nela. O apoio para bicicletas, o depósito e o pátio saíram.',
-   'As 2 vagas ocupam quase toda a garagem, com 0,8 m de folga no fundo. Atrás dela, entre a garagem e a frente do estar, sobra uma faixa de terreno livre, sem uso definido.',
+   'A garagem (4,4 × 8,0 m, 35,2 m²) é grudada na casa: divide a parede com o hall e, nos fundos, com a frente do lavabo, da lavanderia e do estar. Ela começa 3,0 m antes da porta de entrada, termina na linha da frente do estar e foi deslocada 1,0 m para o lado sudoeste, passando 1,0 m da lateral da lavanderia. O apoio para bicicletas, o depósito e o pátio saíram.',
+   'As 2 vagas ficam na frente, e os 3,4 m do fundo ficam livres, como área de manobra e folga. A garagem tem duas portas para dentro da casa: uma para o hall, perto da frente, e outra para a passagem do hall, nos fundos.',
    'A área íntima é um corredor de 1,0 m que sai do hall por uma porta e vai até a escada: o banho, os dois escritórios e a escada têm todos a porta nesse corredor, e nenhum abre para o hall de entrada. O corredor continua com a porta para o estar.',
    'A ordem da ala é banho (frente), escritório 2 (hóspedes), escritório 1 e escada. Os escritórios têm 5,9 m² cada (2,7 × 2,2 m) e o banho, 4,6 m². A escada não mudou de lugar, então o pavimento superior é o mesmo.',
    'O restante do térreo é igual ao da G2: lavabo ao lado da lavanderia, estar, jantar de 25,6 m², cozinha e grande porta de vidro de 4 folhas para a varanda, com sauna e banheiro de apoio na ponta nordeste dela e a jacuzzi do lado sudoeste da piscina.'
   ];
   O.prem=[
    'A garagem avança 3,0 m sobre o recuo frontal de 8 m: a frente dela fica a 5,0 m da divisa da rua. Só vale se o regulamento do condomínio permitir garagem no recuo frontal. Isso precisa ser conferido antes de seguir com essa opção.',
-   'O lote se estreita para o fundo, e a garagem de 4,4 m de largura deslocada 1,0 m passa do recuo lateral de 2 m: 0,23 m na altura da porta de entrada e 0,25 m no canto dos fundos (lado sudoeste). Para caber, ela teria 4,15 m de largura.',
-   'A área coberta do térreo é de 155,6 m² (36,6% do lote). Confira a taxa de ocupação do condomínio.',
-   'O banheiro do quarto 2 (superior) fica sobre o escritório 1, e não mais sobre o banho do térreo: pede prumada ou forro rebaixado. O quarto 3 fica sobre o hall, a garagem e um trecho de terreno livre ao lado do hall, sem cômodo embaixo: precisa de pilares ou viga.',
+   'O lote se estreita para o fundo, e a garagem de 4,4 m de largura deslocada 1,0 m passa do recuo lateral de 2 m: 0,23 m na altura da porta de entrada e 0,42 m no canto dos fundos (lado sudoeste). Para caber, ela teria 3,95 m de largura, justo para 2 carros.',
+   'A área coberta do térreo é de 167,0 m² (39,3% do lote). Confira a taxa de ocupação do condomínio.',
+   'O banheiro do quarto 2 (superior) fica sobre o escritório 1, e não mais sobre o banho do térreo: pede prumada ou forro rebaixado. O quarto 3 fica sobre o hall e a garagem.',
    'O hall de entrada tem 2,1 m de largura, com a porta da entrada, a porta da garagem e a porta do corredor íntimo.',
    'O lavabo não tem janela e precisa de ventilação mecânica. A sauna precisa de ponto elétrico dedicado, ventilação própria e do banheiro de apoio ao lado. A jacuzzi precisa de laje ou base reforçada e de pontos elétrico e de água.',
    'As horas de sol da piscina são as da G2: a garagem fica longe da piscina. O cálculo não foi refeito.',
