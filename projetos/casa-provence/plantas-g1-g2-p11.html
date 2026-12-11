@@ -186,11 +186,7 @@ function makeG(v,alt){
   {n:'Cozinha',t:'kit',b:[2.2,4.6,7.6,13]},
   {n:'Corredor íntimo',t:'int',b:alt?[-1.9,-.9,0,6.1]:[-1.9,-.9,2.4,9.1],rot:true,area:alt?6.1+1.0:6.7+1.8,dim:alt?'1,0 × 6,1 + pé da escada':'1,0 × 6,7 + patamar'},
   ...(alt?[{n:'Pé da escada',t:'int',b:[-1.4,-.9,6.1,8.1],area:0,nolabel:true,notab:true}]:[{n:'Corredor (patamar da escada)',t:'int',b:[-2.5,-1.9,6.1,9.1],area:0,nolabel:true,notab:true}]),
-  ...(alt?[
-   {n:'Banho',t:'wet',b:[-4.6,-1.9,0,1.7]},
-   {n:'Escritório 2 (hóspedes)',l:'Escritório 2',s:'hóspedes',t:'serv',b:[-4.6,-1.9,1.7,3.9]},
-   {n:'Escritório 1',t:'serv',b:[-4.6,-1.9,3.9,6.1],dy:.55}
-  ]:[
+  ...([
    {n:'Escritório 2 (hóspedes)',l:'Escritório 2',s:'hóspedes',t:'serv',b:[-4.6,-1.9,0,2.2]},
    {n:'Escritório 1',t:'serv',b:[-4.6,-1.9,2.2,4.4],dy:.55},
    {n:'Banho',t:'wet',b:[-4.6,-1.9,4.4,6.1]}
@@ -208,8 +204,8 @@ function makeG(v,alt){
  } else {
   va=[-2.5,4.4,13,16.6];
   R.push({n:'Varanda gourmet',t:'out',b:va,open:true});
-  R.push({n:'Banheiro de apoio',l:'Banho apoio',t:'wet',b:[-4.4,-2.5,13,14.8],fs:.25,dx:-.12,dy:.12});
-  R.push({n:'Sauna',t:'serv',b:[-4.4,-2.5,14.8,16.6],fs:.3});
+  R.push({n:'Banheiro de apoio',l:'Banho apoio',t:'wet',b:alt?[-4.4,-2.5,14.8,16.6]:[-4.4,-2.5,13,14.8],fs:.25,dx:-.12,dy:.12});
+  R.push({n:'Sauna',t:'serv',b:alt?[-4.4,-2.5,13,14.8]:[-4.4,-2.5,14.8,16.6],fs:.3});
   pool={water:[-2.2,1.4,17.8,21],deck:[-2.6,1.8,17.2,21.4],lab:'3,6 × 3,2 m',ly:19.6};
   jb=[2,3.8,18.2,20];
  }
@@ -243,17 +239,13 @@ function makeG(v,alt){
   'Os limites do lote são retas ligando os cantos da planta do loteamento. Na realidade a frente acompanha a curva da rua.',
   'Antes de aprovar, confira com o regulamento do condomínio e com um arquiteto: taxa de ocupação, permeabilidade, piscina, sauna e muros.'
  ],
- deco(){ if(alt) return rectS([-5.7,-4.6,2.6,3.8],'fill="var(--deck)" opacity=".85"')+rectS([-5.7,-4.6,4.9,6.1],'fill="var(--deck)" opacity=".85"')+txt(3.4,-1.5,'avança 1 m sobre o recuo',.27,'fill="var(--setback)" font-weight="600"');
+ deco(){ if(alt) return rectS([-5.7,-4.6,.9,2.1],'fill="var(--deck)" opacity=".85"')+rectS([-5.7,-4.6,3.2,4.4],'fill="var(--deck)" opacity=".85"')+txt(3.4,-1.5,'avança 1 m sobre o recuo',.27,'fill="var(--setback)" font-weight="600"');
   return rectS([-5.8,-4.6,.8,1.8],'fill="var(--deck)" opacity=".85"')+rectS([-5.8,-4.6,5.4,6.4],'fill="var(--deck)" opacity=".85"'); },
  furn(){ let s='';
   if(alt) s+=rectS([1.6,3.5,-.6,3.6],'rx=".35" '+fur)+rectS([3.7,5.5,-.6,3.6],'rx=".35" '+fur);
   else s+=rectS([.6,2.5,.4,4.6],'rx=".35" '+fur)+rectS([2.7,4.5,.4,4.6],'rx=".35" '+fur);
   if(alt) s+=rectS([.7,1.1,.4,1.6],fur); else s+=rectS([-1.8,-1.2,.3,1.0],fur)+rectS([-.35,.15,.6,1.6],fur);
-  if(alt){
-   s+=rectS([-4.5,-2.6,2.0,2.9],'rx=".1" '+fur)+rectS([-2.3,-2.05,2.1,3.5],fur);
-   s+=rectS([-4.5,-3.0,4.0,4.65],fur)+rectS([-3.9,-3.5,4.67,5.05],'rx=".2" '+fur)+rectS([-2.3,-2.05,4.1,5.0],fur);
-   s+=rectS([-4.5,-3.6,.1,1.0],'rx=".1" '+fur)+rectS([-4.45,-4.1,1.1,1.6],fur)+rectS([-3.2,-2.7,.2,.7],'rx=".25" '+fur);
-  } else {
+  {
   s+=rectS([-4.5,-2.6,.3,1.2],'rx=".1" '+fur)+rectS([-2.3,-2.05,.4,1.8],fur);
   s+=rectS([-4.5,-3.0,2.3,2.95],fur)+rectS([-3.9,-3.5,2.97,3.35],'rx=".2" '+fur)+rectS([-2.3,-2.05,2.4,3.3],fur);
   s+=rectS([-4.5,-3.6,4.5,5.4],'rx=".1" '+fur)+rectS([-4.45,-4.1,5.5,6.0],fur)+rectS([-3.2,-2.7,4.6,5.1],'rx=".25" '+fur);
@@ -271,26 +263,23 @@ function makeG(v,alt){
   } else {
    s+=rectS([-1.2,1.0,14.0,15.2],'rx=".1" '+fur)+chairs(-1.2,1.0,14.0,15.2,3,false)+rectS([3.8,4.4,13.4,15.4],fur)+rectS([3.3,4.4,15.5,16.5],'fill="var(--furl)" opacity=".5"')+txt(3.85,16.0,'churr.',.26,'fill="var(--ink)"');
    s+=jac(jb);
-   s+=rectS([-3.2,-2.6,15.0,16.5],fur)+rectS([-4.3,-4.0,14.95,15.4],fur)+rectS([-4.3,-3.6,13.1,13.75],'rx=".1" '+fur)+rectS([-3.0,-2.55,13.1,13.55],'rx=".25" '+fur)+rectS([-2.9,-2.55,14.3,14.7],'rx=".1" '+fur);
+   s+=alt?rectS([-3.2,-2.6,13.2,14.7],fur)+rectS([-4.3,-4.0,13.15,13.6],fur)+rectS([-4.3,-3.6,14.9,15.55],'rx=".1" '+fur)+rectS([-3.0,-2.55,14.9,15.35],'rx=".25" '+fur)+rectS([-2.95,-2.55,15.5,15.9],'rx=".1" '+fur):(rectS([-3.2,-2.6,15.0,16.5],fur)+rectS([-4.3,-4.0,14.95,15.4],fur)+rectS([-4.3,-3.6,13.1,13.75],'rx=".1" '+fur)+rectS([-3.0,-2.55,13.1,13.55],'rx=".25" '+fur)+rectS([-2.9,-2.55,14.3,14.7],'rx=".1" '+fur));
   }
   return s; },
  open(){ return erase([-.9,2.4],[alt?1.2:.2,2.4],'soc')+erase([-.9,5],[alt?1.2:.2,5],'soc')+erase([-.9,9.4],[2.2,9.4],'soc')+(alt?erase([1.3,5],[2.2,5],'wet')+erase([2.2,5.15],[2.2,6.1],'wet')+erase([2.2,6.3],[2.2,12.8],'soc'):erase([2.2,5.15],[2.2,6.88],'wet')+erase([2.2,7.12],[2.2,12.8],'soc'))+erase([-.9,alt?8.2:9.3],[-.9,12.8],'soc')+(alt?erase([-1.85,6.1],[-1.0,6.1],'int')+erase([-1.4,6.2],[-1.4,7.9],'stair'):erase([-1.9,6.3],[-1.9,8.9],'int')+erase([-2.5,6.5],[-2.5,8.7],'stair'))+rectS([-2.8,.4,10.7,11.9],'rx=".1" '+fur)+chairs(-2.8,.4,10.7,11.9,4,false); },
  doors(){ let s='';
-  s+=(alt?doorSvg([-.3,0],[.6,0],1,[0,1],'soc')+doorSvg([1.2,.6],[1.2,1.4],1,[-1,0],'soc')+doorSvg([-.9,1.3],[-.9,2.1],2,[1,0],'int')+win([-1.6,0],[-1.2,0],'int'):doorSvg([-1.6,0],[-.7,0],1,[0,1],'soc'))+(alt?'':erase([.5+gx,gy],[4.3+gx,gy],'gar')+'<line x1="'+P([.5+gx,gy])[0]+'" y1="'+P([.5+gx,gy])[1]+'" x2="'+P([4.3+gx,gy])[0]+'" y2="'+P([4.3+gx,gy])[1]+'" stroke="var(--wall)" stroke-width=".09" stroke-dasharray=".5 .25"/>');
-  s+=(alt?doorSvg([-.9,4.9],[-.9,5.7],1,[-1,0],'int'):doorSvg([-.9,5.3],[-.9,6.1],1,[-1,0],'int'))+(alt?doorSvg([1.2,3.2],[1.2,4.0],2,[-1,0],'soc'):doorSvg([.2,3.4],[.2,4.3],2,[-1,0],'soc'));
-  if(alt){
-   s+=doorSvg([-1.9,.5],[-1.9,1.3],1,[-1,0],'wet')+doorSvg([-1.9,2.6],[-1.9,3.4],1,[-1,0],'serv')+doorSvg([-1.9,4.6],[-1.9,5.4],1,[-1,0],'serv');
-   s+=doorSvg([-4.6,2.8],[-4.6,3.6],1,[-1,0],'serv')+doorSvg([-4.6,5.0],[-4.6,5.8],1,[-1,0],'serv');
-  } else {
+  s+=(alt?doorSvg([-.3,0],[.6,0],1,[0,1],'soc')+doorSvg([-.9,1.3],[-.9,2.1],2,[1,0],'int')+win([-1.6,0],[-1.2,0],'int'):doorSvg([-1.6,0],[-.7,0],1,[0,1],'soc'))+(alt?'':erase([.5+gx,gy],[4.3+gx,gy],'gar')+'<line x1="'+P([.5+gx,gy])[0]+'" y1="'+P([.5+gx,gy])[1]+'" x2="'+P([4.3+gx,gy])[0]+'" y2="'+P([4.3+gx,gy])[1]+'" stroke="var(--wall)" stroke-width=".09" stroke-dasharray=".5 .25"/>');
+  s+=(alt?doorSvg([-.9,4.9],[-.9,5.7],1,[-1,0],'int'):doorSvg([-.9,5.3],[-.9,6.1],1,[-1,0],'int'))+(alt?'':doorSvg([.2,3.4],[.2,4.3],2,[-1,0],'soc'));
+  {
   s+=doorSvg([-1.9,.8],[-1.9,1.6],1,[-1,0],'serv')+doorSvg([-1.9,2.9],[-1.9,3.7],1,[-1,0],'serv')+doorSvg([-1.9,4.9],[-1.9,5.7],1,[-1,0],'wet');
   s+=doorSvg([-4.6,1.1],[-4.6,1.9],1,[-1,0],'serv')+doorSvg([-4.6,3.4],[-4.6,4.2],1,[-1,0],'serv');
   }
   s+=(alt?doorSvg([1.2,5.25],[1.2,6.05],1,[1,0],'wet'):doorSvg([1.4,5.4],[1.4,6.2],1,[1,0],'wet'))+doorSvg([3.5,7.6],[4.4,7.6],1,[0,-1],'serv')+doorSvg([4.6,5.4],[4.6,6.3],1,[1,0],'serv');
-  s+=glassDoor(-3.0,3.4,13,4,'soc')+win([3.6,13],[4.4,13],'kit');
-  if(alt) s+=win([-4.0,0],[-3.2,0],'wet')+win([-4.6,1.85],[-4.6,2.65],'serv')+win([-4.6,4.0],[-4.6,4.8],'serv');
-  else s+=win([-4.2,0],[-3.0,0],'serv')+win([-4.6,2.4],[-4.6,3.2],'serv')+win([-4.6,4.7],[-4.6,5.4],'wet');
-  s+=(alt?win([-4.6,6.6],[-4.6,7.6],'stair'):win([-4.6,6.9],[-4.6,8.4],'stair'))+win([-4.6,10.4],[-4.6,12.4],'soc')+win([4.6,9],[4.6,10.6],'kit')+(alt?'':win([-1.8,9.1],[-1.0,9.1],'int'));
+  s+=(alt?glassDoor(-2.3,2.0,13,3,'soc'):glassDoor(-3.0,3.4,13,4,'soc'))+win([3.6,13],[4.4,13],'kit');
+  s+=win([-4.2,0],[-3.0,0],'serv')+win([-4.6,2.4],[-4.6,3.2],'serv')+win([-4.6,4.7],[-4.6,5.4],'wet');
+  s+=(alt?win([-4.6,6.3],[-4.6,7.9],'stair'):win([-4.6,6.9],[-4.6,8.4],'stair'))+win([-4.6,10.4],[-4.6,12.4],'soc')+(alt?win([-4.6,8.7],[-4.6,9.9],'soc')+win([4.6,11.2],[4.6,12.4],'kit'):'')+win([4.6,9],[4.6,10.6],'kit')+(alt?'':win([-1.8,9.1],[-1.0,9.1],'int'));
   if(v===1) s+=doorSvg([2.2,17.7],[2.2,18.5],1,[-1,0],'wet')+doorSvg([2.2,19.5],[2.2,20.4],1,[-1,0],'serv');
+  else if(alt) s+=doorSvg([-4.4,13.15],[-4.4,13.95],1,[-1,0],'serv')+win([-4.4,14.2],[-4.4,14.6],'serv')+doorSvg([-3.9,16.6],[-3.1,16.6],1,[0,1],'wet')+win([-4.4,15.7],[-4.4,16.3],'wet');
   else s+=doorSvg([-4.4,13.8],[-4.4,14.6],1,[-1,0],'wet')+doorSvg([-4.4,15.5],[-4.4,16.3],1,[-1,0],'serv');
   return s; }
  };
@@ -302,9 +291,10 @@ function makeG(v,alt){
    'A garagem (4,4 × 5,4 m, 23,8 m², 2 carros) fica colada na casa: divide a parede com o hall e, nos fundos, com o lavabo e a lavanderia. Ela começa 1,0 m à frente da porta de entrada e foi deslocada 1,0 m para o lado sudoeste, passando 1,0 m da lateral da lavanderia. O hall ficou 1,0 m mais largo para encostar nela.',
    'Para a garagem encostar no lavabo e na lavanderia, os dois avançaram para a frente: a lavanderia 0,6 m e o lavabo 0,6 m. O lavabo ficou com 2,3 m² (1,3 × 1,8 m, era 2,2) e a lavanderia passou de 5,5 para 6,7 m², sem móveis desenhados. O estar ganhou 0,4 m² e tem 12,4 m².',
    'A garagem não tem paredes próprias: a linha tracejada mostra só o limite da cobertura. As paredes são as da casa, no lado do hall e nos fundos, no lado do lavabo e da lavanderia. A frente e a lateral sudoeste ficam abertas.',
-   'A garagem tem duas portas para dentro da casa: uma para o hall, perto da frente, e outra para a passagem do hall, nos fundos. O apoio para bicicletas, o depósito e o pátio saíram.',
+   'A garagem não tem porta para dentro da casa: o acesso é só pela porta principal, no hall. As duas portas que existiam (hall e passagem) saíram. O apoio para bicicletas, o depósito e o pátio também saíram.',
    'A área íntima é um corredor de 1,0 m que sai do hall por uma porta e vai até a escada: o banho, os dois escritórios e a escada têm todos a porta nesse corredor, e nenhum abre para o hall de entrada. O corredor continua com a porta para o estar.',
-   'A ordem da ala é banho (frente), escritório 2 (hóspedes), escritório 1 e escada. Os escritórios têm 5,9 m² cada (2,7 × 2,2 m) e o banho, 4,6 m².',
+   'A ordem da ala, da frente para os fundos, é escritório 2 (hóspedes), escritório 1, banho e escada: o banho fica ao lado da escada. Os escritórios têm 5,9 m² cada (2,7 × 2,2 m) e o banho, 4,6 m².',
+   'Janelas e portas novas: o jantar tem uma porta de vidro de correr de 4,3 m (3 folhas) só para ele, uma segunda janela na lateral oeste e a cozinha ganhou uma segunda janela atrás da bancada. A escada tem uma janela alta de 1,6 m de largura que atende os dois pavimentos. A sauna e o banheiro de apoio trocaram de lugar: a sauna fica junto da casa, com porta e uma janela pequena para o jardim lateral, e o banheiro fica na ponta, com porta para o lado da piscina e janela para o jardim lateral.',
    'A escada foi girada 90°: os lances correm no sentido leste-oeste, numa caixa de 3,2 × 2,0 m. Ela começa no fim do corredor, junto ao estar (o pé da escada), sobe para o oeste, faz o patamar de 1,0 m na ponta e volta para o leste, chegando no hall do superior. Tem 18 degraus de cerca de 17,8 cm (para 3,2 m de altura) e 27 cm de piso, em 2 lances de 0,95 m. O depósito saiu: a faixa dos fundos (3,7 m²) foi incorporada à sala de jantar, que passou de 25,6 para 29,3 m² e fica aberta para o estar.',
    'A porta do estar para o corredor íntimo foi subida para antes do pé da escada (fica a 0,4 m do começo do vão) e abre para dentro do corredor, para a folha não bater nos degraus.',
    'O restante do térreo é igual ao da G2: estar, jantar de 25,6 m², cozinha e grande porta de vidro de 4 folhas para a varanda, com sauna e banheiro de apoio na ponta nordeste dela e a jacuzzi do lado sudoeste da piscina.'
@@ -314,7 +304,7 @@ function makeG(v,alt){
    'A cobertura da garagem passa do recuo lateral de 2 m: cerca de 0,04 m na frente e 0,38 m no canto dos fundos (lado sudoeste). Decisão da Carol: manter assim, porque os beirais também entram na conta dos recuos. Confira a regra de beirais e recuos no regulamento do condomínio.',
    'A área coberta do térreo é de 157,6 m² (37,1% do lote). Confira a taxa de ocupação do condomínio.',
    'O banheiro do quarto 2 (superior) fica sobre o escritório 1, e não mais sobre o banho do térreo: pede prumada ou forro rebaixado. O quarto 3 fica sobre o hall e a garagem.',
-   'O hall de entrada tem 2,1 m de largura, com a porta da entrada, a porta da garagem e a porta do corredor íntimo.',
+   'O hall de entrada tem 2,1 m de largura, com a porta da entrada e a porta do corredor íntimo.',
    'O corredor íntimo agora termina no pé da escada. A área íntima tem duas portas, uma para o hall e outra para o estar, antes do pé da escada. A altura entre pisos (3,2 m), o pé-direito e o guarda-corpo ainda não foram definidos; confira com um arquiteto o desempenho da escada (espelho, piso e altura livre).',
    'O lavabo não tem janela e precisa de ventilação mecânica. A sauna precisa de ponto elétrico dedicado, ventilação própria e do banheiro de apoio ao lado. A jacuzzi precisa de laje ou base reforçada e de pontos elétrico e de água.',
    'As horas de sol da piscina são as da G2: a garagem fica longe da piscina. O cálculo não foi refeito.',
@@ -465,7 +455,7 @@ function makeUpP(v,alt){
    s+=alt?doorSvg([-1.4,8.25],[-1.4,9.05],1,[-1,0],'serv'):doorSvg([-2.3,9.1],[-1.5,9.1],1,[0,1],'serv');
    s+=doorSvg([-.8,9.6],[-.8,10.4],1,[1,0],'int')+(alt?doorSvg([-1.9,10.4],[-1.1,10.4],1,[0,-1],'wet'):doorSvg([-1.9,10.9],[-1.1,10.9],1,[0,-1],'wet'));
    {const y=alt?.5:1.0; s+=(alt?bay(-4.1,-2.5,y,.5,'int'):win([-4.1,y],[-2.5,y],'int'))+win([-1.6,y],[-1.0,y],'stair')+(alt?bay(-.2,1.8,y,.5,'int'):win([-.2,y],[1.8,y],'int'));}
-   s+=win([-4.6,1.6],[-4.6,3.0],'int')+win([-4.6,4.7],[-4.6,5.4],'wet')+(alt?win([-4.6,6.6],[-4.6,7.6],'stair'):'');
+   s+=win([-4.6,1.6],[-4.6,3.0],'int')+win([-4.6,4.7],[-4.6,5.4],'wet')+(alt?win([-4.6,6.3],[-4.6,7.9],'stair'):'');
    s+=win([2.4,1.6],[2.4,3.2],'int')+win([2.4,4.5],[2.4,5.2],'wet')+win([2.4,6.3],[2.4,8.7],'soc')+(alt?bay(10.2,11.8,2.4,.5,'int',true):win([2.4,10.2],[2.4,11.8],'int'));
    s+=win([-4.0,13],[-1.7,13],'wet')+win([-.4,13],[1.9,13],'int');
    return s; }
