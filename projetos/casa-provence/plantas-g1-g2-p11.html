@@ -1,4 +1,4 @@
-<title>Plantas G1 e G2, lote P-11</title>
+<title>Planta G2b, lote P-11</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -57,12 +57,11 @@ ul.notes.m{color:var(--muted);font-size:13.5px}
 </style>
 <main>
   <header>
-    <h1>Plantas G1 e G2, lote P-11</h1>
-    <p class="sub">Térreo e pavimento superior das duas opções em estudo para a casa do Provence, com recuo frontal de 8 m e recuos laterais de 2 m. Frente do lote na parte de baixo do desenho.</p>
+    <h1>Planta G2b, lote P-11</h1>
+    <p class="sub">Térreo e pavimento superior da opção em estudo (G2b) para a casa do Provence, com recuo frontal de 8 m e recuos laterais de 2 m. Frente do lote na parte de baixo do desenho.</p>
   </header>
 
   <section class="card" aria-label="Planta">
-    <div class="seg" role="group" aria-label="Opção de planta"><button type="button" id="oG" aria-pressed="true" aria-label="Opção G1">G1</button><button type="button" id="oH" aria-pressed="false" aria-label="Opção G2">G2</button><button type="button" id="oI" aria-pressed="false" aria-label="Opção G2b, garagem avançada">G2b</button></div>
     <div class="seg" id="floorSeg" role="group" aria-label="Pavimento"><button type="button" id="fT" aria-pressed="true">Térreo</button><button type="button" id="fP" aria-pressed="false">Superior</button></div>
     <p class="hint" id="optDesc" style="margin:-2px 0 10px"></p>
     <div class="seg" role="group" aria-label="Enquadramento">
@@ -483,9 +482,9 @@ function makeUpP(v,alt){
  }
  return U;
 }
-const OPTS={G:makeG(1),H:makeG(2),I:makeG(2,true)};
-const UPSP={G:makeUpP(1),H:makeUpP(2),I:makeUpP(2,true)};
-let opt='G', view='house', floor='T', sunD='jun', sunH=15;
+const OPTS={I:makeG(2,true)};
+const UPSP={I:makeUpP(2,true)};
+let opt='I', view='house', floor='T', sunD='jun', sunH=15;
 const LAT=-23.1*Math.PI/180, DECL={jun:23.44,set:0,dez:-23.44};
 function sunPos(d,h){ const de=DECL[d]*Math.PI/180, H=(h-12)*15*Math.PI/180;
   const sa=Math.sin(LAT)*Math.sin(de)+Math.cos(LAT)*Math.cos(de)*Math.cos(H), alt=Math.asin(sa);
@@ -592,7 +591,6 @@ function render(){
   const vb=view==='house'?(O.vb||(O.ghost&&O.ghost.vb)||'-7.2 -2 14.4 25.4'):'-11 -10 22 50';
   $('plan').innerHTML='<svg viewBox="'+vb+'" role="img" aria-label="Planta do '+(O.floorName||'térreo')+', '+O.name+'" font-family="IBM Plex Sans, system-ui, sans-serif">'+build(O)+'</svg>';
   $('vHouse').setAttribute('aria-pressed',view==='house'); $('vLot').setAttribute('aria-pressed',view==='lot');
-  ['G','H','I'].forEach(k=>$('o'+k).setAttribute('aria-pressed',opt===k));
   $('optDesc').textContent=O.desc;
   document.querySelectorAll('#sunSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===sunD));
   $('sunCtl').hidden=sunD==='off'; $('sunInfo').hidden=sunD==='off';
@@ -621,9 +619,6 @@ $('fT').addEventListener('click',()=>{ floor='T'; render(); });
 $('fP').addEventListener('click',()=>{ floor='P'; render(); });
 $('vHouse').addEventListener('click',()=>{ view='house'; render(); });
 $('vLot').addEventListener('click',()=>{ view='lot'; render(); });
-$('oG').addEventListener('click',()=>{ opt='G'; render(); });
-$('oH').addEventListener('click',()=>{ opt='H'; render(); });
-$('oI').addEventListener('click',()=>{ opt='I'; render(); });
 render();
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();

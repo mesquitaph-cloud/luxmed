@@ -4,7 +4,7 @@ Projeto arquitetônico da casa da Carol no Parque Ville de Provence (Indaiatuba,
 
 ## Status
 
-Estudo preliminar de plantas. **O trabalho agora é só nas opções G1 e G2.** As opções A a F foram descartadas, mas continuam dentro do arquivo das plantas como histórico. Não gastar tempo com elas.
+Estudo preliminar de plantas. **O trabalho agora é só na opção G2b (decisão de 2026-12-11; G1 e G2 foram removidas dos artefatos).** As opções A a F foram descartadas, mas continuam dentro do arquivo das plantas como histórico. Não gastar tempo com elas.
 
 ## Dados do lote
 
@@ -97,3 +97,4 @@ As duas opções têm o mesmo térreo e o mesmo pavimento superior. Só muda a p
 - 2026-12-11: G2b, superior: Carol pediu quartos e banheiros maiores e banheiro da suíte maior. A frente do superior avançou 0,5 m (fica 0,5 m atrás da frente do térreo). Quarto 2 ≈10,4 m², quarto 3 ≈11,2 m², banhos ≈5,3 e ≈6,7 m², banheiro da suíte ≈9,9 m² (closet caiu para ≈8,1 m²), sala de TV ≈9,6 m². Suíte master mantida (12,5 m²). Superior da G2b ≈88 m².
 - 2026-12-11: G2b, superior: janela de cada quarto que não fica de frente para a cama virou nicho projetado 0,5 m com banco embutido (quarto 2 e quarto 3 na frente, suíte master na lateral leste). A Carol mandou foto de referência (banco entre estantes), depois pediu para tirar os armários e manter só o banco. Os nichos da frente avançam só até a linha do térreo (y=0), então ficam sobre o térreo; o da master avança 0,5 m sobre a lateral, ainda dentro da projeção do térreo.
 - 2026-12-11: maquete 3D agora tem o botão G2b (térreo e superior da G2b, nichos com banco) e telhado de verdade em todas as opções: quatro águas a 30° sobre o superior (beiral 0,6 m) e meia-água a 15° sobre o térreo que sobra (beiral 0,4 m). Telhado só volumétrico (sem calhas, rufos nem estrutura).
+- 2026-12-11: Carol decidiu trabalhar SÓ na G2b. As opções G1 e G2 saíram da planta e da maquete 3D (continuam no histórico do git e em plantas-terreo-superior-p11.html). Na maquete 3D, casa pintada de amarelo ovo claro e telhado em tom de telha mais claro.
