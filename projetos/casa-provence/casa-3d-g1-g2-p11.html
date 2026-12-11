@@ -101,7 +101,7 @@ function mkBox(w,h,d,mat,x,y,z,cast=true){ const m=new THREE.Mesh(new THREE.BoxG
 let houseGroup=null, gTer,gTerRoof,gUp,gUpRoof, labelData=[];
 
 function union(iv){ iv.sort((a,b)=>a[0]-b[0]); const o=[]; iv.forEach(v=>{ if(o.length&&v[0]<=o[o.length-1][1]+1e-6) o[o.length-1][1]=Math.max(o[o.length-1][1],v[1]); else o.push(v.slice()); }); return o; }
-function subtract(iv,cuts){ let out=iv; cuts.forEach(([s,e])=>{ const n=[]; out.forEach(([a,b])=>{ if(e<=a||s>=b){ n.push([a,b]); return; } if(s>a) n.push([a,s]); if(e<b) n.push([e,b]); }); out=n; }); return out.filter(v=>v[1]-v[0]>.05); }
+function subtract(iv,cuts){ let out=iv; cuts.forEach(([s,e])=>{ const n=[]; out.forEach(([a,b])=>{ if(e<=a||s>=b){ n.push([a,b]); return; } if(s-a>.35) n.push([a,s]); if(b-e>.35) n.push([e,b]); }); out=n; }); return out.filter(v=>v[1]-v[0]>.05); }
 function buildWalls(R,W,D,base,grp,G,O){
   G=G||[]; O=O||[];
   const lines={}; // chave 'h|c' (y fixo) ou 'v|c' (x fixo)
