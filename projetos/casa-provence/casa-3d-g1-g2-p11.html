@@ -120,7 +120,6 @@ function buildWalls(R,W,D,base,grp,G){
         else if(o.t==='w'&&L.ax==='h'&&G.some(q=>Math.abs(q[0][1]-L.c)<.06&&Math.abs(Math.min(q[0][0],q[1][0])-o.s)<.06)){ // porta de vidro de correr: vidro do piso ao vão de 2,1 m, com montantes
           seg(s,e,2.1,H,matWall); const g=seg(s,e,0,2.1,matGlass); if(g){ g.castShadow=false; g.scale.z=.25; }
           const gq=G.find(q=>Math.abs(q[0][1]-L.c)<.06&&Math.abs(Math.min(q[0][0],q[1][0])-o.s)<.06), n=gq[2];
-          for(let i=0;i<=n;i++){ const x=s+(e-s)*i/n; grp.add(mkBox(.07,2.1,.14,matFrame,x,base+1.05,lotZ(L.c))); }
           grp.add(mkBox(e-s,.07,.14,matFrame,(s+e)/2,base+2.07,lotZ(L.c))); }
         else if(o.t==='w'){ seg(s,e,0,.9,matWall); seg(s,e,2.1,H,matWall); const g=seg(s,e,.9,2.1,matGlass); if(g){ g.castShadow=false; g.scale[L.ax==='h'?'z':'x']=.25; } }
         else { seg(s,e,2.1,H,matWall); }
