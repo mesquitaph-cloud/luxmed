@@ -178,9 +178,9 @@ function makeG(v,alt){
   {n:'Garagem',s:'2 vagas',t:'gar',b:alt?[1.2,5.6,-1,4.4]:[.2,4.6,0,5],nowall:alt},
   {n:'Hall',t:'soc',b:alt?[-.9,1.2,0,2.4]:[-1.9,.2,0,2.4],dy:alt?.9:0,dx:alt?-.15:0,area:alt?2.1*5:2.1*2.4+1.1*2.6,dim:alt?'2,1 × 5,0':'2,1 × 2,4 + passagem'},
   {n:'Hall (passagem)',t:'soc',b:alt?[-.9,1.2,2.4,5]:[-.9,.2,2.4,5],area:0,nolabel:true,notab:true},
-  {n:'Estar',t:'soc',b:[-.9,2.2,5,9.4],dy:alt?.9:0,dx:alt?-.3:0,area:alt?3.1*4.4-1.0*1.2-1.0*1.0:3.1*4.4-.8*2.0,dim:alt?'3,1 × 4,4, menos o lavabo e a despensa':'3,1 × 4,4, menos o lavabo'},
-  {n:'Jantar',t:'soc',b:[-.9,2.2,9.4,13],area:alt?3.1*3.6+3.7*4.9:3.1*3.6+3.7*3.9,dim:alt?'3,1 × 3,6 + 3,7 × 4,9':'3,1 × 3,6 + 3,7 × 3,9',dx:.1},
-  {n:'Jantar (ampliação)',t:'soc',b:alt?[-4.6,-.9,8.1,13]:[-4.6,-.9,9.1,13],area:0,nolabel:true,notab:true},
+  {n:'Passagem',t:'soc',b:[-.9,2.2,5,8.1],dx:-.55,area:3.1*3.1-1.0*1.2-1.0*1.0,dim:'3,1 × 3,1, menos o lavabo e a despensa'},
+  {n:'Jantar',t:'soc',b:[-.9,2.2,8.1,13],area:3.1*4.9,dim:'3,1 × 4,9',dx:.1},
+  {n:'Estar',t:'soc',b:[-4.6,-.9,8.1,13],area:3.7*4.9,dim:'3,7 × 4,9'},
   {n:'Lavabo',t:'wet',b:alt?[1.2,2.5,4.4,6.2]:[1.4,2.5,5,7],fs:alt?.24:.27,dy:alt?.3:0},
   {n:'Lavanderia',t:'serv',b:alt?[2.5,4.6,4.4,7.2]:[2.5,4.6,5,7.6],fs:.3},
   ...(alt?[{n:'Despensa',t:'serv',b:[1.2,2.5,6.2,7.2],fs:.26}]:[]),
@@ -265,7 +265,7 @@ function makeG(v,alt){
    s+=alt?rectS([-3.2,-2.6,13.2,14.7],fur)+rectS([-4.3,-4.0,13.15,13.6],fur)+rectS([-4.3,-3.6,14.9,15.55],'rx=".1" '+fur)+rectS([-3.0,-2.55,14.9,15.35],'rx=".25" '+fur)+rectS([-2.95,-2.55,15.5,15.9],'rx=".1" '+fur):(rectS([-3.2,-2.6,15.0,16.5],fur)+rectS([-4.3,-4.0,14.95,15.4],fur)+rectS([-4.3,-3.6,13.1,13.75],'rx=".1" '+fur)+rectS([-3.0,-2.55,13.1,13.55],'rx=".25" '+fur)+rectS([-2.9,-2.55,14.3,14.7],'rx=".1" '+fur));
   }
   return s; },
- open(){ return erase([-.9,2.4],[alt?1.2:.2,2.4],'soc')+erase([-.9,5],[alt?1.2:.2,5],'soc')+erase([-.9,9.4],[2.2,9.4],'soc')+(alt?erase([1.3,5],[2.2,5],'wet')+erase([2.2,5.15],[2.2,6.1],'wet')+erase([2.2,6.3],[2.2,7.1],'serv')+erase([2.2,7.3],[2.2,12.8],'soc'):erase([2.2,5.15],[2.2,6.88],'wet')+erase([2.2,7.12],[2.2,12.8],'soc'))+erase([-.9,alt?8.2:9.3],[-.9,12.8],'soc')+(alt?erase([-1.85,6.1],[-1.0,6.1],'int')+erase([-1.4,6.2],[-1.4,7.9],'stair'):erase([-1.9,6.3],[-1.9,8.9],'int')+erase([-2.5,6.5],[-2.5,8.7],'stair')); },
+ open(){ return erase([-.9,2.4],[alt?1.2:.2,2.4],'soc')+erase([-.9,5],[alt?1.2:.2,5],'soc')+erase([-.9,8.1],[2.2,8.1],'soc')+(alt?erase([1.3,5],[2.2,5],'wet')+erase([2.2,5.15],[2.2,6.1],'wet')+erase([2.2,6.3],[2.2,7.1],'serv')+erase([2.2,7.3],[2.2,12.8],'soc'):erase([2.2,5.15],[2.2,6.88],'wet')+erase([2.2,7.12],[2.2,12.8],'soc'))+erase([-.9,alt?8.2:9.3],[-.9,12.8],'soc')+(alt?erase([-1.85,6.1],[-1.0,6.1],'int')+erase([-1.4,6.2],[-1.4,7.9],'stair'):erase([-1.9,6.3],[-1.9,8.9],'int')+erase([-2.5,6.5],[-2.5,8.7],'stair')); },
  doors(){ let s='';
   s+=(alt?doorSvg([-.45,0],[.75,0],1,[0,1],'soc')+win([-1.6,0],[-1.2,0],'int'):doorSvg([-1.6,0],[-.7,0],1,[0,1],'soc'))+(alt?'':erase([.5+gx,gy],[4.3+gx,gy],'gar')+'<line x1="'+P([.5+gx,gy])[0]+'" y1="'+P([.5+gx,gy])[1]+'" x2="'+P([4.3+gx,gy])[0]+'" y2="'+P([4.3+gx,gy])[1]+'" stroke="var(--wall)" stroke-width=".09" stroke-dasharray=".5 .25"/>');
   s+=(alt?doorSvg([-.9,3.9],[-.9,4.7],1,[-1,0],'int'):doorSvg([-.9,5.3],[-.9,6.1],1,[-1,0],'int'))+(alt?'':doorSvg([.2,3.4],[.2,4.3],2,[-1,0],'soc'));
@@ -299,6 +299,7 @@ function makeG(v,alt){
    'Hall de entrada: a porta principal passou de 0,9 para 1,2 m de largura. Logo na entrada, na parede do lado da garagem e fora do giro da porta, ficam a sapateira (0,8 m), o banco (0,8 m) e o armário (1,1 m). As mesas dos dois escritórios ficaram no meio da parede.',
    'Escritório 1: a mesa de trabalho está na parede que divide com o escritório 2, o armário na frente da porta saiu e um sofá-cama de 1,7 m fica na parede que divide com o banho.',
    'Lavanderia menor e despensa nova (pedido da Carol): a lavanderia caiu de 6,7 para 5,9 m² (2,1 × 2,8 m) e a despensa de 1,3 m² (1,3 × 1,0 m) fica atrás do lavabo, com a parede do lado de fora alinhada com a do lavabo, na altura da parede dos fundos da lavanderia, com porta para o lado da cozinha. A cozinha ganhou 0,4 m e tem 13,9 m²; o estar perdeu a área da despensa e tem 11,4 m². A lavanderia tem porta para a cozinha e para a passagem lateral. Os móveis do estar, do jantar e da cozinha saíram do desenho.',
+   'Estar, jantar e cozinha em fila (pedido da Carol): o estar foi para o lado oeste, no fundo, onde era a ampliação do jantar (18,1 m², 3,7 × 4,9 m). O jantar fica no meio (15,2 m², 3,1 × 4,9 m) e a cozinha no lado leste (13,9 m²). A faixa da frente, onde era o estar, virou a passagem do hall (7,4 m²) para o lavabo, a despensa, a lavanderia e a porta do corredor íntimo.',
    'A porta do estar para o corredor íntimo foi subida para antes do pé da escada (fica a 0,4 m do começo do vão) e abre para dentro do corredor, para a folha não bater nos degraus.',
    'O restante do térreo é igual ao da G2: estar, jantar de 25,6 m², cozinha e grande porta de vidro de 4 folhas para a varanda, com sauna e banheiro de apoio na ponta nordeste dela e a jacuzzi do lado sudoeste da piscina.'
   ];
