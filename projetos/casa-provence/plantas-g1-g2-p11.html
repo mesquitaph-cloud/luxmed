@@ -176,7 +176,7 @@ function makeG(v,alt){
  const spaDeck='fill="var(--deck)"', jac=(b)=>rectS([b[0]-.25,b[1]+.25,b[2]-.25,b[3]+.25],spaDeck)+rectS(b,'rx="'+((b[1]-b[0])/2)+'" fill="var(--water)" stroke="var(--glassl)" stroke-width=".06"')+txt((b[0]+b[1])/2,(b[2]+b[3])/2-.1,'Jacuzzi',.28,'fill="var(--ink)" font-weight="600"');
  const R=[
   {n:'Garagem',s:'2 vagas',t:'gar',b:alt?[1.2,5.6,-1,4.4]:[.2,4.6,0,5],nowall:alt},
-  {n:'Hall',t:'soc',b:alt?[-.9,1.2,0,2.4]:[-1.9,.2,0,2.4],area:alt?2.1*5:2.1*2.4+1.1*2.6,dim:alt?'2,1 × 5,0':'2,1 × 2,4 + passagem'},
+  {n:'Hall',t:'soc',b:alt?[-.9,1.2,0,2.4]:[-1.9,.2,0,2.4],dy:alt?.9:0,dx:alt?-.15:0,area:alt?2.1*5:2.1*2.4+1.1*2.6,dim:alt?'2,1 × 5,0':'2,1 × 2,4 + passagem'},
   {n:'Hall (passagem)',t:'soc',b:alt?[-.9,1.2,2.4,5]:[-.9,.2,2.4,5],area:0,nolabel:true,notab:true},
   {n:'Estar',t:'soc',b:[-.9,2.2,5,9.4],area:alt?3.1*4.4-1.0*1.2:3.1*4.4-.8*2.0,dim:'3,1 × 4,4, menos o lavabo'},
   {n:'Jantar',t:'soc',b:[-.9,2.2,9.4,13],area:alt?3.1*3.6+3.7*4.9:3.1*3.6+3.7*3.9,dim:alt?'3,1 × 3,6 + 3,7 × 4,9':'3,1 × 3,6 + 3,7 × 3,9',dx:.1},
@@ -244,10 +244,10 @@ function makeG(v,alt){
  furn(){ let s='';
   if(alt) s+=rectS([1.6,3.5,-.6,3.6],'rx=".35" '+fur)+rectS([3.7,5.5,-.6,3.6],'rx=".35" '+fur);
   else s+=rectS([.6,2.5,.4,4.6],'rx=".35" '+fur)+rectS([2.7,4.5,.4,4.6],'rx=".35" '+fur);
-  if(alt) s+=rectS([.7,1.1,.4,1.6],fur); else s+=rectS([-1.8,-1.2,.3,1.0],fur)+rectS([-.35,.15,.6,1.6],fur);
+  if(alt) s+=rectS([.8,1.2,.2,1.0],fur)+txtRot(1.0,.6,'sapateira',.16,'fill="var(--ink)"')+rectS([.8,1.2,1.05,1.85],'rx=".06" '+fur)+txtRot(1.0,1.45,'banco',.16,'fill="var(--ink)"')+rectS([.75,1.2,1.9,3.0],fur)+txtRot(.97,2.65,'armário',.16,'fill="var(--ink)"'); else s+=rectS([-1.8,-1.2,.3,1.0],fur)+rectS([-.35,.15,.6,1.6],fur);
   {
-  s+=rectS([-4.5,-3.0,1.15,1.8],fur)+rectS([-4.35,-3.95,.7,1.1],'rx=".2" '+fur);
-  s+=rectS([-4.5,-3.0,1.95,2.6],fur)+rectS([-4.2,-3.8,2.65,3.05],'rx=".2" '+fur)+rectS([-4.1,-2.4,3.6,4.4],'rx=".08" '+fur)+rectS([-4.1,-2.4,4.2,4.4],fur)+txt(-3.25,3.85,'sofá-cama',.2,'fill="var(--ink)"');
+  s+=rectS([-4.0,-2.5,1.15,1.8],fur)+rectS([-3.45,-3.05,.7,1.1],'rx=".2" '+fur);
+  s+=rectS([-4.0,-2.5,1.95,2.6],fur)+rectS([-3.45,-3.05,2.65,3.05],'rx=".2" '+fur)+rectS([-4.1,-2.4,3.6,4.4],'rx=".08" '+fur)+rectS([-4.1,-2.4,4.2,4.4],fur)+txt(-3.25,3.85,'sofá-cama',.2,'fill="var(--ink)"');
   s+=rectS([-4.5,-3.6,4.5,5.4],'rx=".1" '+fur)+rectS([-4.45,-4.1,5.5,6.0],fur)+rectS([-3.2,-2.7,4.6,5.1],'rx=".25" '+fur);
   }
   s+=alt?stairH(-4.6,-1.4,6.1,8.1):stairU(-4.6,-2.5,6.3,9.1,.7);
@@ -268,7 +268,7 @@ function makeG(v,alt){
   return s; },
  open(){ return erase([-.9,2.4],[alt?1.2:.2,2.4],'soc')+erase([-.9,5],[alt?1.2:.2,5],'soc')+erase([-.9,9.4],[2.2,9.4],'soc')+(alt?erase([1.3,5],[2.2,5],'wet')+erase([2.2,5.15],[2.2,6.1],'wet')+erase([2.2,6.3],[2.2,12.8],'soc'):erase([2.2,5.15],[2.2,6.88],'wet')+erase([2.2,7.12],[2.2,12.8],'soc'))+erase([-.9,alt?8.2:9.3],[-.9,12.8],'soc')+(alt?erase([-1.85,6.1],[-1.0,6.1],'int')+erase([-1.4,6.2],[-1.4,7.9],'stair'):erase([-1.9,6.3],[-1.9,8.9],'int')+erase([-2.5,6.5],[-2.5,8.7],'stair'))+rectS([-2.8,.4,10.7,11.9],'rx=".1" '+fur)+chairs(-2.8,.4,10.7,11.9,4,false); },
  doors(){ let s='';
-  s+=(alt?doorSvg([-.3,0],[.6,0],1,[0,1],'soc')+win([-1.6,0],[-1.2,0],'int'):doorSvg([-1.6,0],[-.7,0],1,[0,1],'soc'))+(alt?'':erase([.5+gx,gy],[4.3+gx,gy],'gar')+'<line x1="'+P([.5+gx,gy])[0]+'" y1="'+P([.5+gx,gy])[1]+'" x2="'+P([4.3+gx,gy])[0]+'" y2="'+P([4.3+gx,gy])[1]+'" stroke="var(--wall)" stroke-width=".09" stroke-dasharray=".5 .25"/>');
+  s+=(alt?doorSvg([-.45,0],[.75,0],1,[0,1],'soc')+win([-1.6,0],[-1.2,0],'int'):doorSvg([-1.6,0],[-.7,0],1,[0,1],'soc'))+(alt?'':erase([.5+gx,gy],[4.3+gx,gy],'gar')+'<line x1="'+P([.5+gx,gy])[0]+'" y1="'+P([.5+gx,gy])[1]+'" x2="'+P([4.3+gx,gy])[0]+'" y2="'+P([4.3+gx,gy])[1]+'" stroke="var(--wall)" stroke-width=".09" stroke-dasharray=".5 .25"/>');
   s+=(alt?doorSvg([-.9,3.9],[-.9,4.7],1,[-1,0],'int'):doorSvg([-.9,5.3],[-.9,6.1],1,[-1,0],'int'))+(alt?'':doorSvg([.2,3.4],[.2,4.3],2,[-1,0],'soc'));
   {
   s+=doorSvg([-1.9,.15],[-1.9,.95],1,[-1,0],'serv')+doorSvg([-1.9,2.9],[-1.9,3.7],1,[-1,0],'serv')+doorSvg([-1.9,4.9],[-1.9,5.7],1,[-1,0],'wet');
@@ -297,6 +297,7 @@ function makeG(v,alt){
    'Janelas e portas novas: o jantar tem uma porta de vidro de correr de 4,3 m (3 folhas) só para ele, uma segunda janela na lateral oeste e a cozinha ganhou uma segunda janela atrás da bancada. A escada tem uma janela alta de 1,6 m de largura que atende os dois pavimentos. A sauna e o banheiro de apoio trocaram de lugar: a sauna fica junto da casa, com porta e uma janela pequena para o jardim lateral, e o banheiro fica na ponta, com porta para o lado da piscina e janela para o jardim lateral.',
    'A escada foi girada 90°: os lances correm no sentido leste-oeste, numa caixa de 3,2 × 2,0 m. Ela começa no fim do corredor, junto ao estar (o pé da escada), sobe para o oeste, faz o patamar de 1,0 m na ponta e volta para o leste, chegando no hall do superior. Tem 18 degraus de cerca de 17,8 cm (para 3,2 m de altura) e 27 cm de piso, em 2 lances de 0,95 m. O depósito saiu: a faixa dos fundos (3,7 m²) foi incorporada à sala de jantar, que passou de 25,6 para 29,3 m² e fica aberta para o estar.',
    'Escritório 2 (pedido da Carol): deixou de ser o quarto de hóspedes e ficou menor que o escritório 1. A parede entre os dois subiu 0,3 m para a frente: escritório 2 com 5,1 m² (2,7 × 1,9 m) e escritório 1 com 6,8 m² (2,7 × 2,5 m). A mesa de trabalho foi para a parede dos fundos do escritório, do lado oposto da janela, e a estante que ficava na frente da porta do corredor saiu. A porta para o jardim lateral passou para a outra ponta, junto à janela da frente, e a porta do corredor desceu para a ponta da frente da parede.',
+   'Hall de entrada: a porta principal passou de 0,9 para 1,2 m de largura. Logo na entrada, na parede do lado da garagem e fora do giro da porta, ficam a sapateira (0,8 m), o banco (0,8 m) e o armário (1,1 m). As mesas dos dois escritórios ficaram no meio da parede.',
    'Escritório 1: a mesa de trabalho está na parede que divide com o escritório 2, o armário na frente da porta saiu e um sofá-cama de 1,7 m fica na parede que divide com o banho.',
    'A porta do estar para o corredor íntimo foi subida para antes do pé da escada (fica a 0,4 m do começo do vão) e abre para dentro do corredor, para a folha não bater nos degraus.',
    'O restante do térreo é igual ao da G2: estar, jantar de 25,6 m², cozinha e grande porta de vidro de 4 folhas para a varanda, com sauna e banheiro de apoio na ponta nordeste dela e a jacuzzi do lado sudoeste da piscina.'
