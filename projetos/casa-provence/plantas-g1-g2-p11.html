@@ -187,8 +187,8 @@ function makeG(v,alt){
   {n:'Corredor íntimo',t:'int',b:alt?[-1.9,-.9,0,6.1]:[-1.9,-.9,2.4,9.1],rot:true,area:alt?6.1+1.0:6.7+1.8,dim:alt?'1,0 × 6,1 + pé da escada':'1,0 × 6,7 + patamar'},
   ...(alt?[{n:'Pé da escada',t:'int',b:[-1.4,-.9,6.1,8.1],area:0,nolabel:true,notab:true}]:[{n:'Corredor (patamar da escada)',t:'int',b:[-2.5,-1.9,6.1,9.1],area:0,nolabel:true,notab:true}]),
   ...([
-   {n:'Escritório 2 (hóspedes)',l:'Escritório 2',s:'hóspedes',t:'serv',b:[-4.6,-1.9,0,2.2]},
-   {n:'Escritório 1',t:'serv',b:[-4.6,-1.9,2.2,4.4],dy:.55},
+   {n:'Escritório 2',t:'serv',b:[-4.6,-1.9,0,1.9],dy:-.3,dx:.55},
+   {n:'Escritório 1',t:'serv',b:[-4.6,-1.9,1.9,4.4],dy:.7},
    {n:'Banho',t:'wet',b:[-4.6,-1.9,4.4,6.1]}
   ]),
   ...(alt?[{n:'Escada (sobe para o superior)',l:'Escada',sub:'sobe',t:'stair',b:[-4.6,-1.4,6.1,8.1],noarea:true}]:[{n:'Escada (com depósito embaixo)',l:'Escada',sub:'depósito embaixo',t:'stair',b:[-4.6,-2.5,6.1,9.1],noarea:true}])
@@ -246,7 +246,7 @@ function makeG(v,alt){
   else s+=rectS([.6,2.5,.4,4.6],'rx=".35" '+fur)+rectS([2.7,4.5,.4,4.6],'rx=".35" '+fur);
   if(alt) s+=rectS([.7,1.1,.4,1.6],fur); else s+=rectS([-1.8,-1.2,.3,1.0],fur)+rectS([-.35,.15,.6,1.6],fur);
   {
-  s+=rectS([-4.5,-2.6,.3,1.2],'rx=".1" '+fur)+rectS([-2.3,-2.05,.4,1.8],fur);
+  s+=rectS([-4.5,-3.0,1.15,1.8],fur)+rectS([-4.35,-3.95,.7,1.1],'rx=".2" '+fur);
   s+=rectS([-4.5,-3.0,2.3,2.95],fur)+rectS([-3.9,-3.5,2.97,3.35],'rx=".2" '+fur)+rectS([-2.3,-2.05,2.4,3.3],fur);
   s+=rectS([-4.5,-3.6,4.5,5.4],'rx=".1" '+fur)+rectS([-4.45,-4.1,5.5,6.0],fur)+rectS([-3.2,-2.7,4.6,5.1],'rx=".25" '+fur);
   }
@@ -272,7 +272,7 @@ function makeG(v,alt){
   s+=(alt?doorSvg([-.9,4.9],[-.9,5.7],1,[-1,0],'int'):doorSvg([-.9,5.3],[-.9,6.1],1,[-1,0],'int'))+(alt?'':doorSvg([.2,3.4],[.2,4.3],2,[-1,0],'soc'));
   {
   s+=doorSvg([-1.9,.8],[-1.9,1.6],1,[-1,0],'serv')+doorSvg([-1.9,2.9],[-1.9,3.7],1,[-1,0],'serv')+doorSvg([-1.9,4.9],[-1.9,5.7],1,[-1,0],'wet');
-  s+=doorSvg([-4.6,1.1],[-4.6,1.9],1,[-1,0],'serv')+doorSvg([-4.6,3.4],[-4.6,4.2],1,[-1,0],'serv');
+  s+=doorSvg([-4.6,.3],[-4.6,1.1],1,[-1,0],'serv')+doorSvg([-4.6,3.4],[-4.6,4.2],1,[-1,0],'serv');
   }
   s+=(alt?doorSvg([1.2,5.25],[1.2,6.05],1,[1,0],'wet'):doorSvg([1.4,5.4],[1.4,6.2],1,[1,0],'wet'))+doorSvg([3.5,7.6],[4.4,7.6],1,[0,-1],'serv')+doorSvg([4.6,5.4],[4.6,6.3],1,[1,0],'serv');
   s+=(alt?glassDoor(-2.3,2.0,13,3,'soc'):glassDoor(-3.0,3.4,13,4,'soc'))+win([3.6,13],[4.4,13],'kit');
@@ -293,9 +293,10 @@ function makeG(v,alt){
    'A garagem não tem paredes próprias: a linha tracejada mostra só o limite da cobertura. As paredes são as da casa, no lado do hall e nos fundos, no lado do lavabo e da lavanderia. A frente e a lateral sudoeste ficam abertas.',
    'A garagem não tem porta para dentro da casa: o acesso é só pela porta principal, no hall. As duas portas que existiam (hall e passagem) saíram. O apoio para bicicletas, o depósito e o pátio também saíram.',
    'A área íntima é um corredor de 1,0 m que sai do hall por uma porta e vai até a escada: o banho, os dois escritórios e a escada têm todos a porta nesse corredor, e nenhum abre para o hall de entrada. O corredor continua com a porta para o estar.',
-   'A ordem da ala, da frente para os fundos, é escritório 2 (hóspedes), escritório 1, banho e escada: o banho fica ao lado da escada. Os escritórios têm 5,9 m² cada (2,7 × 2,2 m) e o banho, 4,6 m².',
+   'A ordem da ala, da frente para os fundos, é escritório 2, escritório 1, banho e escada: o banho fica ao lado da escada. O escritório 1 tem 6,8 m² (2,7 × 2,5 m), o escritório 2 tem 5,1 m² (2,7 × 1,9 m, não é mais o quarto de hóspedes) e o banho, 4,6 m².',
    'Janelas e portas novas: o jantar tem uma porta de vidro de correr de 4,3 m (3 folhas) só para ele, uma segunda janela na lateral oeste e a cozinha ganhou uma segunda janela atrás da bancada. A escada tem uma janela alta de 1,6 m de largura que atende os dois pavimentos. A sauna e o banheiro de apoio trocaram de lugar: a sauna fica junto da casa, com porta e uma janela pequena para o jardim lateral, e o banheiro fica na ponta, com porta para o lado da piscina e janela para o jardim lateral.',
    'A escada foi girada 90°: os lances correm no sentido leste-oeste, numa caixa de 3,2 × 2,0 m. Ela começa no fim do corredor, junto ao estar (o pé da escada), sobe para o oeste, faz o patamar de 1,0 m na ponta e volta para o leste, chegando no hall do superior. Tem 18 degraus de cerca de 17,8 cm (para 3,2 m de altura) e 27 cm de piso, em 2 lances de 0,95 m. O depósito saiu: a faixa dos fundos (3,7 m²) foi incorporada à sala de jantar, que passou de 25,6 para 29,3 m² e fica aberta para o estar.',
+   'Escritório 2 (pedido da Carol): deixou de ser o quarto de hóspedes e ficou menor que o escritório 1. A parede entre os dois subiu 0,3 m para a frente: escritório 2 com 5,1 m² (2,7 × 1,9 m) e escritório 1 com 6,8 m² (2,7 × 2,5 m). A mesa de trabalho foi para a parede dos fundos do escritório, do lado oposto da janela, e a estante que ficava na frente da porta do corredor saiu. A porta para o jardim lateral passou para a outra ponta, junto à janela da frente.',
    'A porta do estar para o corredor íntimo foi subida para antes do pé da escada (fica a 0,4 m do começo do vão) e abre para dentro do corredor, para a folha não bater nos degraus.',
    'O restante do térreo é igual ao da G2: estar, jantar de 25,6 m², cozinha e grande porta de vidro de 4 folhas para a varanda, com sauna e banheiro de apoio na ponta nordeste dela e a jacuzzi do lado sudoeste da piscina.'
   ];
