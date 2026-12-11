@@ -254,12 +254,12 @@ function makeG(v,alt){
   }
   s+=alt?stairH(-4.6,-1.4,6.1,8.1):stairU(-4.6,-2.5,6.3,9.1,.7);
   s+=rectS([1.25,1.45,6.3,7.1],fur);
-  s+=rectS([4.0,4.55,7.25,9.0],fur)+txtRot(4.28,8.1,'armário',.15,'fill="var(--ink)"')
+  s+=rectS([4.0,4.55,7.25,9.0],fur)+txtRot(4.28,8.1,'armário alto',.14,'fill="var(--ink)"')
    +rectS([3.9,4.55,9.05,9.95],'rx=".05" '+fur)+txtRot(4.22,9.5,'geladeira',.14,'fill="var(--ink)"')
-   +rectS([4.0,4.55,9.95,12.95],fur)+rectS([4.1,4.5,11.35,12.25],'rx=".08" fill="var(--glass)" stroke="var(--glassl)" stroke-width=".05"')+txtRot(4.3,11.8,'pia',.14,'fill="var(--ink)"')
-   +rectS([2.0,3.1,9.0,12.3],'rx=".06" '+fur)+rectS([2.2,2.9,10.1,10.9],'rx=".04" fill="none" stroke="var(--furl)" stroke-width=".05"')
-   +[[2.4,10.3],[2.7,10.3],[2.4,10.7],[2.7,10.7]].map(c=>{const q=P(c);return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r=".1" fill="none" stroke="var(--furl)" stroke-width=".04"/>';}).join('')
-   +txtRot(2.55,11.6,'ilha',.17,'fill="var(--ink)"')
+   +rectS([4.0,4.55,11.1,12.5],fur)+rectS([4.1,4.5,11.35,12.25],'rx=".08" fill="var(--glass)" stroke="var(--glassl)" stroke-width=".05"')+txtRot(4.3,11.8,'pia',.14,'fill="var(--ink)"')
+   +rectS([1.9,3.0,9.0,12.3],'rx=".06" '+fur)+rectS([2.1,2.8,10.1,10.9],'rx=".04" fill="none" stroke="var(--furl)" stroke-width=".05"')
+   +[[2.3,10.3],[2.6,10.3],[2.3,10.7],[2.6,10.7]].map(c=>{const q=P(c);return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r=".1" fill="none" stroke="var(--furl)" stroke-width=".04"/>';}).join('')
+   +txtRot(2.45,11.6,'ilha',.17,'fill="var(--ink)"')
    +[9.6,10.6,11.6].map(y=>rectS([1.45,1.85,y-.2,y+.2],'rx=".2" '+fur)).join('');
 
   if(alt) s+=rectS([1.65,2.05,4.75,5.2],'rx=".2" '+fur)+rectS([1.65,2.05,4.5,4.75],fur)+rectS([2.1,2.4,5.3,5.9],'rx=".1" '+fur);
@@ -274,7 +274,7 @@ function makeG(v,alt){
    s+=alt?rectS([-3.2,-2.6,13.2,14.7],fur)+rectS([-4.3,-4.0,13.15,13.6],fur)+rectS([-4.3,-3.6,14.9,15.55],'rx=".1" '+fur)+rectS([-3.0,-2.55,14.9,15.35],'rx=".25" '+fur)+rectS([-2.95,-2.55,15.5,15.9],'rx=".1" '+fur):(rectS([-3.2,-2.6,15.0,16.5],fur)+rectS([-4.3,-4.0,14.95,15.4],fur)+rectS([-4.3,-3.6,13.1,13.75],'rx=".1" '+fur)+rectS([-3.0,-2.55,13.1,13.55],'rx=".25" '+fur)+rectS([-2.9,-2.55,14.3,14.7],'rx=".1" '+fur));
   }
   return s; },
- open(){ return erase([-.9,2.4],[alt?1.2:.2,2.4],'soc')+erase([-.9,5],[alt?1.2:.2,5],'soc')+erase([-.9,8.1],[1.3,8.1],'soc')+rectS([1.3,2.2,8.1,8.23],'fill="var(--f-kit)"')+rectS([1.3,2.2,7.97,8.1],'fill="var(--f-soc)"')+rectS([2.2,4.6,7.97,8.23],'fill="var(--f-kit)"')+(alt?erase([1.3,5],[2.2,5],'wet')+erase([2.2,5.15],[2.2,6.1],'wet')+erase([2.2,6.3],[2.2,7.1],'serv')+erase([2.2,7.3],[2.2,12.8],'soc'):erase([2.2,5.15],[2.2,6.88],'wet')+erase([2.2,7.12],[2.2,12.8],'soc'))+(alt?erase([-1.9,8.2],[-1.9,12.8],'soc')+rectS([1.17,1.3,8.2,12.8],'fill="var(--f-soc)"')+rectS([1.3,1.43,8.2,12.8],'fill="var(--f-kit)"'):erase([-.9,9.3],[-.9,12.8],'soc'))+(alt?erase([-1.85,6.1],[-1.0,6.1],'int')+erase([-1.4,6.2],[-1.4,7.9],'stair'):erase([-1.9,6.3],[-1.9,8.9],'int')+erase([-2.5,6.5],[-2.5,8.7],'stair')); },
+ open(){ return erase([-.9,2.4],[alt?1.2:.2,2.4],'soc')+erase([-.9,5],[alt?1.2:.2,5],'soc')+erase([-.9,8.1],[1.3,8.1],'soc')+rectS([1.3,2.2,8.1,8.23],'fill="var(--f-kit)"')+rectS([1.3,2.2,7.97,8.1],'fill="var(--f-soc)"')+rectS([2.2,4.6,7.97,8.23],'fill="var(--f-kit)"')+(alt?erase([1.3,5],[2.2,5],'wet')+erase([2.2,5.15],[2.2,6.1],'wet')+erase([2.2,6.3],[2.2,7.1],'serv')+rectS([2.07,2.2,7.3,8.1],'fill="var(--f-soc)"')+rectS([2.2,2.33,7.3,8.1],'fill="var(--f-kit)"'):erase([2.2,5.15],[2.2,6.88],'wet')+erase([2.2,7.12],[2.2,12.8],'soc'))+(alt?erase([-1.9,8.2],[-1.9,12.8],'soc')+rectS([1.17,1.3,8.2,12.8],'fill="var(--f-soc)"')+rectS([1.3,1.43,8.2,12.8],'fill="var(--f-kit)"'):erase([-.9,9.3],[-.9,12.8],'soc'))+(alt?erase([-1.85,6.1],[-1.0,6.1],'int')+erase([-1.4,6.2],[-1.4,7.9],'stair'):erase([-1.9,6.3],[-1.9,8.9],'int')+erase([-2.5,6.5],[-2.5,8.7],'stair'))+rectS([4.0,4.55,7.25,9.0],fur)+txtRot(4.28,8.1,'armário alto',.14,'fill="var(--ink)"'); },
  doors(){ let s='';
   s+=(alt?doorSvg([-.45,0],[.75,0],1,[0,1],'soc')+win([-1.6,0],[-1.2,0],'int'):doorSvg([-1.6,0],[-.7,0],1,[0,1],'soc'))+(alt?'':erase([.5+gx,gy],[4.3+gx,gy],'gar')+'<line x1="'+P([.5+gx,gy])[0]+'" y1="'+P([.5+gx,gy])[1]+'" x2="'+P([4.3+gx,gy])[0]+'" y2="'+P([4.3+gx,gy])[1]+'" stroke="var(--wall)" stroke-width=".09" stroke-dasharray=".5 .25"/>');
   s+=(alt?doorSvg([-.9,3.9],[-.9,4.7],1,[-1,0],'int'):doorSvg([-.9,5.3],[-.9,6.1],1,[-1,0],'int'))+(alt?'':doorSvg([.2,3.4],[.2,4.3],2,[-1,0],'soc'));
@@ -285,7 +285,7 @@ function makeG(v,alt){
   s+=(alt?doorSvg([1.2,5.25],[1.2,6.05],1,[1,0],'wet'):doorSvg([1.4,5.4],[1.4,6.2],1,[1,0],'wet'))+doorSvg([2.65,7.2],[3.45,7.2],1,[0,1],'serv')+doorSvg([1.65,7.2],[2.45,7.2],1,[0,1],'serv')+doorSvg([4.6,4.6],[4.6,5.4],1,[1,0],'serv');
   s+=(alt?glassDoor(-2.3,2.0,13,3,'soc'):glassDoor(-3.0,3.4,13,4,'soc'))+win([3.6,13],[4.4,13],'kit');
   s+=win([-4.2,0],[-3.0,0],'serv')+win([-4.6,2.4],[-4.6,3.2],'serv')+win([-4.6,4.7],[-4.6,5.4],'wet');
-  s+=(alt?win([-4.6,6.3],[-4.6,7.9],'stair'):win([-4.6,6.9],[-4.6,8.4],'stair'))+win([-4.6,10.4],[-4.6,12.4],'soc')+(alt?win([-4.6,8.7],[-4.6,9.9],'soc')+win([4.6,11.2],[4.6,12.4],'kit'):'')+(alt?'':win([-1.8,9.1],[-1.0,9.1],'int'));
+  s+=(alt?win([-4.6,6.3],[-4.6,7.9],'stair'):win([-4.6,6.9],[-4.6,8.4],'stair'))+win([-4.6,10.4],[-4.6,12.4],'soc')+(alt?win([-4.6,8.7],[-4.6,9.9],'soc')+win([4.6,10.9],[4.6,12.7],'kit'):'')+(alt?'':win([-1.8,9.1],[-1.0,9.1],'int'));
   if(v===1) s+=doorSvg([2.2,17.7],[2.2,18.5],1,[-1,0],'wet')+doorSvg([2.2,19.5],[2.2,20.4],1,[-1,0],'serv');
   else if(alt) s+=doorSvg([-4.4,13.15],[-4.4,13.95],1,[-1,0],'serv')+win([-4.4,14.2],[-4.4,14.6],'serv')+doorSvg([-3.9,16.6],[-3.1,16.6],1,[0,1],'wet')+win([-4.4,15.7],[-4.4,16.3],'wet');
   else s+=doorSvg([-4.4,13.8],[-4.4,14.6],1,[-1,0],'wet')+doorSvg([-4.4,15.5],[-4.4,16.3],1,[-1,0],'serv');
@@ -310,7 +310,7 @@ function makeG(v,alt){
    'Lavanderia menor e despensa nova (pedido da Carol): a lavanderia caiu de 6,7 para 5,9 m² (2,1 × 2,8 m) e a despensa de 1,3 m² (1,3 × 1,0 m) fica atrás do lavabo, com a parede do lado de fora alinhada com a do lavabo, na altura da parede dos fundos da lavanderia, com porta para o lado da cozinha. A cozinha ganhou 0,4 m e tem 13,9 m²; o estar perdeu a área da despensa e tem 11,4 m². A lavanderia tem porta para a cozinha e para a passagem lateral. Os móveis do estar, do jantar e da cozinha saíram do desenho.',
    'Estar, jantar e cozinha em fila (pedido da Carol): o estar foi para o lado oeste, no fundo, onde era a ampliação do jantar (18,1 m², 3,7 × 4,9 m). O jantar fica no meio (15,2 m², 3,1 × 4,9 m) e a cozinha no lado leste (13,9 m²). A faixa da frente, onde era o estar, virou a passagem do hall (7,4 m²) para o lavabo, a despensa, a lavanderia e a porta do corredor íntimo.',
    'Cozinha, jantar e estar em tamanhos diferentes (pedido da Carol): cozinha de 18,3 m² (maior), jantar de 15,7 m² (3,2 × 4,9 m) e estar de 13,2 m² (2,7 × 4,9 m, o menor). As divisas ficaram em x −1,9 m (estar/jantar) e x 1,3 m (jantar/cozinha). A porta de vidro de correr continua no mesmo lugar e agora passa um pouco para o estar e para a cozinha.',
-   'Mobília da cozinha: ilha grande de 1,1 × 3,3 m com o fogão (cooktop) dentro dela e três bancos no lado do jantar. A geladeira ficou onde era a primeira janela, que foi retirada, e a pia fica na bancada sob a segunda janela. Do lado da geladeira até a parede da lavanderia vai um armário alto inteiro (1,8 m). A bancada da pia e da geladeira tem 0,6 m de profundidade.',
+   'Mobília da cozinha: ilha grande de 1,1 × 3,3 m com o fogão (cooktop) dentro dela e três bancos no lado do jantar. A geladeira ficou onde era a primeira janela, que foi retirada, e a pia fica na bancada sob a segunda janela. Do lado da geladeira até a parede da lavanderia vai um armário alto inteiro (1,8 m). Embaixo da pia fica só um armário pequeno (0,6 × 1,4 m). A janela da pia ficou maior (1,8 m) e centrada na pia. A ilha ficou 0,1 m mais perto do jantar.',
    'A porta do estar para o corredor íntimo foi subida para antes do pé da escada (fica a 0,4 m do começo do vão) e abre para dentro do corredor, para a folha não bater nos degraus.',
    'O restante do térreo é igual ao da G2: estar, jantar de 25,6 m², cozinha e grande porta de vidro de 4 folhas para a varanda, com sauna e banheiro de apoio na ponta nordeste dela e a jacuzzi do lado sudoeste da piscina.'
   ];
