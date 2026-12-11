@@ -133,8 +133,9 @@ function buildWalls(R,W,D,base,grp,G,O){
 function buildFloors(R,base,grp,roofGrp,slabMat,top){
   R.forEach(r=>{ const b=r.b, w=b[1]-b[0], d=b[3]-b[2], cx=(b[0]+b[1])/2, cz=lotZ((b[2]+b[3])/2);
     if(r.open){ const m=mkBox(w,.08,d,r.t==='gar'?flMat.gar:flMat.out,cx,.04,cz,false); grp.add(m); const roof=mkBox(w,SLAB,d,matRoof,cx,H+SLAB/2,cz); roofGrp.add(roof); return; }
-    const fl=mkBox(w,.06,d,flMat[r.t]||flMat.soc,cx,base+.03,cz,false); grp.add(fl);
-    const slab=mkBox(w+T,SLAB,d+T,slabMat,cx,base+H+SLAB/2,cz); roofGrp.add(slab); });
+    const isSt=/^Escada/.test(r.n); // vão da escada: sem laje entre os pavimentos
+    if(!(isSt&&base>0)){ const fl=mkBox(w,.06,d,flMat[r.t]||flMat.soc,cx,base+.03,cz,false); grp.add(fl); }
+    if(!(isSt&&base===0)){ const slab=mkBox(w+T,SLAB,d+T,slabMat,cx,base+H+SLAB/2,cz); roofGrp.add(slab); } });
 }
 const TAN15=Math.tan(15*Math.PI/180), TAN30=Math.tan(30*Math.PI/180);
 function tris(list,yb){ const pos=[]; list.forEach(t=>t.forEach(p=>pos.push(p[0],yb+p[1],-p[2])));
@@ -168,6 +169,15 @@ function buildRoofs(tR,upR,gT,gU){
     if(mx1>mx0+e){ if(y0<bb[2]-e) gT.add(shed(bb,'F',mx0,mx1,bb[2]-Math.min(y1,bb[2]),bb[2]-y0+ov,yb,hm('F')));
       if(y1>bb[3]+e) gT.add(shed(bb,'B',mx0,mx1,Math.max(y0,bb[3])-bb[3],y1-bb[3]+ov,yb,hm('B'))); } });
 }
+function buildStair(r,grp){ // escada em U, lances leste-oeste: sobe para o oeste, patamar na ponta oeste, volta para o leste
+  const [x0,x1,y0,y1]=r.b, N=18, rh=(H+SLAB)/N, tr=.27, mid=(y0+y1)/2, g=.05, mat=M(0xd8d0c0), m2=M(0xb9b09e);
+  const add=(xa,xb,ya,yb,top,mm)=>{ grp.add(mkBox(xb-xa,top,yb-ya,mm||mat,(xa+xb)/2,top/2,lotZ((ya+yb)/2))); };
+  const xl=x1-8*tr; // fim dos lances (início do patamar)
+  for(let k=1;k<=8;k++) add(x1-k*tr,x1-(k-1)*tr,y0+T/2,mid-g,k*rh);        // lance de subida (metade frontal)
+  add(x0+T/2,xl,y0+T/2,y1-T/2,9*rh,m2);                                     // patamar
+  for(let j=1;j<=8;j++) add(xl+(j-1)*tr,xl+j*tr,mid+g,y1-T/2,(9+j)*rh);    // lance de volta (metade dos fundos)
+  const hh=1.0, rl=(xa,xb,ya,yb)=>grp.add(mkBox(Math.max(.04,xb-xa),.04,Math.max(.04,yb-ya),matFrame,(xa+xb)/2,hh,lotZ((ya+yb)/2)));
+}
 function buildBay(b,base,grp){ const [a1,a2,c,d,vert]=b, w=a2-a1, cm=(a1+a2)/2, o=c+(vert?d:-d), mc=(c+o)/2;
   const B=(lx,ly,lz,mat,u,v,hy,cast=true)=>{ // u: coordenada ao longo da parede, v: perpendicular
     const x=vert?v:u, y=vert?u:v; const m=mkBox(vert?lz:lx,ly,vert?lx:lz,mat,x,hy,lotZ(y),cast); grp.add(m); return m; };
@@ -195,6 +205,7 @@ function buildHouse(k){
   buildRoofs(t.R,up,gTerRoof,gUpRoof); buildFur(t.F||[],0,gTer); buildFur(u.F||[],base,gUp); (u.B||[]).forEach(b=>buildBay(b,base,gUp));
   // varanda sem paredes: pilares nos cantos
   t.R.filter(r=>r.open).forEach(r=>{ const b=r.b; [[b[0],b[2]],[b[1],b[2]],[b[0],b[3]],[b[1],b[3]]].forEach(c=>gTer.add(mkBox(.25,H,.25,matFrame,c[0],H/2,lotZ(c[1])))); });
+  t.R.filter(r=>/^Escada/.test(r.n)).forEach(r=>buildStair(r,gTer));
   (t.X||[]).forEach(w=>{ gTer.add(mkBox(T,H,w[2]-w[1],matWall,w[0],H/2,lotZ((w[1]+w[2])/2))); });
   (t.M||[]).forEach(([a,b,y,n])=>{ for(let i=1;i<n;i++){ gTer.add(mkBox(.05,1.2,.1,matFrame,a+(b-a)*i/n,1.5,lotZ(y))); } });
   // piscina
