@@ -145,6 +145,10 @@ function bay(x1,x2,y,d,floor,vert){ // janela projetada com banco embutido; d>0 
   return erase([y,x1],[y,x2],floor)+rectS([y,xo,x1,x2],'fill="var('+FILL[floor]+')"')+line([y,x1],[xo,x1],W)+line([y,x2],[xo,x2],W)+line([xo,x1],[xo,x2],W)
    +win([xo,x1+.1],[xo,x2-.1],floor)+rectS([y-.02,xo-.12,x1+.1,x2-.1],'rx=".05"'+bf)+txtRot(xo-.34,(x1+x2)/2,'banco',.14,'fill="var(--ink)"');
 }
+function estante(b,vert){ // armário/estante embutido ladeando o banco
+  let o=rectS(b,'rx=".03" fill="var(--fur)" stroke="var(--furl)" stroke-width=".06"');
+  const n=3; for(let i=1;i<n;i++){ o+=vert?line([b[0],b[2]+(b[3]-b[2])*i/n],[b[1],b[2]+(b[3]-b[2])*i/n],thin):line([b[0]+(b[1]-b[0])*i/n,b[2]],[b[0]+(b[1]-b[0])*i/n,b[3]],thin); }
+  return o; }
 function slide(p1,p2,floor){ const m=(p1[0]+p2[0])/2; return win(p1,p2,floor)+line([m,p1[1]-.14],[m,p1[1]+.14],'stroke="var(--glassl)" stroke-width=".05"'); }
 function glassDoor(x0,x1,y,n,floor){ let s=win([x0,y],[x1,y],floor); for(let i=1;i<n;i++){ const x=x0+(x1-x0)*i/n; s+=line([x,y-.14],[x,y+.14],'stroke="var(--glassl)" stroke-width=".05"'); } return s; }
 function stairU(x0,x1,y0,y1,landing,na){
@@ -461,6 +465,7 @@ function makeUpP(v,alt){
    s+=alt?doorSvg([-.8,2.8],[-.8,3.6],1,[1,0],'int')+doorSvg([.3,4.0],[1.1,4.0],1,[0,1],'wet'):doorSvg([-.8,3.2],[-.8,4.0],1,[1,0],'int')+doorSvg([.3,4.3],[1.1,4.3],1,[0,1],'wet');
    s+=alt?doorSvg([-1.4,8.25],[-1.4,9.05],1,[-1,0],'serv'):doorSvg([-2.3,9.1],[-1.5,9.1],1,[0,1],'serv');
    s+=doorSvg([-.8,9.6],[-.8,10.4],1,[1,0],'int')+(alt?doorSvg([-1.9,10.4],[-1.1,10.4],1,[0,-1],'wet'):doorSvg([-1.9,10.9],[-1.1,10.9],1,[0,-1],'wet'));
+   if(alt) s+=estante([-4.5,-4.1,.5,.95])+estante([-2.5,-1.9,.5,.95])+estante([-.7,-.2,.5,.95])+estante([1.8,2.3,.5,.95])+estante([2.0,2.4,9.2,10.2],true)+estante([2.0,2.4,11.8,12.8],true);
    {const y=alt?.5:1.0; s+=(alt?bay(-4.1,-2.5,y,.5,'int'):win([-4.1,y],[-2.5,y],'int'))+win([-1.6,y],[-1.0,y],'stair')+(alt?bay(-.2,1.8,y,.5,'int'):win([-.2,y],[1.8,y],'int'));}
    s+=win([-4.6,1.6],[-4.6,3.0],'int')+win([-4.6,4.7],[-4.6,5.4],'wet')+(alt?win([-4.6,6.6],[-4.6,7.6],'stair'):'');
    s+=win([2.4,1.6],[2.4,3.2],'int')+win([2.4,4.5],[2.4,5.2],'wet')+win([2.4,6.3],[2.4,8.7],'soc')+(alt?bay(10.2,11.8,2.4,.5,'int',true):win([2.4,10.2],[2.4,11.8],'int'));
@@ -474,7 +479,7 @@ function makeUpP(v,alt){
   U.why.push('A escada chega no superior pelo lado leste do vão (seta vermelha na planta): a pessoa sobe pelo lance de volta, vindo do oeste, e sai no hall de 0,6 m ao lado do vão, que se abre para a sala de TV. A porta do closet fica logo ao lado, na parede sul do hall. O vão da escada ocupa 3,2 × 2,0 m e precisa de guarda-corpo.');
   U.why.push('O hall ficou só com a faixa de 0,6 × 3,0 m ao lado do vão (1,8 m²). A faixa que antes ficava na frente do closet foi incorporada a ele, que passou de 6,8 para 10,0 m².');
   U.prem.push('O corredor dos quartos termina na borda do vão da escada, então precisa de guarda-corpo ali. O hall é estreito (0,6 m) e depende da sala de TV aberta para dar folga na chegada.');
-  U.why.push('Banco embutido nas janelas: nos três quartos, a janela que não fica de frente para a cama virou um nicho projetado 0,5 m para fora da parede (quarto 2 e quarto 3 na frente, suíte master na lateral leste), com banco de 0,4 m de profundidade. É balanço da laje do superior, sem pilar embaixo.');
+  U.why.push('Banco embutido nas janelas, no estilo da foto de referência da Carol (banco com gavetas entre duas estantes/armários embutidos): nos três quartos, a janela que não fica de frente para a cama virou um nicho projetado 0,5 m para fora da parede (quarto 2 e quarto 3 na frente, suíte master na lateral leste), com banco de 0,4 m de profundidade. É balanço da laje do superior, sem pilar embaixo.');
   U.why.push('Quartos e banheiros maiores: a frente do superior avançou 0,5 m (fica 0,5 m atrás da frente do térreo, apoiada nas paredes do hall e da garagem), e a sala de TV cedeu a faixa da frente (passou a 9,6 m²). Quarto 2 ≈10,4 m², quarto 3 ≈11,2 m², banhos ≈5,3 e ≈6,7 m². O banheiro da suíte cresceu para ≈9,9 m² à custa do closet (≈8,1 m²); a suíte master ficou como estava (12,5 m²).');
  }
  return U;
