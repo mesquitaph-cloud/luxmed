@@ -186,11 +186,11 @@ function makeG(v,alt){
   ...(alt?[{n:'Despensa',t:'serv',b:[1.2,2.5,6.2,7.2],fs:.26}]:[]),
   {n:'Cozinha',t:'kit',b:alt?[1.3,4.6,8.1,13]:[2.2,4.6,7.6,13],...(alt?{area:3.3*4.9+2.4*.9,dim:'3,3 × 4,9 + 2,4 × 0,9',dx:.3,dy:-1.75,fs:.3}:{})},
   ...(alt?[{n:'Cozinha (ampliação)',t:'kit',b:[2.2,4.6,7.2,8.1],area:0,nolabel:true,notab:true}]:[]),
-  {n:'Corredor íntimo',t:'int',b:alt?[-1.9,-.9,0,6.1]:[-1.9,-.9,2.4,9.1],rot:true,area:alt?6.1+1.0:6.7+1.8,dim:alt?'1,0 × 6,1 + pé da escada':'1,0 × 6,7 + patamar'},
+  {n:'Corredor íntimo',t:'int',b:alt?[-1.9,-.9,1.7,6.1]:[-1.9,-.9,2.4,9.1],rot:true,area:alt?4.4+1.0:6.7+1.8,dim:alt?'1,0 × 4,4 + pé da escada':'1,0 × 6,7 + patamar'},
   ...(alt?[{n:'Pé da escada',t:'int',b:[-1.4,-.9,6.1,8.1],area:0,nolabel:true,notab:true}]:[{n:'Corredor (patamar da escada)',t:'int',b:[-2.5,-1.9,6.1,9.1],area:0,nolabel:true,notab:true}]),
   ...([
-   {n:'Escritório 2',t:'serv',b:[-4.6,-1.9,0,1.9],dy:-.1,dx:.1,fs:.3},
-   {n:'Escritório 1',t:'serv',b:[-4.6,-1.9,1.9,4.4],dy:-.15,dx:.35,fs:.3},
+   {n:'Escritório 2',t:'serv',b:[-4.6,-.9,0,1.7],dy:-.05,dx:.1,fs:.3},
+   {n:'Escritório 1',t:'serv',b:[-4.6,-1.9,1.7,4.4],dy:-.15,dx:.35,fs:.3},
    {n:'Banho',t:'wet',b:[-4.6,-1.9,4.4,6.1]}
   ]),
   ...(alt?[{n:'Escada (sobe para o superior)',l:'Escada',sub:'sobe',t:'stair',b:[-4.6,-1.4,6.1,8.1],noarea:true}]:[{n:'Escada (com depósito embaixo)',l:'Escada',sub:'depósito embaixo',t:'stair',b:[-4.6,-2.5,6.1,9.1],noarea:true}])
@@ -248,8 +248,8 @@ function makeG(v,alt){
   else s+=rectS([.6,2.5,.4,4.6],'rx=".35" '+fur)+rectS([2.7,4.5,.4,4.6],'rx=".35" '+fur);
   if(alt) s+=rectS([.8,1.2,.2,1.0],fur)+txtRot(1.0,.6,'sapateira',.16,'fill="var(--ink)"')+rectS([.8,1.2,1.05,1.85],'rx=".06" '+fur)+txtRot(1.0,1.45,'banco',.16,'fill="var(--ink)"')+rectS([.75,1.2,1.9,3.0],fur)+txtRot(.97,2.65,'armário',.16,'fill="var(--ink)"'); else s+=rectS([-1.8,-1.2,.3,1.0],fur)+rectS([-.35,.15,.6,1.6],fur);
   {
-  s+=rectS([-4.0,-2.5,1.15,1.8],fur)+rectS([-3.45,-3.05,.7,1.1],'rx=".2" '+fur);
-  s+=rectS([-4.0,-2.5,1.95,2.6],fur)+rectS([-3.45,-3.05,2.65,3.05],'rx=".2" '+fur)+rectS([-4.1,-2.4,3.6,4.4],'rx=".08" '+fur)+rectS([-4.1,-2.4,4.2,4.4],fur)+txt(-3.25,3.85,'sofá-cama',.2,'fill="var(--ink)"');
+  s+=rectS([-4.0,-2.5,.95,1.6],fur)+rectS([-3.45,-3.05,.5,.9],'rx=".2" '+fur);
+  s+=rectS([-4.0,-2.5,1.85,2.5],fur)+rectS([-3.45,-3.05,2.55,2.95],'rx=".2" '+fur)+rectS([-4.1,-2.4,3.6,4.4],'rx=".08" '+fur)+rectS([-4.1,-2.4,4.2,4.4],fur)+txt(-3.25,3.85,'sofá-cama',.2,'fill="var(--ink)"');
   s+=rectS([-4.5,-3.6,4.5,5.4],'rx=".1" '+fur)+rectS([-4.45,-4.1,5.5,6.0],fur)+rectS([-3.2,-2.7,4.6,5.1],'rx=".25" '+fur);
   }
   s+=alt?stairH(-4.6,-1.4,6.1,8.1):stairU(-4.6,-2.5,6.3,9.1,.7);
@@ -282,7 +282,7 @@ function makeG(v,alt){
   s+=(alt?doorSvg([-.45,0],[.75,0],1,[0,1],'soc')+win([-1.6,0],[-1.2,0],'int'):doorSvg([-1.6,0],[-.7,0],1,[0,1],'soc'))+(alt?'':erase([.5+gx,gy],[4.3+gx,gy],'gar')+'<line x1="'+P([.5+gx,gy])[0]+'" y1="'+P([.5+gx,gy])[1]+'" x2="'+P([4.3+gx,gy])[0]+'" y2="'+P([4.3+gx,gy])[1]+'" stroke="var(--wall)" stroke-width=".09" stroke-dasharray=".5 .25"/>');
   s+=(alt?doorSvg([-.9,3.9],[-.9,4.7],1,[-1,0],'int'):doorSvg([-.9,5.3],[-.9,6.1],1,[-1,0],'int'))+(alt?'':doorSvg([.2,3.4],[.2,4.3],2,[-1,0],'soc'));
   {
-  s+=doorSvg([-1.9,.15],[-1.9,.95],1,[-1,0],'serv')+doorSvg([-1.9,2.9],[-1.9,3.7],1,[-1,0],'serv')+doorSvg([-1.9,4.9],[-1.9,5.7],1,[-1,0],'wet');
+  s+=doorSvg([-1.8,1.7],[-1.0,1.7],1,[0,-1],'serv')+doorSvg([-1.9,2.9],[-1.9,3.7],1,[-1,0],'serv')+doorSvg([-1.9,4.9],[-1.9,5.7],1,[-1,0],'wet');
   s+=doorSvg([-4.6,.3],[-4.6,1.1],1,[-1,0],'serv')+doorSvg([-4.6,3.4],[-4.6,4.2],1,[-1,0],'serv');
   }
   s+=(alt?doorSvg([1.2,5.25],[1.2,6.05],1,[1,0],'wet'):doorSvg([1.4,5.4],[1.4,6.2],1,[1,0],'wet'))+doorSvg([2.65,7.2],[3.45,7.2],1,[0,-1],'serv')+doorSvg([1.65,7.2],[2.45,7.2],1,[0,1],'serv')+doorSvg([4.6,4.6],[4.6,5.4],1,[1,0],'serv');
