@@ -162,6 +162,8 @@ const woodTex=mkTex((g,n)=>{ const rows=8,h=n/rows; for(let i=0;i<rows;i++){ con
 const porcTex=mkTex((g,n)=>{ g.fillStyle='#e8e6e1'; g.fillRect(0,0,n,n); g.fillStyle='#b9b6af'; g.fillRect(0,0,n,3); g.fillRect(0,0,3,n); },256);
 const grMat=new THREE.MeshLambertMaterial({color:0xb9b6af}), hexMat=new THREE.MeshLambertMaterial({color:0xf3f1ed});
 const woodMat=new THREE.MeshLambertMaterial({map:woodTex}), porcMat=new THREE.MeshLambertMaterial({map:porcTex});
+const XB=[[7.3,1.1],[8.4,.96],[9.55,.96],[10.4,.98],[11.1,1.05],[11.6,1.2],[12.1,1.43],[12.5,1.78]];
+const xbAt=y=>{ if(y<=XB[0][0]) return XB[0][1]; for(let k=1;k<XB.length;k++){ if(y<=XB[k][0]){ const a=XB[k-1],b=XB[k]; return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]); } } return XB[XB.length-1][1]; };
 function buildHexFloor(grp){
   const R=.3,h=R*Math.sqrt(3)/2, KR=[[1.3,4.6,8.1,13],[2.2,4.6,7.2,8.1]];
   const hn=(i,m)=>{ const v=Math.sin(i*12.9898+m*78.233)*43758.5453; return v-Math.floor(v); };
@@ -169,7 +171,7 @@ function buildHexFloor(grp){
   const inb=(b,x0,x1,y0,y1)=>x0>=b[0]-.001&&x1<=b[1]+.001&&y0>=b[2]-.001&&y1<=b[3]+.001;
   for(let i=0;i<=14;i++){ const cx=.45*i; for(let m=-1;m<=40;m++){ const cy=(i%2?(m+.5):m)*2*h+7;
     let ok=KR.some(b=>inb(b,cx-R,cx+R,cy-h,cy+h));
-    if(!ok&&cx<=1.36&&cy>=8.4&&cy<=12.7){ const pr=i===3?1:i===2?.95:i===1?.55:i===0?.2:0; ok=hn(i,Math.round(cy*10))<pr; }
+    if(!ok&&cx<=1.36&&cy>=8.4&&cy<=12.7&&cx>=xbAt(cy)-.1) ok=true;
     if(ok){ const mesh=new THREE.Mesh(geo,hexMat); mesh.position.set(cx,.066,lotZ(cy)); grp.add(mesh); } } }
 }
 function buildFloors(R,base,grp,roofGrp,slabMat,top){
