@@ -262,7 +262,7 @@ function makeG(v,alt){
    +[[2.3,9.85],[2.6,9.85],[2.3,10.15],[2.6,10.15]].map(c=>{const q=P(c);return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r=".1" fill="none" stroke="var(--furl)" stroke-width=".04"/>';}).join('')
    +txtRot(2.45,10.9,'ilha',.17,'fill="var(--ink)"')
    +'<polygon points="'+[[2.55,4.5],[4.0,4.5],[4.0,5.0],[3.1,5.0],[3.1,5.5],[2.55,5.5]].map(c=>P(c).join(',')).join(' ')+'" '+fur+'/>'+txt(3.55,4.75,'bancada',.11,'fill="var(--ink)"')+rectS([2.65,3.0,5.1,5.4],'rx=".06" fill="var(--glass)" stroke="var(--glassl)" stroke-width=".04"')+txtRot(2.83,5.25,'tanque',.09,'fill="var(--ink)"')+rectS([2.55,3.2,5.55,6.2],'rx=".05" '+fur)+'<circle cx="'+P([2.875,5.875])[0]+'" cy="'+P([2.875,5.875])[1]+'" r=".2" fill="none" stroke="var(--furl)" stroke-width=".05"/>'+txtRot(2.72,5.875,'lave-seca',.1,'fill="var(--ink)"')
-   +rectS([4.05,4.55,5.6,7.1],fur)+txtRot(4.3,6.7,'armário',.14,'fill="var(--ink)"')
+   +rectS([4.05,4.55,6.3,7.1],fur)+txtRot(4.3,6.75,'armário',.14,'fill="var(--ink)"')
    +[9.0,10.0,11.0].map(y=>rectS([1.45,1.85,y-.2,y+.2],'rx=".2" '+fur)).join('');
 
   if(alt) s+=rectS([1.65,2.05,4.75,5.2],'rx=".2" '+fur)+rectS([1.65,2.05,4.5,4.75],fur)+rectS([2.1,2.4,5.3,5.9],'rx=".1" '+fur);
@@ -287,7 +287,7 @@ function makeG(v,alt){
   }
   s+=(alt?erase([1.2,5.15],[1.2,5.9],'wet')+rectS([1.05,1.13,4.45,5.15],'fill="var(--wall)"')+rectS([1.05,1.13,5.15,5.9],'fill="none" stroke="var(--wall)" stroke-width=".03" stroke-dasharray=".1 .07"'):doorSvg([1.4,5.4],[1.4,6.2],1,[1,0],'wet'))+doorSvg([2.65,7.2],[3.45,7.2],1,[0,-1],'serv')+doorSvg([1.65,7.2],[2.45,7.2],1,[0,1],'serv')+doorSvg([4.6,4.6],[4.6,5.4],1,[1,0],'serv');
   s+=(alt?glassDoor(-2.3,2.0,13,3,'soc'):glassDoor(-3.0,3.4,13,4,'soc'));
-  s+=win([-4.2,0],[-3.0,0],'serv')+win([-4.6,2.4],[-4.6,3.2],'serv')+win([-4.6,4.7],[-4.6,5.4],'wet');
+  s+=win([4.6,5.6],[4.6,6.2],'serv')+win([-4.2,0],[-3.0,0],'serv')+win([-4.6,2.4],[-4.6,3.2],'serv')+win([-4.6,4.7],[-4.6,5.4],'wet');
   s+=(alt?win([-4.6,6.3],[-4.6,7.9],'stair'):win([-4.6,6.9],[-4.6,8.4],'stair'))+win([-4.6,10.4],[-4.6,12.4],'soc')+(alt?win([-4.6,8.7],[-4.6,9.9],'soc')+win([4.6,10.1],[4.6,12.8],'kit'):'')+(alt?'':win([-1.8,9.1],[-1.0,9.1],'int'));
   s+=glassDoor(2.3,3.9,13,4,'kit');
   s+=line([4.5,13],[4.5,16.6],'stroke="var(--wall)" stroke-width=".18"');
