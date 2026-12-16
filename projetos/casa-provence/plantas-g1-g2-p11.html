@@ -106,6 +106,8 @@ const hl=v=>6.015-0.0643*v;     // meia largura útil entre recuos laterais, a v
 const f1=n=>n.toFixed(1).replace('.',',');
 
 // Ambientes: x0,x1,y0,y1 em metros a partir da linha de recuo (X para a direita, Y da frente para o fundo)
+const WOOD=['Hall','Hall (passagem)','Passagem','Passagem (trecho dos fundos)','Jantar','Estar','Corredor íntimo','Pé da escada','Escritório 1','Escritório 2'], PORC=['Banho','Lavabo','Lavanderia'];
+function floorOv(r){ const b=r.b; if(WOOD.includes(r.n)) return rectS(b,'fill="var(--f-soc)"')+rectS(b,'fill="url(#pWood)"'); if(PORC.includes(r.n)) return rectS(b,'fill="var(--f-wet)"')+rectS(b,'fill="url(#pPorc)"'); return ''; }
 const FILL={soc:'--f-soc',kit:'--f-kit',serv:'--f-serv',wet:'--f-wet',out:'--f-out',gar:'--f-gar',stair:'--f-stair',int:'--f-int'};
 const area=r=>r.area!==undefined?r.area:(r.b[1]-r.b[0])*(r.b[3]-r.b[2]);
 
@@ -323,7 +325,8 @@ function makeG(v,alt){
    'Sala de jantar (pedido da Carol): mesa de madeira para 8 lugares (2,4 × 1,0 m, 4 cadeiras em cada lado maior e nenhuma nas pontas), no meio do jantar (x −0,8 a 0,2, y 9,4 a 11,8), com mais de 0,6 m de circulação em volta e a porta de vidro livre nos fundos.',
    'Lavanderia (pedido da Carol): janela de 1,2 m (x 2,7 a 3,9) na parede da garagem, em cima da bancada e do tanque, para dar luz e ventilação.',
    'Adega e bar embaixo da escada (pedido da Carol, com foto de referência): tudo embutido na parede da escada, sem nada para fora dela (x −3,3 a −1,5, y 7,6 a 8,1; 0,5 m de profundidade). Olhando da sala de estar, a adega fica à esquerda (lado leste, 0,9 m): porta de vidro de 2,2 m com garrafas deitadas, onde o vão sob a escada é mais alto. À direita fica o bar (lado oeste, 0,9 m): armário baixo com 2 portas de vidro para as taças e, em cima, um nicho embutido de 0,4 m de profundidade com 2 prateleiras (a 1,3 e 1,62 m) e luz de LED embaixo de cada uma. O tampo de pedra ficou rente à parede, no fundo do nicho. Confira estrutura, elétrica da iluminação e acabamento com um arquiteto.',
-   'Sala de estar (pedido da Carol): sofá de 2,0 m na parede das janelas (oeste, y 9,85 a 11,85), mesa de centro de vidro (0,5 × 1,0 m, y 10,475 a 11,475) centralizada entre o sofá, as cadeiras e a poltrona e uma poltrona (0,8 × 0,8 m) a 90° do sofá, do lado da sauna (norte, y 12,0 a 12,8), encostada perto da parede e de frente para a mesa; nenhuma fica de costas para a mesa de jantar. O abajur fica sobre uma mesinha redonda de 0,4 m no canto da parede, entre o sofá e essa poltrona. Do lado da escada (sul) ficam duas cadeiras com braço (0,6 × 0,6 m, y 9,15 a 9,75), de frente para a mesa, a ~1,05 m da parede dos armários (adega e bar), para as portas abrirem com folga. Só uma janela na parede do sofá, centrada nele (1,6 m, y 10,05 a 11,65). A mesa de centro fica no meio do ambiente (x -3,05 a -2,55), a ~0,55 m do sofá.',
+   'Piso (pedido da Carol): madeira nos escritórios, corredor, hall, passagem, jantar e estar; porcelanato no banho, lavabo e lavanderia. Cozinha, despensa, escada e garagem não mudaram (a Carol não citou).',
+  'Sala de estar (pedido da Carol): sofá de 2,0 m na parede das janelas (oeste, y 9,85 a 11,85), mesa de centro de vidro (0,5 × 1,0 m, y 10,475 a 11,475) centralizada entre o sofá, as cadeiras e a poltrona e uma poltrona (0,8 × 0,8 m) a 90° do sofá, do lado da sauna (norte, y 12,0 a 12,8), encostada perto da parede e de frente para a mesa; nenhuma fica de costas para a mesa de jantar. O abajur fica sobre uma mesinha redonda de 0,4 m no canto da parede, entre o sofá e essa poltrona. Do lado da escada (sul) ficam duas cadeiras com braço (0,6 × 0,6 m, y 9,15 a 9,75), de frente para a mesa, a ~1,05 m da parede dos armários (adega e bar), para as portas abrirem com folga. Só uma janela na parede do sofá, centrada nele (1,6 m, y 10,05 a 11,65). A mesa de centro fica no meio do ambiente (x -3,05 a -2,55), a ~0,55 m do sofá.',
    'Escritório 1: a mesa de trabalho está na parede que divide com o escritório 2, o armário na frente da porta saiu e um sofá-cama de 1,7 m fica na parede que divide com o banho.',
    'Lavanderia menor e despensa nova (pedido da Carol): a lavanderia caiu de 6,7 para 5,9 m² (2,1 × 2,8 m) e a despensa de 1,3 m² (1,3 × 1,0 m) fica atrás do lavabo, com a parede do lado de fora alinhada com a do lavabo, na altura da parede dos fundos da lavanderia, com porta para o lado da cozinha. A cozinha ganhou 0,4 m e tem 13,9 m²; o estar perdeu a área da despensa e tem 11,4 m². A lavanderia tem porta para a cozinha, que abre para dentro dela, e para a passagem lateral. Na lavanderia: lave-seca e tanque na parede do lavabo (hidráulica junto) e um armário grande na parede leste. Os móveis do estar, do jantar e da cozinha saíram do desenho.',
    'Estar, jantar e cozinha em fila (pedido da Carol): o estar foi para o lado oeste, no fundo, onde era a ampliação do jantar (18,1 m², 3,7 × 4,9 m). O jantar fica no meio (15,2 m², 3,1 × 4,9 m) e a cozinha no lado leste (13,9 m²). A faixa da frente, onde era o estar, virou a passagem do hall (7,4 m²) para o lavabo, a despensa, a lavanderia e a porta do corredor íntimo.',
@@ -532,10 +535,10 @@ function sunShadow(O){
     const c=[P([b[0],b[2]]),P([b[1],b[2]]),P([b[1],b[3]]),P([b[0],b[3]])], o=[-d[0]*len*h,-d[1]*len*h];
     const hp=hull(c.concat(c.map(q=>[q[0]+o[0],q[1]+o[1]])));
     g+='<polygon points="'+hp.map(q=>q[0].toFixed(2)+','+q[1].toFixed(2)).join(' ')+'"/>'; }); });
-  let s='<defs><mask id="sunm" maskUnits="userSpaceOnUse" x="-11" y="-10" width="22" height="52"><polygon points="-8.015,29.94 8.015,29.94 6.09,0 -6.09,0" fill="#fff"/><g fill="#000">'+g+'</g></mask></defs>';
+  let s='<defs><pattern id="pWood" patternUnits="userSpaceOnUse" width="1.2" height=".3"><rect width="1.2" height=".3" fill="#8a5a2b" opacity=".07"/><path d="M0 .15H1.2M.6 0V.15M0 .3H1.2M.2 .15V.3" stroke="#8a5a2b" stroke-width=".012" opacity=".35" fill="none"/></pattern><pattern id="pPorc" patternUnits="userSpaceOnUse" width=".6" height=".6"><path d="M0 0H.6M0 0V.6" stroke="#fff" stroke-width=".02" opacity=".9" fill="none"/><path d="M0 0H.6M0 0V.6" stroke="#5d7280" stroke-width=".008" opacity=".45" fill="none"/></pattern><mask id="sunm" maskUnits="userSpaceOnUse" x="-11" y="-10" width="22" height="52"><polygon points="-8.015,29.94 8.015,29.94 6.09,0 -6.09,0" fill="#fff"/><g fill="#000">'+g+'</g></mask></defs>';
   s+='<rect x="-11" y="-10" width="22" height="52" fill="var(--sun)" opacity=".3" mask="url(#sunm)"/>';
   s+='<g fill="var(--ink)" opacity=".3">'+g+'</g>';
-  O.R.forEach(r=>{ s+=rectS(r.b,'fill="var('+FILL[r.t]+')"'); }); s+=O.deco();
+  O.R.forEach(r=>{ s+=rectS(r.b,'fill="var('+FILL[r.t]+')"')+floorOv(r); }); s+=O.deco();
   return s; }
 function sunMarker(){
   if(sunD==='off') return '';
@@ -564,7 +567,7 @@ function build(O){
   s+='<text x="-6.4" y="'+((O.vb||(O.ghost&&O.ghost.vb))?23.6:26.2)+'" font-size=".5" fill="var(--setback)" font-weight="600">recuo 8 m</text><text x="0" y="28.6" font-size=".42" text-anchor="middle" fill="var(--muted)">calçada</text>';
 
   if(O.ghost){ const gp=O.ghost.pool; s+=rectS(gp.deck,'fill="var(--deck)" opacity=".4"')+rectS(gp.water,'fill="var(--water)" opacity=".45"'); O.ghost.R.forEach(r=>{ s+=rectS(r.b,'fill="var('+FILL[r.t]+')" opacity=".4"')+rectS(r.b,'fill="none" stroke="var(--furl)" stroke-width=".06" stroke-dasharray=".25 .2"'); }); s+=txt((gp.water[0]+gp.water[1])/2,gp.ly,'Piscina',.36,'fill="var(--muted)"'); }
-  O.R.forEach(r=>{ s+=rectS(r.b,'fill="var('+FILL[r.t]+')"'); });
+  O.R.forEach(r=>{ s+=rectS(r.b,'fill="var('+FILL[r.t]+')"')+floorOv(r); });
   s+=O.deco();
   const jl=P([-5.65,10]); s+='<text x="'+jl[0]+'" y="'+jl[1]+'" font-size=".38" text-anchor="middle" fill="var(--setback)" transform="rotate(-90 '+jl[0]+' '+jl[1]+')">'+O.left+'</text>';
   const pl=P([5.65,10]); s+='<text x="'+pl[0]+'" y="'+pl[1]+'" font-size=".38" text-anchor="middle" fill="var(--setback)" transform="rotate(90 '+pl[0]+' '+pl[1]+')">'+O.right+'</text>';

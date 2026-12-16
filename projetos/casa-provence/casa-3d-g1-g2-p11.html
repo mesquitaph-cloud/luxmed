@@ -155,11 +155,16 @@ function buildCabinet(grp){ // adega (x -2,4 a -1,5) e bar (x -3,3 a -2,4) embut
   const l3=mkBox(.8,.012,.03,led,-2.85,1.92,lotZ(8.04)); grp.add(l3);
   const pl=new THREE.PointLight(0xffd9a0,.6,2.2); pl.position.set(-2.85,1.5,lotZ(7.95)); grp.add(pl);
 }
+const WOODN=['Hall','Hall (passagem)','Passagem','Passagem (trecho dos fundos)','Jantar','Estar','Corredor íntimo','Pé da escada','Escritório 1','Escritório 2'], PORCN=['Banho','Lavabo','Lavanderia'];
+function mkTex(draw,n){ const c=document.createElement('canvas'); c.width=c.height=n; draw(c.getContext('2d'),n); const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; return t; }
+const woodTex=mkTex((g,n)=>{ const rows=8,h=n/rows; for(let i=0;i<rows;i++){ const v=Math.floor(Math.random()*22); g.fillStyle='rgb('+(176+v)+','+(128+v)+','+(84+v)+')'; g.fillRect(0,i*h,n,h); const off=(i%2)*n/2; g.fillStyle='rgba(60,35,15,.35)'; g.fillRect(0,i*h,n,2); g.fillRect(off,i*h,2,h); g.fillRect(off+n/2,i*h,2,h); for(let k=0;k<6;k++){ g.fillStyle='rgba(90,55,25,.08)'; g.fillRect(Math.random()*n,i*h+Math.random()*h,n*.3,1); } } },512);
+const porcTex=mkTex((g,n)=>{ g.fillStyle='#e8e6e1'; g.fillRect(0,0,n,n); g.fillStyle='#b9b6af'; g.fillRect(0,0,n,3); g.fillRect(0,0,3,n); },256);
+const woodMat=new THREE.MeshLambertMaterial({map:woodTex}), porcMat=new THREE.MeshLambertMaterial({map:porcTex});
 function buildFloors(R,base,grp,roofGrp,slabMat,top){
   R.forEach(r=>{ const b=r.b, w=b[1]-b[0], d=b[3]-b[2], cx=(b[0]+b[1])/2, cz=lotZ((b[2]+b[3])/2);
     if(r.open){ const m=mkBox(w,.08,d,r.t==='gar'?flMat.gar:flMat.out,cx,.04,cz,false); grp.add(m); const roof=mkBox(w,SLAB,d,matRoof,cx,H+SLAB/2,cz); roofGrp.add(roof); return; }
     const isSt=/^Escada/.test(r.n); // vão da escada: sem laje entre os pavimentos
-    if(!(isSt&&base>0)){ const fl=mkBox(w,.06,d,flMat[r.t]||flMat.soc,cx,base+.03,cz,false); grp.add(fl); }
+    if(!(isSt&&base>0)){ const fm=(base===0&&WOODN.includes(r.n))?woodMat:(base===0&&PORCN.includes(r.n))?porcMat:(flMat[r.t]||flMat.soc); const fl=mkBox(w,.06,d,fm,cx,base+.03,cz,false); if(fm===woodMat||fm===porcMat){ const sc=fm===woodMat?1.2:.6; fl.material=fm.clone(); fl.material.map=fm.map.clone(); fl.material.map.needsUpdate=true; fl.material.map.repeat.set(w/sc,d/sc); } grp.add(fl); }
     if(!(isSt&&base===0)){ const slab=mkBox(w+T,SLAB,d+T,slabMat,cx,base+H+SLAB/2,cz); roofGrp.add(slab); } });
 }
 const TAN15=Math.tan(15*Math.PI/180), TAN30=Math.tan(30*Math.PI/180);
