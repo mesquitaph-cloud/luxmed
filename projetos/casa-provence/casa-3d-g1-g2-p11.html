@@ -155,16 +155,28 @@ function buildCabinet(grp){ // adega (x -2,4 a -1,5) e bar (x -3,3 a -2,4) embut
   const l3=mkBox(.8,.012,.03,led,-2.85,1.92,lotZ(8.04)); grp.add(l3);
   const pl=new THREE.PointLight(0xffd9a0,.6,2.2); pl.position.set(-2.85,1.5,lotZ(7.95)); grp.add(pl);
 }
+const KITN=['Cozinha','Cozinha (ampliação)'];
 const WOODN=['Hall','Hall (passagem)','Passagem','Passagem (trecho dos fundos)','Jantar','Estar','Corredor íntimo','Pé da escada','Escritório 1','Escritório 2'], PORCN=['Banho','Lavabo','Lavanderia'];
 function mkTex(draw,n){ const c=document.createElement('canvas'); c.width=c.height=n; draw(c.getContext('2d'),n); const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; return t; }
 const woodTex=mkTex((g,n)=>{ const rows=8,h=n/rows; for(let i=0;i<rows;i++){ const v=Math.floor(Math.random()*22); g.fillStyle='rgb('+(176+v)+','+(128+v)+','+(84+v)+')'; g.fillRect(0,i*h,n,h); const off=(i%2)*n/2; g.fillStyle='rgba(60,35,15,.35)'; g.fillRect(0,i*h,n,2); g.fillRect(off,i*h,2,h); g.fillRect(off+n/2,i*h,2,h); for(let k=0;k<6;k++){ g.fillStyle='rgba(90,55,25,.08)'; g.fillRect(Math.random()*n,i*h+Math.random()*h,n*.3,1); } } },512);
 const porcTex=mkTex((g,n)=>{ g.fillStyle='#e8e6e1'; g.fillRect(0,0,n,n); g.fillStyle='#b9b6af'; g.fillRect(0,0,n,3); g.fillRect(0,0,3,n); },256);
+const grMat=new THREE.MeshLambertMaterial({color:0xb9b6af}), hexMat=new THREE.MeshLambertMaterial({color:0xf3f1ed});
 const woodMat=new THREE.MeshLambertMaterial({map:woodTex}), porcMat=new THREE.MeshLambertMaterial({map:porcTex});
+function buildHexFloor(grp){
+  const R=.3,h=R*Math.sqrt(3)/2, KR=[[1.3,4.6,8.1,13],[2.2,4.6,7.2,8.1]];
+  const hn=(i,m)=>{ const v=Math.sin(i*12.9898+m*78.233)*43758.5453; return v-Math.floor(v); };
+  const geo=new THREE.CylinderGeometry(R*.96,R*.96,.012,6); geo.rotateY(Math.PI/6);
+  const inb=(b,x0,x1,y0,y1)=>x0>=b[0]-.001&&x1<=b[1]+.001&&y0>=b[2]-.001&&y1<=b[3]+.001;
+  for(let i=0;i<=14;i++){ const cx=.45*i; for(let m=-1;m<=40;m++){ const cy=(i%2?(m+.5):m)*2*h+7;
+    let ok=KR.some(b=>inb(b,cx-R,cx+R,cy-h,cy+h));
+    if(!ok&&cx<=1.36&&cy>=8.4&&cy<=12.7){ const pr=i===3?1:i===2?.95:i===1?.55:i===0?.2:0; ok=hn(i,Math.round(cy*10))<pr; }
+    if(ok){ const mesh=new THREE.Mesh(geo,hexMat); mesh.position.set(cx,.066,lotZ(cy)); grp.add(mesh); } } }
+}
 function buildFloors(R,base,grp,roofGrp,slabMat,top){
   R.forEach(r=>{ const b=r.b, w=b[1]-b[0], d=b[3]-b[2], cx=(b[0]+b[1])/2, cz=lotZ((b[2]+b[3])/2);
     if(r.open){ const m=mkBox(w,.08,d,r.t==='gar'?flMat.gar:flMat.out,cx,.04,cz,false); grp.add(m); const roof=mkBox(w,SLAB,d,matRoof,cx,H+SLAB/2,cz); roofGrp.add(roof); return; }
     const isSt=/^Escada/.test(r.n); // vão da escada: sem laje entre os pavimentos
-    if(!(isSt&&base>0)){ const fm=(base===0&&WOODN.includes(r.n))?woodMat:(base===0&&PORCN.includes(r.n))?porcMat:(flMat[r.t]||flMat.soc); const fl=mkBox(w,.06,d,fm,cx,base+.03,cz,false); if(fm===woodMat||fm===porcMat){ const sc=fm===woodMat?1.2:.6; fl.material=fm.clone(); fl.material.map=fm.map.clone(); fl.material.map.needsUpdate=true; fl.material.map.repeat.set(w/sc,d/sc); } grp.add(fl); }
+    if(!(isSt&&base>0)){ const fm=(base===0&&KITN.includes(r.n))?grMat:(base===0&&WOODN.includes(r.n))?woodMat:(base===0&&PORCN.includes(r.n))?porcMat:(flMat[r.t]||flMat.soc); const fl=mkBox(w,.06,d,fm,cx,base+.03,cz,false); if(fm===woodMat||fm===porcMat){ const sc=fm===woodMat?1.2:.6; fl.material=fm.clone(); fl.material.map=fm.map.clone(); fl.material.map.needsUpdate=true; fl.material.map.repeat.set(w/sc,d/sc); } grp.add(fl); }
     if(!(isSt&&base===0)){ const slab=mkBox(w+T,SLAB,d+T,slabMat,cx,base+H+SLAB/2,cz); roofGrp.add(slab); } });
 }
 const TAN15=Math.tan(15*Math.PI/180), TAN30=Math.tan(30*Math.PI/180);
@@ -280,7 +292,7 @@ function buildHouse(k){
   furGroups=[];
   houseGroup=new THREE.Group(); gTer=new THREE.Group(); gTerRoof=new THREE.Group(); gUp=new THREE.Group(); gUpRoof=new THREE.Group();
   const t=DATA[k].t,u=DATA[k].u;
-  buildFloors(t.R,0,gTer,gTerRoof,matSlab); buildWalls(t.R,t.W,t.D,0,gTer,t.G,t.O);
+  buildFloors(t.R,0,gTer,gTerRoof,matSlab); buildHexFloor(gTer); buildWalls(t.R,t.W,t.D,0,gTer,t.G,t.O);
   const up=u.R.map(r=>Object.assign({},r)); const base=H+SLAB;
   buildFloors(up,base,gUp,gUpRoof,matRoof); buildWalls(up,u.W,u.D,base,gUp,[],u.O);
   buildRoofs(t.R,up,gTerRoof,gUpRoof); buildFur(t.F||[],0,gTer); buildFur(u.F||[],base,gUp); (u.B||[]).forEach(b=>buildBay(b,base,gUp));
