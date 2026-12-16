@@ -132,22 +132,23 @@ function buildWalls(R,W,D,base,grp,G,O){
       if(pos<b) seg(pos,b,0,H,matWall); });
   });
 }
-function buildCabinet(grp){ // adega (porta de vidro) e bar com cristaleira embaixo da escada, fachada no estar (y 8,1)
+function buildCabinet(grp){ // bar (x -3,3 a -2,4) e adega com porta de vidro (x -2,4 a -1,5) embaixo da escada, fachada no estar (y 8,1)
   const P=(x0,x1,z0,z1,mat,yy,th,cast=true)=>{ const m=mkBox(x1-x0,z1-z0,th||.04,mat,(x0+x1)/2,(z0+z1)/2,lotZ(yy)); m.castShadow=cast; grp.add(m); return m; };
   const dark=M(0x2b1b12), bot=M(0x3f4f33), bot2=M(0x5a2f2f), yF=8.21;
-  // adega: x -3,3 a -2,4, porta de vidro de 1,8 m
-  P(-3.3,-2.4,0,1.85,dark,yF-.015,.01);
-  [.2,.55,.9,1.25,1.6].forEach((z,i)=>{ P(-3.25,-2.45,z-.03,z,FM.o,yF,.045); for(let k=0;k<5;k++) P(-3.22+k*.16,-3.1+k*.16,z,z+.13,(k+i)%2?bot:bot2,yF,.045,false); });
-  P(-3.3,-3.25,0,1.9,FM.o,yF,.05); P(-2.45,-2.4,0,1.9,FM.o,yF,.05); P(-3.3,-2.4,1.85,1.9,FM.o,yF,.05); P(-3.3,-2.4,0,.08,FM.o,yF,.05);
-  const g=P(-3.25,-2.45,.08,1.85,matGlass,yF+.03,.02,false);
-  // bar: x -2,4 a -1,5
-  P(-2.4,-1.97,.06,.88,FM.o,yF,.04); P(-1.93,-1.5,.06,.88,FM.o,yF,.04); P(-2.4,-1.5,0,.06,FM.x,yF,.04);
-  const top=mkBox(.9,.04,.2,FM.s,-1.95,.9,lotZ(yF-.02+.08)); top.castShadow=true; grp.add(top);
-  // cristaleira: x -2,4 a -1,5, de 1,1 a 2,3 m
-  P(-2.4,-1.5,1.05,2.3,dark,yF-.015,.01);
-  [1.4,1.75,2.1].forEach(z=>{ P(-2.38,-1.52,z-.02,z,FM.o,yF,.04); for(let k=0;k<5;k++) P(-2.33+k*.17,-2.27+k*.17,z,z+.13,matGlass,yF,.04,false); });
-  P(-2.4,-2.36,1.05,2.3,FM.o,yF,.05); P(-1.54,-1.5,1.05,2.3,FM.o,yF,.05); P(-2.4,-1.5,2.26,2.3,FM.o,yF,.05); P(-2.4,-1.5,1.05,1.09,FM.o,yF,.05); P(-1.97,-1.93,1.05,2.3,FM.o,yF,.05);
-  P(-2.36,-1.97,1.09,2.26,matGlass,yF+.03,.02,false); P(-1.93,-1.54,1.09,2.26,matGlass,yF+.03,.02,false);
+  // adega: x -2,4 a -1,5, porta de vidro de 2,2 m
+  P(-2.4,-1.5,0,2.2,dark,yF-.015,.01);
+  [.2,.6,1.0,1.4,1.8].forEach((z,i)=>{ P(-2.35,-1.55,z-.03,z,FM.o,yF,.045); for(let k=0;k<5;k++) P(-2.32+k*.16,-2.2+k*.16,z,z+.13,(k+i)%2?bot:bot2,yF,.045,false); });
+  P(-2.4,-2.35,0,2.25,FM.o,yF,.05); P(-1.55,-1.5,0,2.25,FM.o,yF,.05); P(-2.4,-1.5,2.2,2.25,FM.o,yF,.05); P(-2.4,-1.5,0,.08,FM.o,yF,.05);
+  P(-2.35,-1.55,.08,2.2,matGlass,yF+.03,.02,false);
+  // bar: armário baixo com portas de vidro para taças (x -3,3 a -2,4), tampo de pedra e 2 prateleiras
+  P(-3.3,-2.4,.06,.88,dark,yF-.015,.01); P(-3.28,-2.42,.43,.45,FM.o,yF,.04);
+  for(let k=0;k<4;k++){ P(-3.22+k*.21,-3.17+k*.21,.45,.6,matGlass,yF-.02,.04,false); P(-3.22+k*.21,-3.17+k*.21,.06,.2,matGlass,yF-.02,.04,false); }
+  P(-3.3,-3.26,.06,.88,FM.o,yF,.05); P(-2.44,-2.4,.06,.88,FM.o,yF,.05); P(-2.87,-2.83,.06,.88,FM.o,yF,.05); P(-3.3,-2.4,.04,.08,FM.o,yF,.05); P(-3.3,-2.4,.86,.9,FM.o,yF,.05);
+  P(-3.26,-2.87,.1,.86,matGlass,yF+.03,.02,false); P(-2.83,-2.44,.1,.86,matGlass,yF+.03,.02,false);
+  P(-3.3,-2.4,0,.06,FM.x,yF,.04);
+  const top=mkBox(.9,.04,.2,FM.s,-2.85,.92,lotZ(yF+.06)); top.castShadow=true; grp.add(top);
+  P(-3.3,-2.4,.94,1.9,dark,yF-.015,.01);
+  [1.35,1.7].forEach(z=>{ const sh=mkBox(.86,.03,.2,FM.o,-2.85,z,lotZ(yF+.04)); sh.castShadow=true; grp.add(sh); for(let k=0;k<4;k++){ const gl=mkBox(.06,.13,.06,matGlass,-3.15+k*.2,z+.08,lotZ(yF+.04)); gl.castShadow=false; grp.add(gl); } });
 }
 function buildFloors(R,base,grp,roofGrp,slabMat,top){
   R.forEach(r=>{ const b=r.b, w=b[1]-b[0], d=b[3]-b[2], cx=(b[0]+b[1])/2, cz=lotZ((b[2]+b[3])/2);
