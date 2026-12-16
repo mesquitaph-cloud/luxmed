@@ -180,7 +180,7 @@ function makeG(v,alt){
   {n:'Hall (passagem)',t:'soc',b:alt?[-.9,1.2,2.4,5]:[-.9,.2,2.4,5],area:0,nolabel:true,notab:true},
   {n:'Passagem (trecho dos fundos)',t:'soc',b:[1.2,2.2,7.2,8.1],area:0,nolabel:true,notab:true},
   {n:'Passagem',t:'soc',b:[-.9,1.2,5,8.1],dx:-.05,area:3.1*3.1-1.0*1.2-1.0*1.0,dim:'3,1 × 3,1, menos o lavabo e a despensa'},
-  {n:'Jantar',t:'soc',b:[-1.9,1.3,8.1,13],area:3.2*4.9,dim:'3,2 × 4,9'},
+  {n:'Jantar',t:'soc',b:[-1.9,1.3,8.1,13],area:3.2*4.9,dim:'3,2 × 4,9',dx:-.3,dy:-1.7,fs:.26},
   {n:'Estar',t:'soc',b:[-4.6,-1.9,8.1,13],area:2.7*4.9,dim:'2,7 × 4,9'},
   {n:'Lavabo',t:'wet',b:alt?[1.2,2.5,4.4,6.05]:[1.4,2.5,5,7],fs:alt?.24:.27,dy:alt?.3:0},
   {n:'Lavanderia',t:'serv',b:alt?[2.5,4.6,4.4,7.2]:[2.5,4.6,5,7.6],fs:.26,dx:.3,dy:-.1},
@@ -264,6 +264,7 @@ function makeG(v,alt){
    +'<polygon points="'+[[2.55,4.5],[4.0,4.5],[4.0,5.0],[3.1,5.0],[3.1,5.5],[2.55,5.5]].map(c=>P(c).join(',')).join(' ')+'" '+fur+'/>'+txt(3.55,4.75,'bancada',.11,'fill="var(--ink)"')+rectS([2.65,3.0,5.1,5.4],'rx=".06" fill="var(--glass)" stroke="var(--glassl)" stroke-width=".04"')+txtRot(2.83,5.25,'tanque',.09,'fill="var(--ink)"')+rectS([2.55,3.2,5.55,6.2],'rx=".05" '+fur)+'<circle cx="'+P([2.875,5.875])[0]+'" cy="'+P([2.875,5.875])[1]+'" r=".2" fill="none" stroke="var(--furl)" stroke-width=".05"/>'+txtRot(2.72,5.875,'lave-seca',.1,'fill="var(--ink)"')
    +rectS([4.05,4.55,6.3,7.1],fur)+txtRot(4.3,6.75,'armário',.14,'fill="var(--ink)"')
    +[9.0,10.0,11.0].map(y=>rectS([1.45,1.85,y-.2,y+.2],'rx=".2" '+fur)).join('');
+  s+=rectS([-.8,.2,9.5,11.7],'rx=".05" fill="#c9a574" stroke="#8a6a43" stroke-width=".06"')+chairs(-.8,.2,9.5,11.7,3,true)+rectS([-.5,-.1,9.05,9.45],'rx=".08" '+fur)+rectS([-.5,-.1,11.75,12.15],'rx=".08" '+fur);
 
   if(alt) s+=rectS([1.65,2.05,4.75,5.2],'rx=".2" '+fur)+rectS([1.65,2.05,4.5,4.75],fur)+rectS([2.1,2.4,5.3,5.9],'rx=".1" '+fur);
   else s+=rectS([1.65,2.25,6.3,6.85],'rx=".25" '+fur)+rectS([2.2,2.45,5.45,6.0],fur)+rectS([3.6,4.4,5.2,5.9],fur)+rectS([3.6,4.4,6.0,6.7],fur)+rectS([2.65,3.25,5.2,6.6],fur);
@@ -312,6 +313,7 @@ function makeG(v,alt){
    'Escritório 2 (pedido da Carol): deixou de ser o quarto de hóspedes e ficou menor que o escritório 1. A parede entre os dois subiu 0,3 m para a frente: escritório 2 com 5,1 m² (2,7 × 1,9 m) e escritório 1 com 6,8 m² (2,7 × 2,5 m). A mesa de trabalho foi para a parede dos fundos do escritório, do lado oposto da janela, e a estante que ficava na frente da porta do corredor saiu. A porta para o jardim lateral passou para a outra ponta, junto à janela da frente, e a porta do corredor desceu para a ponta da frente da parede.',
    'Hall de entrada: a porta principal passou de 0,9 para 1,2 m de largura. Logo na entrada, na parede do lado da garagem e fora do giro da porta, ficam a sapateira (0,8 m), o banco (0,8 m) e o armário (1,1 m). As mesas dos dois escritórios ficaram no meio da parede.',
    'Banho da área íntima (pedido da Carol): o chuveiro ocupa toda a parede oeste (0,75 × 1,75 m) e a pia foi para a parede dos fundos, mais perto do centro (0,75 × 0,45 m). A janela do banho passou a ser alta (peitoril a 1,6 m) e mais comprida: 1,4 m (era 0,7 m), em cima do chuveiro.',
+   'Sala de jantar (pedido da Carol): mesa de madeira para 8 lugares (2,2 × 1,0 m, 3 cadeiras em cada lado maior e 1 em cada ponta), no meio do jantar (x −0,8 a 0,2, y 9,5 a 11,7), com mais de 0,6 m de circulação em volta e a porta de vidro livre nos fundos.',
    'Escritório 1: a mesa de trabalho está na parede que divide com o escritório 2, o armário na frente da porta saiu e um sofá-cama de 1,7 m fica na parede que divide com o banho.',
    'Lavanderia menor e despensa nova (pedido da Carol): a lavanderia caiu de 6,7 para 5,9 m² (2,1 × 2,8 m) e a despensa de 1,3 m² (1,3 × 1,0 m) fica atrás do lavabo, com a parede do lado de fora alinhada com a do lavabo, na altura da parede dos fundos da lavanderia, com porta para o lado da cozinha. A cozinha ganhou 0,4 m e tem 13,9 m²; o estar perdeu a área da despensa e tem 11,4 m². A lavanderia tem porta para a cozinha, que abre para dentro dela, e para a passagem lateral. Na lavanderia: lave-seca e tanque na parede do lavabo (hidráulica junto) e um armário grande na parede leste. Os móveis do estar, do jantar e da cozinha saíram do desenho.',
    'Estar, jantar e cozinha em fila (pedido da Carol): o estar foi para o lado oeste, no fundo, onde era a ampliação do jantar (18,1 m², 3,7 × 4,9 m). O jantar fica no meio (15,2 m², 3,1 × 4,9 m) e a cozinha no lado leste (13,9 m²). A faixa da frente, onde era o estar, virou a passagem do hall (7,4 m²) para o lavabo, a despensa, a lavanderia e a porta do corredor íntimo.',
