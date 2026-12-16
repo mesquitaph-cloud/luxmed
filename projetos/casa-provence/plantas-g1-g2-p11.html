@@ -192,7 +192,7 @@ function makeG(v,alt){
  const gx=alt?1:0, gy=alt?-1:0;
  const spaDeck='fill="var(--deck)"', jac=(b)=>rectS([b[0]-.25,b[1]+.25,b[2]-.25,b[3]+.25],spaDeck)+rectS(b,'rx="'+((b[1]-b[0])/2)+'" fill="var(--water)" stroke="var(--glassl)" stroke-width=".06"')+txt((b[0]+b[1])/2,(b[2]+b[3])/2-.1,'Jacuzzi',.28,'fill="var(--ink)" font-weight="600"');
  const R=[
-  {n:'Garagem',s:'2 vagas',t:'gar',b:alt?[1.2,6.6,-1,4.4]:[.2,4.6,0,5],nowall:alt},
+  {n:'Garagem',s:'2 vagas',t:'gar',b:alt?[1.2,6.4,-1,4.4]:[.2,4.6,0,5],nowall:alt},
   {n:'Hall',t:'soc',b:alt?[-.9,1.2,0,2.4]:[-1.9,.2,0,2.4],dy:alt?.9:0,dx:alt?-.15:0,area:alt?2.1*5:2.1*2.4+1.1*2.6,dim:alt?'2,1 × 5,0':'2,1 × 2,4 + passagem'},
   {n:'Hall (passagem)',t:'soc',b:alt?[-.9,1.2,2.4,5]:[-.9,.2,2.4,5],area:0,nolabel:true,notab:true},
   {n:'Passagem (trecho dos fundos)',t:'soc',b:[1.2,2.2,7.2,8.1],area:0,nolabel:true,notab:true},
@@ -262,7 +262,7 @@ function makeG(v,alt){
  deco(){ if(alt) return rectS([-5.7,-4.6,.9,2.1],'fill="var(--deck)" opacity=".85"')+rectS([-5.7,-4.6,3.2,4.4],'fill="var(--deck)" opacity=".85"')+txt(3.9,-1.5,'avança 1 m sobre o recuo',.27,'fill="var(--setback)" font-weight="600"');
   return rectS([-5.8,-4.6,.8,1.8],'fill="var(--deck)" opacity=".85"')+rectS([-5.8,-4.6,5.4,6.4],'fill="var(--deck)" opacity=".85"'); },
  furn(){ let s='';
-  if(alt) s+=rectS([1.75,3.65,-.6,3.6],'rx=".35" '+fur)+rectS([4.25,6.05,-.6,3.6],'rx=".35" '+fur);
+  if(alt) s+=rectS([1.65,3.55,-.6,3.6],'rx=".35" '+fur)+rectS([4.05,5.85,-.6,3.6],'rx=".35" '+fur);
   else s+=rectS([.6,2.5,.4,4.6],'rx=".35" '+fur)+rectS([2.7,4.5,.4,4.6],'rx=".35" '+fur);
   if(alt) s+=rectS([.8,1.2,.2,1.0],fur)+txtRot(1.0,.6,'sapateira',.16,'fill="var(--ink)"')+rectS([.8,1.2,1.05,1.85],'rx=".06" '+fur)+txtRot(1.0,1.45,'banco',.16,'fill="var(--ink)"')+rectS([.75,1.2,1.9,3.0],fur)+txtRot(.97,2.65,'armário',.16,'fill="var(--ink)"'); else s+=rectS([-1.8,-1.2,.3,1.0],fur)+rectS([-.35,.15,.6,1.6],fur);
   {
@@ -323,10 +323,10 @@ function makeG(v,alt){
  };
  if(alt){
   O.vb='-7.2 -2 14.4 27.5';
-  O.stats[0]=['Área coberta do térreo','163,0 <small>m²</small>','38,4% do lote de 424,82 m²'];
+  O.stats[0]=['Área coberta do térreo','161,9 <small>m²</small>','38,1% do lote de 424,82 m²'];
   O.desc='G2b: variação da G2 com a garagem de 2 carros colada na casa: ela começa 1,0 m à frente da porta de entrada, encosta no hall e fica 1,0 m deslocada para o lado sudoeste. A garagem é aberta, sem paredes próprias: só têm parede os lados que dividem com a casa (hall, lavabo e lavanderia). O lavabo e a lavanderia avançaram 0,6 m para a frente para fazer parede com ela. A escada, os dois escritórios e o banho ficam todos na área íntima, ao longo de um corredor que sai do hall por uma porta.';
   O.why=[
-   'A garagem (5,4 × 5,4 m, 29,2 m², 2 carros com folga) fica colada na casa: divide a parede com o hall e, nos fundos, com o lavabo e a lavanderia. Ela começa 1,0 m à frente da porta de entrada e foi alargada 1,0 m para o lado sudoeste (pedido da Carol, para os carros abrirem as portas), passando 2,0 m da lateral da lavanderia. O hall ficou 1,0 m mais largo para encostar nela.',
+   'A garagem (5,2 × 5,4 m, 28,1 m², 2 carros com folga) fica colada na casa: divide a parede com o hall e, nos fundos, com o lavabo e a lavanderia. Ela começa 1,0 m à frente da porta de entrada e foi alargada 0,8 m para o lado sudoeste (pedido da Carol, para os carros abrirem as portas), passando 1,8 m da lateral da lavanderia. O hall ficou 1,0 m mais largo para encostar nela.',
    'Para a garagem encostar no lavabo e na lavanderia, os dois avançaram para a frente: a lavanderia 0,6 m e o lavabo 0,6 m. O lavabo ficou com 2,3 m² (1,3 × 1,8 m, era 2,2) e a lavanderia passou de 5,5 para 6,7 m², sem móveis desenhados. O estar ganhou 0,4 m² e tem 12,4 m².',
    'A garagem não tem paredes próprias: a linha tracejada mostra só o limite da cobertura. As paredes são as da casa, no lado do hall e nos fundos, no lado do lavabo e da lavanderia. A frente e a lateral sudoeste ficam abertas.',
    'A garagem não tem porta para dentro da casa: o acesso é só pela porta principal, no hall. As duas portas que existiam (hall e passagem) saíram. O apoio para bicicletas, o depósito e o pátio também saíram.',
@@ -356,8 +356,8 @@ function makeG(v,alt){
   ];
   O.prem=[
    'A garagem avança 1,0 m sobre o recuo frontal de 8 m: a frente dela fica a 7,0 m da divisa da rua. Só vale se o regulamento do condomínio permitir garagem no recuo frontal. Isso precisa ser conferido.',
-   'A cobertura da garagem passa do recuo lateral de 2 m: cerca de 1,04 m na frente e 1,38 m no canto dos fundos (lado sudoeste). Sobram ~0,97 m na frente e ~0,62 m nos fundos até a divisa do lote (com o beiral de ~0,4 m, ~0,57 e ~0,22 m). Decisão da Carol: alargar assim, considerando os beirais e a possibilidade de a garagem ficar um pouco sobre o recuo. Precisa de confirmação no regulamento do condomínio e na prefeitura.',
-   'A área coberta do térreo é de 163,0 m² (38,4% do lote). Confira a taxa de ocupação do condomínio.',
+   'A cobertura da garagem passa do recuo lateral de 2 m: cerca de 0,84 m na frente e 1,18 m no canto dos fundos (lado sudoeste). Sobram ~1,17 m na frente e ~0,82 m nos fundos até a divisa do lote (com o beiral de ~0,4 m, ~0,77 e ~0,42 m). Decisão da Carol: alargar assim, considerando os beirais e a possibilidade de a garagem ficar um pouco sobre o recuo. Precisa de confirmação no regulamento do condomínio e na prefeitura.',
+   'A área coberta do térreo é de 161,9 m² (38,1% do lote). Confira a taxa de ocupação do condomínio.',
    'O banheiro do quarto 2 (superior) fica sobre o escritório 1, e não mais sobre o banho do térreo: pede prumada ou forro rebaixado. O quarto 3 fica sobre o hall e a garagem.',
    'O hall de entrada tem 2,1 m de largura, com a porta da entrada e a porta do corredor íntimo.',
    'O corredor íntimo agora termina no pé da escada. A área íntima tem uma só porta de entrada, na parede do hall e do estar, antes do pé da escada. A altura entre pisos (3,2 m), o pé-direito e o guarda-corpo ainda não foram definidos; confira com um arquiteto o desempenho da escada (espelho, piso e altura livre).',
