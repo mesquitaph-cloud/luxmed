@@ -257,7 +257,7 @@ function makeG(v,alt){
   s+='<polygon points="'+[[1.25,7.15],[1.25,6.15],[2.45,6.15],[2.45,6.95],[2.25,6.95],[2.25,6.4],[1.5,6.4],[1.5,7.15]].map(c=>P(c).join(',')).join(' ')+'" '+fur+'/>'+txt(1.85,6.27,'armário',.1,'fill="var(--ink)"');
   s+=rectS([4.0,4.55,7.25,9.0],fur)+txtRot(4.28,8.1,'armário alto',.14,'fill="var(--ink)"')
    +rectS([3.9,4.55,9.05,9.95],'rx=".05" '+fur)+txtRot(4.22,9.5,'geladeira',.14,'fill="var(--ink)"')
-   +rectS([4.0,4.55,9.95,12.95],fur)+rectS([2.1,4.0,12.4,13.0],fur)+txt(3.05,12.7,'bancada',.15,'fill="var(--ink)"')+rectS([4.1,4.5,11.0,11.9],'rx=".08" fill="var(--glass)" stroke="var(--glassl)" stroke-width=".05"')+txtRot(4.3,11.45,'pia',.14,'fill="var(--ink)"')
+   +'<polygon points="'+[[4.0,9.95],[4.55,9.95],[4.55,13.0],[2.1,13.0],[2.1,12.4],[4.0,12.4]].map(c=>P(c).join(',')).join(' ')+'" '+fur+'/>'+txt(3.05,12.7,'bancada',.15,'fill="var(--ink)"')+rectS([4.05,4.5,10.35,10.95],'rx=".04" fill="var(--glass)" fill-opacity=".35" stroke="var(--furl)" stroke-width=".05"')+line([4.05,10.65],[4.5,10.65],thin)+txtRot(4.28,10.65,'lava-louças',.09,'fill="var(--ink)"')+rectS([4.1,4.5,11.0,11.9],'rx=".08" fill="var(--glass)" stroke="var(--glassl)" stroke-width=".05"')+txtRot(4.3,11.45,'pia',.14,'fill="var(--ink)"')
    +rectS([1.9,3.0,8.5,11.5],'rx=".06" '+fur)+rectS([2.1,2.8,9.65,10.35],'rx=".04" fill="none" stroke="var(--furl)" stroke-width=".05"')
    +[[2.3,9.85],[2.6,9.85],[2.3,10.15],[2.6,10.15]].map(c=>{const q=P(c);return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r=".1" fill="none" stroke="var(--furl)" stroke-width=".04"/>';}).join('')
    +txtRot(2.45,10.9,'ilha',.17,'fill="var(--ink)"')
